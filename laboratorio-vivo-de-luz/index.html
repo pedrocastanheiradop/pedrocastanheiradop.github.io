@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? E qual acrescentarias?">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? Qual acrescentarias? E como a dirias sem palavras?">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Laboratório Vivo de Luz — Pedro Castanheira">
-<meta property="og:description" content="Que palavra procurarias num dicionário de luz? E qual acrescentarias?">
+<meta property="og:description" content="Que palavra procurarias? Qual acrescentarias? Como a dirias sem palavras?">
 <meta property="og:url" content="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:image" content="https://pedrocastanheira.eu/img/dicionario-de-luz-pedro-castanheira-02.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -190,15 +190,23 @@
       <label for="acrescentarias" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px;margin-top:56px">E qual acrescentarias?</label>
       <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">And which one would you add?</p>
       <input id="acrescentarias" name="acrescentarias" autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
+      <label for="semnome" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px;margin-top:56px">Esquece o nome que lhe deste. Como a dirias sem palavras?</label>
+      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">Forget the name you gave it. How would you say it without words?</p>
+      <textarea id="semnome" name="semnome" rows="3" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit;resize:vertical"></textarea>
+      <p style="font-size:14px;color:var(--dim);margin-top:10px">Um gesto, um som, uma imagem — descreve-o, ou junta-o ao email antes de enviar. · A gesture, a sound, an image — describe it, or attach it to the email.</p>
       <button type="submit" class="badge" style="margin-top:28px;font-size:17px;padding:10px 24px;background:none;cursor:pointer">Enviar · Send →</button>
-      <p style="font-size:13px;color:var(--dim);margin-top:26px;max-width:560px">Ao enviar, abre-se o teu email com as tuas respostas. A resposta é anónima e pode ser usada na investigação de doutoramento de Pedro Castanheira (NOVA FCSH). · Sending opens your email with your answers; answers are anonymous and may be used in this doctoral research. <a href="/dicionario-vivo-de-luz/" style="color:var(--dim)">Sobre o projeto</a></p>
+      <p style="font-size:13px;color:var(--dim);margin-top:26px;max-width:560px">Ao enviar, abre-se o teu email com as tuas respostas; depois podes recomeçar com outra luz. A resposta é anónima e pode ser usada na investigação de doutoramento de Pedro Castanheira (NOVA FCSH). · Sending opens your email with your answers; answers are anonymous and may be used in this doctoral research. <a href="/dicionario-vivo-de-luz/" style="color:var(--dim)">Sobre o projeto</a></p>
     </form>
+    <div id="pc-restart" hidden style="margin-top:40px">
+      <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:16px">Obrigado. Procura outra luz.</p>
+      <button type="button" class="badge" onclick="var f=document.getElementById('pc-lab');f.reset();this.parentNode.hidden=true;f.hidden=false;window.scrollTo({top:0,behavior:'smooth'});document.getElementById('procurarias').focus()" style="font-size:17px;padding:10px 24px;background:none;cursor:pointer">↺ Recomeçar · Start again</button>
+    </div>
   </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
 <script>
-document.getElementById('pc-lab').addEventListener('submit',function(e){e.preventDefault();var p=e.target.procurarias.value.trim(),a=e.target.acrescentarias.value.trim();if(!p&&!a){e.target.procurarias.focus();return;}location.href='mailto:castanheira.cine@gmail.com?subject='+encodeURIComponent('Laboratório Vivo de Luz — '+(p||a))+'&body='+encodeURIComponent('Laboratório Vivo de Luz\n\nProcuraria: '+(p||'—')+'\nAcrescentaria: '+(a||'—')+'\n');});
+document.getElementById('pc-lab').addEventListener('submit',function(e){e.preventDefault();var f=e.target,p=f.procurarias.value.trim(),a=f.acrescentarias.value.trim(),z=f.semnome.value.trim();if(!p&&!a&&!z){f.procurarias.focus();return;}location.href='mailto:castanheira.cine@gmail.com?subject='+encodeURIComponent('Laboratório Vivo de Luz — '+(p||a||'sem nome'))+'&body='+encodeURIComponent('Laboratório Vivo de Luz\n\nProcuraria: '+(p||'—')+'\nAcrescentaria: '+(a||'—')+'\nSem palavras: '+(z||'—')+'\n');setTimeout(function(){f.hidden=true;document.getElementById('pc-restart').hidden=false;},600);});
 </script>
 </body>
 </html>
