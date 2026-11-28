@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rothko e o Sublime — ensaio de Pedro Castanheira</title>
+<meta name="description" content="Rothko e o Sublime: ensaio de Pedro Castanheira sobre o conceito de sublime, de Longino a Burke e Kant, e a sua expressão na pintura de Mark Rothko. FCSH, Universidade Nova de Lisboa, 2003.">
+<meta name="author" content="Pedro Castanheira">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pedrocastanheira.eu/rothko-e-o-sublime/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rothko e o Sublime — Pedro Castanheira">
+<meta property="og:description" content="Ensaio sobre o sublime, de Longino a Mark Rothko.">
+<meta property="og:url" content="https://pedrocastanheira.eu/rothko-e-o-sublime/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Rothko e o Sublime","author":{"@type":"Person","name":"Pedro Castanheira","url":"https://pedrocastanheira.eu/"},"datePublished":"2003-09-03","inLanguage":"pt","publisher":{"@type":"Organization","name":"Secção de Estudos Alemães, FCSH — Universidade Nova de Lisboa"},"url":"https://pedrocastanheira.eu/rothko-e-o-sublime/","about":["Sublime","Mark Rothko","Longino","Edmund Burke","Immanuel Kant","Estética"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0b; --fg:#ece6dc; --dim:#9b938a; --line:#2a2724; --accent:#e0a458;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font:500 15px Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--dim)}
+  nav ul a:hover{color:var(--fg)}
+
+  /* hero */
+  header.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.32)}.hero-media iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.15) 30%,rgba(13,12,11,.95))}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:72px;width:100%}
+  h1{font:300 clamp(48px,9vw,120px)/.95 Fraunces,Georgia,serif;letter-spacing:-.02em}
+  .role{margin-top:18px;font-size:clamp(16px,2vw,20px);color:var(--fg)}
+  .role span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:15px;margin-top:6px}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  h2{font:300 clamp(32px,4.5vw,52px)/1.1 Fraunces,Georgia,serif;margin-bottom:40px}
+  h2 small{display:block;font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+  /* work grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:34px}
+  .work{display:block}
+  .player{position:relative;aspect-ratio:16/9;background:#1a1816 center/cover no-repeat;cursor:pointer;overflow:hidden}
+  .player::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);transition:.3s}
+  .player:hover::before{background:rgba(0,0,0,.05)}
+  .player button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .work h3{font:500 18px/1.3 Inter;margin-top:16px}
+  .work p{color:var(--dim);font-size:14.5px;margin-top:4px}
+  .badge{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:20px}
+
+  /* bio */
+  .bio{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:60px;align-items:start}
+  .bio figure{position:sticky;top:90px;margin:0}
+  .bio img{display:block;width:100%;height:auto;filter:grayscale(.2)}
+  .bio p{margin-bottom:18px;max-width:68ch}
+  .bio p.lead{font:300 24px/1.45 Fraunces,Georgia,serif}
+  details{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+  summary{cursor:pointer;color:var(--accent);font-size:15px;margin-bottom:16px}
+
+  /* stage gallery */
+  .stage-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:44px}
+  .stage-intro p{max-width:62ch;margin-bottom:14px;color:var(--fg)}
+  .stage-intro p.dim{color:var(--dim);font-size:15px}
+  .credits{list-style:none;font-size:15px}
+  .credits li{padding:8px 0;border-bottom:1px solid var(--line)}
+  .credits li span{color:var(--dim)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .gallery a{display:block;overflow:hidden;background:#1a1816}
+  .gallery img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .5s}
+  .gallery a:hover img{transform:scale(1.03)}
+  .gallery a.tall img{object-position:50% 30%}
+  @media (max-width:760px){.stage-intro{grid-template-columns:1fr;gap:24px}}
+
+  /* lists */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px}
+  .cols h3{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .cols ul{list-style:none}
+  .cols li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .cols li em{font-style:normal;color:var(--dim)}
+
+  /* contact */
+  .contact a.big{font:300 clamp(26px,4vw,44px) Fraunces,Georgia,serif;text-decoration:none;border-bottom:1px solid var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;font-size:15px}
+  .links a{color:var(--dim);text-decoration:none}
+  .links a:hover{color:var(--fg)}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    nav ul{gap:16px} nav ul li:nth-child(2),nav ul li:nth-child(4){display:none}
+    .bio{grid-template-columns:1fr;gap:34px}
+    .bio figure{position:static;max-width:420px}
+    section{padding:80px 0}
+  }
+
+  .page-head{padding:120px 0 40px}
+  .page-head h1{font-size:clamp(44px,8vw,104px)}
+  .crumbs{font-size:13px;color:var(--dim);margin-bottom:28px}.crumbs a{color:var(--dim)}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .works a,.gallery a{display:block;overflow:hidden;background:#1a1816}
+  .works img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+  .works a:hover img{transform:scale(1.03)}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  .lb.on{display:flex}.lb img{max-width:94vw;max-height:88vh;object-fit:contain}
+  .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--dim);font-size:13px;padding:0 20px}
+  .lb button{position:absolute;top:50%;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:20px;transform:translateY(-50%)}
+  .lb .prev{left:6px}.lb .next{right:6px}
+</style>
+<style>.essay{max-width:72ch}.essay p{margin-bottom:18px;line-height:1.75}.essay h2.eh{font:300 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:56px 0 22px}.essay blockquote{margin:0 0 22px 0;padding-left:22px;border-left:2px solid var(--accent);color:var(--dim);font-style:italic}.essay sup a{color:var(--accent);text-decoration:none;font-size:.8em}.essay p.note,.essay p.bib{font-size:14.5px;color:var(--dim);margin-bottom:10px}.essay .meta{color:var(--dim);font-size:15px;margin-bottom:40px}</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/">Pedro Castanheira</a>
+    <ul>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#stage">Stage</a></li>
+      <li><a href="/#bio">Bio</a></li>
+      <li><a href="/#filmography">Filmography</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Pedro Castanheira</a> / Ensaio</p>
+    <h1>Rothko e o Sublime</h1>
+    <p class="role">Ensaio <span>·</span> Pedro Castanheira</p>
+    <p class="sub">Secção de Estudos Alemães, FCSH — Universidade Nova de Lisboa · 3 de setembro de 2003</p>
+  </div>
+</header>
+<section style="padding-top:50px">
+  <div class="wrap">
+    <article class="essay">
+    <h2 class="eh">Introdução</h2>
+    <p>As origens do sublime, ou da sua problematização, remontam às ideias teóricas e retóricas de Longino, mas só na época romântica – depois de Burke e Kant sobre ele terem reflectido –, é que o conceito se propaga e atinge o seu auge, entrando, mais tarde, porém, em claro desuso e decadência. O século XX, através de artistas como Rothko, tentará resgatá-lo, dando-lhe outra forma de expressão.</p>
+    <p>O presente estudo incidirá preferencialmente, numa primeira fase, nas ideias de Longino sobre o sublime, para depois, numa segunda parte, dar a conhecer a própria sublimidade latente na obra de Mark Rothko, comparando-a sempre que nos for possível com o pensamento de Longino.</p>
+    <p>Tentaremos igualmente, num nível secundário, perceber até que ponto esse conceito de sublime contribuirá desde muito cedo para a mudança do pensamento estético em várias alturas.</p>
+    <p>No fundo, apesar da distância de mais de dois mil anos que separam os autores em análise, procuraremos ver de perto o modo como a experiência do sublime foi sentida e esboçada teoricamente por Longino, no passado, e como a mesma experiência acabou por ser materializada, no presente, nas largas telas de Rothko.</p>
+    <h2 class="eh">I - Longino e o conceito de sublime</h2>
+    <p>O sublime, enquanto ideia ou sensação estética, existirá já desde a altura remota em que o Homem se viu dotado e consciente de uma sensibilidade estética, quer perante um simples artefacto ou mera manifestação artística (mesmo rupestre), quer perante a própria Natureza. Porém, enquanto conceito teorizado e verdadeiramente problematizado, ele só virá à luz na Grécia Antiga. Muito embora, nesta altura, o sublime apareça ainda apenas ligado à esfera da retórica e da criação poética, o sentimento de êxtase provocado por si (pelo enunciado sublime), de que já os gregos falam, permite adivinhar que em breve e de forma inevitável o fenómeno do sublime se iria libertar do simples campo da retórica e alargar-se a toda a complexidade múltipla da Estética. De facto, a mais antiga formalização do conceito de sublime que chegou até nós encontra-se no tratado helenístico e anónimo, chamado Peri Hypsous, que significará algo como ‘a elevação do estilo’, mas que, errada ou talvez propositadamente, acabaria por ser traduzido para latim como De Sublimitate. Embora nem nos dias que correm se conheça ainda o nome do seu verdadeiro autor, a mesma obra seria posteriormente atribuída a um Pseudo-Longino <sup><a href="#n1">[1]</a></sup>.</p>
+    
+    <p>Sob a forma de epístola dirigida a Terenciano e como resposta contrária à tese de Cecílio (que defendia o discurso simples e despojado, mas formalmente perfeito), a obra de Longino vem fazer a apologia do discurso poético bombástico e grandioso, remetendo a preocupação formal para segundo plano, na opinião de que todo o discurso pode ser defeituoso desde que nos fale dos assuntos mais elevados e da maneira mais arrebatadora possível.</p>
+    <p>Longino vai, então, procurar definir o conceito de sublime, quer na sua essência, quer nas suas causas e consequências, e afirma:</p>
+    <blockquote>o sublime é o ponto mais alto e a excelência, por assim dizer, do discurso... <sup><a href="#n2">[2]</a></sup></blockquote>
+    <p>Na verdade, e sem que o autor o chegue a afirmar, podemos claramente inferir que o autor coloca o ‘sublime’ num patamar superior ao ‘belo’, porque, como expressão de um espírito elevado, o primeiro, para além de agradar, tem ainda a capacidade de provocar o êxtase. Portanto, o sublime será o Belo poético quando manifestado de forma extremada e elevada – e a prova de que o sublime é a elevação do discurso por excelência reside, para o autor, na glória eterna que o mesmo deu aos maiores escritores e poetas que o produziram.</p>
+    <p>Longino destaca-se também por ter tido a inteligência de saber separar a retórica da literatura ou poesia. De facto, qualquer discurso grandioso que emane sublimidade pode negligenciar todos os silogismos e todos os artifícios eficazes de retórica, já que o seu objectivo – e conseguido mérito –, deixa de ser a persuasão e passa a ser a pura provocação de êxtase e de admiração. Isto é, tanto o propósito como o efeito do sublime – e da sua linguagem elevada – são a exaltação do espírito e não a persuasão da mente. Para além disso, àquilo que é persuasivo podemos resistir, enquanto que perante o sublime somos completamente dominados, pois este representa sempre algo que nos ultrapassa:</p>
+    <p>Não é à persuasão, mas ao arrebatamento, que os lances geniais conduzem os ouvintes. Invariavelmente, o admirável, com o seu impacto, supera sempre o que visa persuadir e agradar: o persuasivo depende de nós, ao passo que aqueles lances geniais carreiam um poder, uma força irresistível e subjugam inteiramente o ouvinte... <sup><a href="#n3">[3]</a></sup></p>
+    
+    <p>O sublime surge ainda sempre espontânea e surpreendentemente, de forma arrebatadora:</p>
+    <blockquote>...o sublime, surgido no momento certo, tudo dispersa como um raio e manifesta, inteira, de um jacto, a força do orador. <sup><a href="#n4">[4]</a></sup></blockquote>
+    <p>Posteriormente, o autor tenta apresentar como que uma espécie de manual para oradores que queiram desenvolver as suas técnicas discursivas, mas, curiosamente, não será tanto pelos seus conselhos de oratória que os seus leitores se sentirão mais estimulados ou interessados <sup><a href="#n5">[5]</a></sup>. O que lhes captará verdadeiramente a atenção será antes tudo aquilo que Longino tem a dizer sobre o conteúdo e todo o espaço e importância que este lhe dedica. Com efeito, segundo o autor, antes de qualquer valor formal e estilístico de expressão, o objecto sublime tem que apresentar uma faculdade de conceber e provocar, em simultâneo, pensamentos elevados. Esta elevação de pensamento assume, assim, um papel central – não apenas em Longino, mas igualmente em todos os futuros pensadores da questão estética do sublime – como condição para que estejamos diante de algo sublime. Outra condição decisiva para que isso aconteça é, por conseguinte, o espírito elevado que o criador do sublime tem que ter, demonstrando e partilhando connosco uma riqueza espiritual fora do comum. Longino remata: a sublimidade será o espelho de uma mentalidade nobre e elevada.</p>
+    
+    <p>Toda esta genialidade que brota do espírito do criador carece porém de um mínimo de método e de regras que, sem lhe imporem uma direcção ou qualquer limitação, o ajudam na produção e veiculação do efeito sublime: a natureza, embora quase sempre siga leis próprias nas emoções elevadas, não costuma ser tão fortuita e totalmente sem método...” <sup><a href="#n6">[6]</a></sup></p>
+    <p>... compete ao método estabelecer âmbito e conveniência, sem esquecer que, deixados a si mesmos, sem os preceitos técnicos, sem apoio nem lastro, abandonados apenas aos seus ímpetos e arrojos deseducados, os génios correm perigo maior, pois, se muitas vezes precisam de espora, muitas outras, de freio.” <sup><a href="#n7">[7]</a></sup></p>
+    
+    <p>Para recortar uma exacta definição de sublime, Longino contrasta-o pertinentemente com os “exageros desafinados”, as “puerilidades”, os “empolamentos”, as ideias pobres e pouco elevadas, que são o oposto evidente da sublimidade e que se aproximam mais do ‘patético’ <sup><a href="#n8">[8]</a></sup> e mesmo do grotesco. Também o excesso de erudição, o pedantismo, a emoção mal colocada e o desejo bruto de querer ser mais sublime do que o sublime são atitudes que se afastam em muito da pureza e da espiritualidade da verdadeira sublimidade:</p>
+    
+    <blockquote>... vontade de lançar sempre ideias novas e de ser original, descamba no que há de mais infantil. <sup><a href="#n9">[9]</a></sup> É a emoção deslocada e vazia, onde não se requer emoção, ou desmedida, onde se requer medida. <sup><a href="#n10">[10]</a></sup></blockquote>
+    <p>Apesar do equilíbrio formal e do ‘decoro’ que se exige neste tratado anónimo para que o sublime possa florir sem que se torne patético, a ideia que mais salta à vista, por ser a mais revolucionária, é a de que a loucura e o êxtase suscitados pelo sublime prevalecem sobre a razão e de que a exaltação do indivíduo por um pensamento profundo ou uma frase grandiosa vale substancialmente mais do que mil raciocínios timidamente controlados <sup><a href="#n11">[11]</a></sup>. Ao contrário de Platão, que condena seriamente o poeta pelo contágio das paixões, Longino vem louvar a perda de razão e a louca exaltação do indivíduo, como fonte de prazer único e máximo da humanidade. Por isso, mais entusiasmado do que persuadido, o indivíduo deve ser contagiado.</p>
+    <p>Como já tivemos oportunidade de avançar, a definição que o Longino faz do sublime, apesar de predominantemente associada à retórica, não se limita aos mecanismos de elevação formal do estilo e insiste mesmo numa condição de transcendência que justifica o reconhecimento do arrebatamento pelo ouvinte. O objecto sublime, porque dotado de conteúdo profundo, resiste a mais de uma leitura, obrigando a pensar mais além: Verdadeiramente grande é o texto com muita matéria para reflexão, de árdua ou, antes, impossível resistência e forte lembrança, difícil de apagar.” <sup><a href="#n12">[12]</a></sup></p>
+    
+    
+    <p>Para além disso (e ainda mais relevante), a natureza valorativa e emocional do objecto sublime provoca o sentimento de cumplicidade e comoção em relação à humanidade, pois esta contém em si não só um indivíduo capaz de criar o sublime, mas também outro capaz de o contemplar e partilhar:</p>
+    <p>É da natureza da nossa alma deixar-se de certo modo empolgar pelo verdadeiro sublime, ascender a uma altura soberba, encher-se de alegria e exaltação, como se ela mesma tivesse criado o que ouviu.” <sup><a href="#n13">[13]</a></sup> Resta-nos ainda acrescentar todos requisitos avançados por Longino para que se possa produzir o sublime. Assim, para começar, como pressuposto imprescindível temos o dom da palavra, sem o qual tudo será em vão. Depois, como condições fundamentais de sublimidade, Longino considera, em primeiro lugar, a capacidade de aspirar a pensamentos elevados e, em segundo lugar, a encarnação de uma emoção veemente e inspirada, sendo estas duas condições inatas ao indivíduo. As outras três condições, que completam o leque, são adquiridas pela prática: uma certa disposição e moldagem das figuras, a nobreza de expressão e a composição com vista à dignidade e à elevação <sup><a href="#n14">[14]</a></sup>.</p>
+    <p>O Tratado de Longino, ao contrário das “Poéticas” de Aristóteles e de Horácio, terá permanecido praticamente esquecido até à sua reabilitação por Boileau. A partir de então, as ideias de Longino vão servir os objectivos da tentativa de reforma neoclássica das letras e das artes, muito embora, mais tarde, as mesmas acabem por contribuir, paradoxalmente, para a superação inadiável do próprio Neoclassicismo pelo (pré)Romantismo.</p>
+    <h2 class="eh">II – Mark Rothko e a sua obra</h2>
+    <p>Nascido na Rússia em 1903, Mark Rothko emigra com dez anos para os Estados Unidos, país que o irá acolher e projectar como um dos artistas fundamentais de todo o século XX. Logo em 1923, Rothko muda-se para Nova Iorque, onde contribuirá decisivamente para a mítica reputação e atmosfera artística dessa grande cidade. Assiste a algumas aulas na Art Students League – embora, mais tarde, tenha afirmado por diversas vezes que era essencialmente um simples autodidacta – e, em 1935, torna-se rapidamente conhecido por ser cofundador do grupo de artistas The Ten, que lutou pela melhoria das condições de exposições de jovens artistas em Nova Iorque. Os primeiros quadros de Rothko são de um estilo puramente figurativo e expressionista, mas no início dos anos 40 o movimento surrealista europeu acaba por ter uma influência profunda nos artistas da escola de Nova Iorque e Rothko não foge à regra: abandona as suas tendências expressionistas, concentrando-se agora num simbolismo quase arcaico e em formas biomórficas para exprimir as emoções básicas que estão no centro da mitologia antiga. Já nos finais da mesma década, mesmo antes de ser membro fundador da New York School, Rothko elimina da sua arte (e em definitivo) toda a figura humana, dando ênfase total à universalidade do seu simbolismo. As enormes dimensões que as suas telas passam a assumir, servem apenas para o observador estabelecer um contacto mais íntimo com as suas obras, quase como se pudesse entrar no próprio quadro.</p>
+    <p>Nos anos 60, porém, a paleta de Rothko torna-se mais sombria e obscura, mais próxima da visão do pintor sobre a condição humana. Por fim, em 1970, quando Rothko desiste da própria vida <sup><a href="#n15">[15]</a></sup>, essa mudança cromática é vista por muitos como um reflexo do seu extremo estado depressivo, mas Rothko reclamará até ao fim o carácter universal dos seus quadros.</p>
+    <p>Conseguir descrever por palavras a reacção que se tem perante uma pintura de Rothko não é tarefa fácil – ela é frequentemente descrita como uma experiência mística e espiritual. À primeira vista, os seus quadros mais conhecidos parecem ser pintura abstracta pura: telas de grande escala com formas rectângulares que, simultaneamente, se projectam para fora do quadro e para ele se retraem de novo, como se flutuassem. No entanto, Rothko sempre insistiu que os seus quadros iam mais além de simples abstracções. As formas flutuantes e pulsativas, na verdade, pretendem expressar a essência do drama humano universal. Acima de tudo, segundo o próprio Rothko, elas transmitem emoções – tais como a tragédia, o êxtase, o desespero, a elação e o destino. Este aspecto do conteúdo inerente à obra era muito mais importante para Rothko do que as cores e as formas usadas, tanto mais que o mesmo se recusou sempre a conotar o seu trabalho com o de outros pintores experimentais, como os Color Field Painters, com os quais, apesar de tudo, continua a ser erradamente associado <sup><a href="#n16">[16]</a></sup>.</p>
+    
+    <h2 class="eh">III – O sublime em Rothko</h2>
+    <p>Vários críticos e teóricos têm classificado a obra de Rothko como uma criação eivada de sublimidade e, por isso mesmo, de um transcendentalismo e de uma espiritualidade extremas num tempo, paradoxalmente, cada vez mais secular. De facto, a sua obra adquiriu um lugar único em toda arte do século XX pela sua profunda e séria originalidade, não só ao nível formal – onde praticamente ninguém antes dele terá dado tanta primazia e lugar de destaque à cor em si mesma, abandonando, por completo, o traço e a linha –, mas também ao nível temático – pela maneira inovadora como consegue transmitir uma ideia emocional com elementos puramente formais, desprovidos de qualquer código textual ou cultural. Sobre esta inovação libertária que rompe com toda a tradição do passado, Barnett Newman – pintor também inserido no Expressionismo Abstracto, cuja obra, embora sem a mesma aclamação, se assemelha em muito ao universo de Mark Rothko –, diz o seguinte num polémico artigo, que cedo se transformou numa espécie de manifesto do Expressionismo Abstracto:</p>
+    <p>We [abstract expressionist artists, including him and Rothko] are reasserting man’s natural desire for the exalted, for a concern with our relationship to the absolute emotions. We do not need the obsolete props of an outmoded and antiquated legend. We are creating images whose reality is self-evident and which are devoid of the props and crutches that evoke associations with outmoded images… We are freeing ourselves of the impediments of memory, association, nostalgia, legend, myth, or what have you, that have been the devices of Western European painting. Instead of making ‘cathedrals’ out of Christ, man, or ‘life’, we are making it out of ourselves, out of our own feelings. The image we produce is the self-evident one of revelation, real and concrete, that can be understood by anyone who will look at it without the nostalgic glasses of history. <sup><a href="#n17">[17]</a></sup></p>
+    
+    <p>Na esteira do raciocínio de Newman, percebemos facilmente onde este grupo de artistas, nomeadamente Rothko, pretende chegar: à reinvenção de toda a criação artística. Despida de todas as referências culturais da civilização ocidental, a obra de arte pode renascer num estado bruto e virginal – extraída única e directamente do íntimo do artista – e devolver emoções absolutamente puras e primordiais, livres de preceitos, tanto estilísticos como culturais, como se as descobríssemos pela primeira vez. Neste sentido e relativamente à sublimidade, Rothko irá, essencialmente, tentar resgatar o efeito sublime dos lugares-comuns em que o mesmo caiu e se esgotou – tais como, os castelos em ruínas, as falésias vertiginosas, os ‘mares’ violentos, os vulcões e as brumas de uma tempestade – para que o observador volte a sentir esse ‘prazer negativo’ de que nos falava Kant.</p>
+    
+    <p>Nesse intuito, Rothko aperfeiçoará uma técnica particular e radical de preencher toda a tela e de, em simultâneo, gerar uma sensação de sublimidade através de combinações simples de Cor, Luz e Espaço.</p>
+    <p>Será precisamente na exegese aprofundada – que se segue – da obra de Rothko, que veremos com maior clareza os pontos de confluência da mesma com as ideias de Longino, naquilo que concerne à sublimidade latente em ambas.</p>
+    
+    <p>De facto, tal como Longino apontara para a necessidade e importância da forma na obtenção do sublime, Rothko vai colocar toda a sua técnica ao serviço do desejado efeito de sublimidade, sendo que, tanto em Longino como em Rothko, o que realmente interessa é o conteúdo – e não o estilo, que deverá apenas servir o primeiro. Pintadas com finas camadas de tinta que permitem à cor que está por detrás emergir com intensidade, as telas saturadas de Rothko parecem irradiar de si mesmas uma fonte de luz quase milagrosa. Não será este efeito exactamente o mesmo de que nos fala Longino (em excerto já citado na primeira secção do presente trabalho e, agora, relembrado)?:</p>
+    <blockquote>...o sublime, surgido no momento certo, tudo dispersa como um raio e manifesta, inteira, de um jacto, a força do orador. <sup><a href="#n18">[18]</a></sup></blockquote>
+    <p>Os famosos rectângulos flutuantes oscilam entre a superfície e o fundo, ou melhor, entre uma nitidez e uma desfocagem, criando desse modo uma tensão não apenas dentro da composição mas também na mente do observador. A percepção simultânea de um espaço que oscila entre o finito e o infinito, provocada pelo quadro, está muito próxima de alguns traços com que Kant define o sublime:</p>
+    
+    <p>o sublime, contrariamente, pode também ser encontrado num objecto sem forma, na medida em que seja representada nele uma ilimitação ou por ocasião desta e pensada além disso na sua totalidade. <sup><a href="#n19">[19]</a></sup></p>
+    
+    <p>Também a ampla expansão de cor que inunda qualquer quadro de Rothko nos transmite uma sensação de calma e de isolamento que possibilita uma melhor contemplação do universo, tal como o monge solitário diante do mar, pintado por Caspar David Friedrich, cujo o quadro se assemelha em muito, ao nível do formato, à obra Blue Green and Brown de Rothko. Ambos os quadros são reproduzidos de seguida, para um melhor exercício de comparação: Mönch am Meer, Caspar David Friedrich O poder, que os quadros de Rothko têm, de impulsionar uma reacção emocional e mesmo religiosa, levou à criação da famosa casa-museu Rothko Chapel em Houston, no Texas, onde uma pessoa de qualquer crença pode ir e tentar encontrar um sentido perante as enormes telas que preenchem o recinto <sup><a href="#n20">[20]</a></sup> – como se fosse o próprio monge a visitá-lo. É nestas abstracções coloridas de Rothko que vemos o propósito maior do sublime: a evocação de emoções profundas que vão levar o observador a pensar e questionar a sua relação com o universo. No fundo, trata-se aqui da tal suscitação das emoções através da expressão de um espírito e pensamento elevados com o poder de provocar o êxtase, de que nos falava Longino.</p>
+    
+    <p>Vejamos agora a curiosa relação que tanto Rothko como todos os outros artistas inseridos no Expressionismo Abstracto estabelecem com o Romantismo, segundo a diferente representação que fazem da sublimidade. Se, por um lado, ela é uma relação de aproximação e de nítida influência que o Romantismo exerce sobre estes artistas do séc. XX, mormente ao nível temático, por outro lado, ela representará também uma distanciação dos mesmos artistas em relação ao próprio Romantismo, por sua vez ao nível formal e figurativo.</p>
+    <p>No que concerne a esse regresso à temática do sublime tão presente no Romantismo, o trabalho de Rothko, por exemplo, reconstitui claramente essa busca romântica de uma arte que consiga exprimir uma sensação de mistério todo-poderoso, apresentando também explícitas associações religiosas. Como muitos artistas do seu tempo e movimento, Rothko foi procurar inspiração aos pintores da tradição paisagística do ‘Romantismo Nórdico’, especialmente a John Martin e a Turner, que “estavam como que ‘assombrados’ por visões apocalípticas que transformavam a matéria e os trabalhos do homem em turbilhões e convulsões cósmicas" <sup><a href="#n21">[21]</a></sup>. Os quadros de Turner oferecem-nos essencialmente imagens dos elementos do ar, da terra, do fogo e da água. Neles existe o prazer repetido de voltar atrás ao caos primordial do mundo, onde tudo é sem forma e vazio <sup><a href="#n22">[22]</a></sup>. “[Houve mesmo quem dissesse que as paisagens de Turner não eram mais do que simples imagens do ‘nada’ <sup><a href="#n23">[23]</a></sup>]”. Esta definição pode, sem dúvida, ser igualmente aplicada à obra de Rothko, tal como podemos confrontar:</p>
+    <p class="cap" style="color: var(--dim); font-size: 14px; font-style: italic; margin: -6px 0px 18px;">Blue Green and Brown, Mark Rothko</p>
+    <p class="cap" style="color: var(--dim); font-size: 14px; font-style: italic; margin: -6px 0px 18px;">Colour Beginning, J. M. W.Turner</p>
+    <p>Já no que diz respeito a essa distanciação de Rothko relativamente à era romântica, ela reside basicamente na total aniquilação da forma e do traço e no abandono definitivo dos processos representativos e figurativos. Portanto, se Rothko se aproxima tematicamente dos românticos, também se afasta, simultaneamente, dos mesmos, no modo de representar e de devolver esses temas comuns de sublimidade. Cria uma nova representação do sublime, que se baseia num processo de reduzir as ideias à representação das mesmas em cores e manifestações disformes, até que reste apenas a emoção <sup><a href="#n24">[24]</a></sup>.</p>
+    <p>De facto, para Rothko, a melhor maneira de aceder à emoção sublime seria a de não confundir o observador com símbolos ou imagens (opinião defendida no artigo de Newman que já tivemos oportunidade de referir anteriormente) mas antes deixá-lo experimentar a emoção em primeira-mão, quando confrontado com as suas largas e luminosas telas. Por isso mesmo, Rothko avisava frequentemente que o observador dos seus quadros se deveria posicionar apenas a dois passos da tela, para sentir com maior intensidade esse efeito de grandeza, de vastidão e de infinito. Também esta indicação para uma melhor percepção do sublime nos faz recordar as ideias de Longino sobre a forma como nos devemos deixar dominar pelo sublime:</p>
+    
+    <blockquote>... o que nos exalta e arrebata com admiração diz mais do que aquilo que apenas persuade ou gratifica <sup><a href="#n25">[25]</a></sup></blockquote>
+    <p>Rothko não queria ser visto como um pintor de experimentações de cor ou como um 'obcecado por rectângulos'. Preferia pensar no seu trabalho ao nível de conteúdo e não ao nível do estilo, pretendendo que o mesmo evocasse grandes temas como a tragédia, o êxtase, a morte, a eternidade. A sua pintura era antes de mais uma experiência trágica:</p>
+    <p>I think of my pictures as dramas; the shapes in the pictures are the performers. They have been created from the need for a group of actors who are able to move dramatically without embarrassment and execute gestures without shame.” <sup><a href="#n26">[26]</a></sup></p>
+    
+    <p>O observador deveria desfazer-se em lágrimas, quando mergulhado no magnetismo das cores dos seus painéis. Portanto, em Rothko, concluímos que em vez de uma representação do sublime – como faziam os românticos e todos os artistas até essa altura –, temos, sim, uma verdadeira experimentação do próprio sublime. Sem símbolos ou figuras como intermediários entre o objecto sublime e o observador, o sublime é-nos oferecido em estado bruto, de tal modo que nos sentimos indefesos e transportados para um ambiente primordial e reservado. O efeito dessa anulação do intermediário efectuada por Rothko pode ser facilmente observado na comparação das seguintes telas: Orange and Blue, Mark Rothko Wanderer Above the Sea of Fog, Caspar David Friedrich Rothko não estava minimamente interessado na representação. Como o próprio diz:</p>
+    
+    
+    <p>Não estou interessado na relação entre a cor ou a forma ou outra coisa qualquer... Estou interessado apenas em exprimir as emoções humanas mais básicas – tragédia, êxtase, fatalidade e por aí em diante – e o facto de muitas pessoas se destroçarem e chorarem quando confrontadas com os meus quadros demonstra que estou, no fundo, a comunicar com essas emoções humanas mais básicas. As pessoas que choram perante os meus quadros estão a ter a mesma experiência religiosa que eu tive quando os pintei. E, se alguns, como dizem, apenas são movidos pelas relações de cor que neles existem, então não entendem nada <sup><a href="#n27">[27]</a></sup>.</p>
+    
+    
+    
+    <p>Também Longino, como vimos, defendia que o conteúdo era sempre mais importante do que a forma, facto que em Rothko é absolutamente central e decisivo para se compreender a sua obra.</p>
+    <p>Resta-nos, por fim, avançar com uma pequena crítica em relação a essa fortíssima obsessão de Rothko em sentir e fazer sentir a sublimidade, especialmente na ‘Capela’ de Houston, por si elaborada e realizada. Sendo o sublime algo que, repentinamente, nos assalta e violenta a imaginação – ultrapassando-a –, deve ser ele a vir ao encontro do homem de forma surpreendente e não o homem a procurá-lo de forma interessada. Ao se procurar a emoção do sublime de forma tão obsessiva e intoxicante – como ir a uma capela –, corre-se o sério risco de a mesma ser pervertida na sua essência, pois ela acabará inevitavelmente por ficar saturada e banalizada. O sublime será sempre algo espontâneo e inesperado, pois só assim nos poderá impressionar e estimular.</p>
+    <h2 class="eh">Conclusão</h2>
+    <p>Ao longo da exposição que agora damos por terminada pudemos ver sobre variadíssimos aspectos a forma como a experiência da sublimidade foi sendo entendida e transmitida sob diferentes ângulos e perspectivas. Vimos com maior detalhe o modo como homens de épocas tão diferentes como Rothko e Longino (e mesmo os românticos) se afastam na maneira de exprimir formalmente o sublime, embora se aproximem na visão partilhada da sua essência: o sublime representa o sentimento mais e elevado e valioso que o ser humano pode sentir e veicular. Através dele sentimos todo o poder ameaçador do divino e da natureza, confrontando-nos com a mortalidade e o eterno: aventuramo-nos por territórios que nos transcendem, mas que existem apenas porque os pensamos. Reflectimos igualmente, à luz de diversas ideias, essa faculdade fascinante do sublime de ser veículo da aparição do absoluto ao homem. O sublime será mesmo a própria possibilidade de aparição do absoluto no homem, por um acto consciente do ser que vê e se abandona ao objecto contemplado para que o absoluto nele aconteça (ou essa impressão de absoluto nele aconteça).</p>
+    <p>A questão que inquieta tanto Longino como Rothko é a de saber como é que se pode estar mais próximo da sublimidade, depois de perceberem que o sentimento da mesma é que faz de nós humanos. Se Longino procurava limar e aperfeiçoar toda a retórica poética no sentido de melhor produzir o efeito sublime, Rothko esforçou-se, até ao fim dos seus trágicos dias, em colocar, de forma inovadora, o sublime mais próximo das pessoas, oferecendo-o através da pintura no seu estado bruto, como um diamante colorido ainda por polir.</p>
+    <p class="cap" style="color: var(--dim); font-size: 14px; font-style: italic; margin: -6px 0px 18px;">Pedro S. Castanheira</p>
+    <p>[Trabalho apresentado em Teorias e Estéticas Literárias, 2º. Semestre do ano lectivo de 2002-2003]</p>
+    <h2 class="eh">Notas</h2>
+    <p class="note">Yellow, Orange, Red on Orange, Mark Rothko</p>
+    <p class="note"><span id="n1"></span>[1] Daqui em diante, ao longo do presente estudo, optámos por designar o referido autor pelo nome de Longino (em detrimento de outras hipóteses como as de Pseudo-Longino ou de Anónimo), por se tratar da denominação mais comum.</p>
+    <p class="note"><span id="n2"></span>[2] Tratado do Sublime de Dionísio Longino, trad. Custodio José d’ Oliveira, introd. e actualização do texto por Maria Leonor Carvalhão Buescu, Lisboa: Imprensa Nacional-Casa da Moeda, 1984.</p>
+    <p class="note"><span id="n3"></span>[3] Longino: Op. Cit.</p>
+    <p class="note"><span id="n4"></span>[4] Longino: Op. Cit.</p>
+    <p class="note"><span id="n5"></span>[5] Pois, relativamente a questões técnicas como estas, havia já, à data, literatura mais que suficiente e mentores tão eminentes como Cícero e Quintiliano, para além do próprio Aristóteles.</p>
+    <p class="note"><span id="n6"></span>[6] Longino: Op. Cit.</p>
+    <p class="note"><span id="n7"></span>[7] Longino: Op. Cit.</p>
+    <p class="note"><span id="n8"></span>[8] Mais tarde, sobre esta fronteira muito ténue e quase invisível entre o sublime e o patético e que faz com que tão rapidamente um sentimento sublime se transforme, de súbito, num sentimento patético, são de grande relevo e mérito as ideias estéticas de Schiller nos seus Textos sobre o Belo, o Sublime e o Trágico, trad. e introd. Teresa Rodrigues Cadete, Lisboa: Imprensa Nacional-Casa da Moeda, 1997.</p>
+    <p class="note"><span id="n9"></span>[9] Longino: Op. Cit.</p>
+    <p class="note"><span id="n10"></span>[10] Longino: Op. Cit.</p>
+    <p class="note"><span id="n11"></span>[11] Neste aspecto, Longino parece antever e perceber perfeitamente não só a ambiguidade como a importância, na história da Estética, do conceito de sublime, tal como Aguiar e Silva o vê: “O sublime harmoniza-se, sob certos aspectos, com alguns dos princípios do classicismo: longe de exigir rebuscamentos e complicações, o sublime nasce, como o próprio Boileau observa na sua décima Réflexion Critique sobre Longino, de um estilo simples e natural, assim se conciliando com os ideais de naturalidade e de simplicidade, próprios do classicismo. Todavia, sob outros aspectos, decerto mais relevantes, o sublime constitui um valor que está em contradição com o sistema das teorias do classicismo, tendo indubitavelmente contribuído para a dissolução deste mesmo sistema. Com efeito, apesar dos esforços de Rapin, de Boileau e de outros autores para demonstrar que o sublime obedece a determinadas “regras misteriosas e ocultas da arte”, o sublime é irredutível à razão e escapa ao código das regras. Defender o sublime equivale a reconhecer na génese, na estrutura e no significado da obra poética um horizonte de liberdade e uma presença de forças desconhecidas da imaginação e do sentimento – o famoso je-ne-sais-quoi de tantos preceptistas do classicismo – que não é possível conciliar com os fundamentos racionais da doutrina clássica. Não foi sem motivo justo que modernos como Charles Perrault, Saint-Evremond e Fontenelle, estritos advogados do racionalismo clássico, combateram as teorias do sublime, condenando como obscuridade e confusão o que, nas odes de Píndaro, Boileau exaltava como expressão paradigmática do sublime. E também não foi sem motivo que as teorias de Longino desempenharam uma apreciável influência na estética do pré-romantismo europeu, em especial através de autores como Young e Burke [...]”in Vítor Aguiar e Silva, Teoria da Literatura, Coimbra, Livraria Almedina, 1992, p.521.</p>
+    <p class="note"><span id="n12"></span>[12] Longino: Op. Cit.</p>
+    <p class="note"><span id="n13"></span>[13] Longino: Op. Cit.</p>
+    <p class="note"><span id="n14"></span>[14] Adiante na nossa exposição, quando analisarmos o sublime em Rothko, veremos como o quadro de premissas para o efeito de sublimidade, aqui avançado por Longino, permanecerá exactamente o mesmo, exceptuando a óbvia necessidade de substituirmos as palavras por cores.</p>
+    <p class="note"><span id="n15"></span>[15] Suicida-se pela madrugada no seu próprio estúdio em Nova Iorque.</p>
+    <p class="note"><span id="n16"></span>[16] Rothko acabou por ser incluído pela crítica no movimento do ‘Expressionismo Abstracto’, apesar de o próprio ter sido sempre contra qualquer tipo de classificação por rótulos.</p>
+    <p class="note"><span id="n17"></span>[17] Excerto do artigo ‘The Sublime is Now’, por Barnett Newman, originalmente publicado in: Tiger’s Eye, vol. I, nº 6, December 1948, pp. 51-53.</p>
+    <p class="note"><span id="n18"></span>[18] Longino: Op. Cit. Frase já citada na pp.6 da presente exposição.</p>
+    <p class="note"><span id="n19"></span>[19] Kant: “Crítica da Faculdade do Juízo”, §23, 75.</p>
+    <p class="note"><span id="n20"></span>[20] “[Das oito paredes que existem, três contêm trípticos, quatro apresentam painéis únicos e a restante é a da entrada. As telas criam a sua própria hierarquia em termos de humor, forma e sequência de variações cada vez mais sombrias em chumbo, castanho e preto, sugerindo uma nova espécie de ritual numa dimensão indefinível, mas, mesmo assim, universal]”. In: CLEARWATER, Bonnie: Mark Rothko: Works on Paper, New York: Hudson Hills Press, 1984.</p>
+    <p class="note"><span id="n21"></span>[21] Rosenblum, Robert: Modern Painting and the Northern Romantic Tradition: Friedrich to Rothko, New York: Harper &amp; Row, 1975.</p>
+    <p class="note"><span id="n22"></span>[22] Fala-se aqui da pura aniquilação da forma, ou melhor, de uma ‘avoid of form’, tão em voga no séc.XX em artistas como o próprio Rothko, Newman, Pollock, Tapiés...</p>
+    <p class="note"><span id="n23"></span>[23] Rosenblum, R.: Op. Cit.</p>
+    <p class="note"><span id="n24"></span>[24] “O sublime consiste num esforço de destruir a forma, onde a forma pode aparecer sem forma.” In: NEWMAN, Barnett: Op. Cit.</p>
+    <p class="note"><span id="n25"></span>[25] Longino: Op. Cit.</p>
+    <p class="note"><span id="n26"></span>[26] Rothko, Mark: The Romantics Were Prompted, originalmente publicado in: Possibilities, I, New York, 1947, pp.84.</p>
+    <p class="note"><span id="n27"></span>[27] CLEARWATER, Bonnie: Op. Cit.</p>
+    <h2 class="eh">Bibliografia</h2>
+    <p class="bib">BENNETT, Jonathan: Kant´s Analytic, University Press, Cambridge, 1997;</p>
+    <p class="bib">BURKE, Edmund: A Critical Enquiry into the Origin of Our Ideas of the Sublime and the Beautiful, Routledge &amp; Kegan Paul, London, 1967;</p>
+    <p class="bib">BYER, Raymond: História da Estética, ed. Estampa, Lisboa, 1995;</p>
+    <p class="bib">CLEARWATER, Bonnie: Mark Rothko: Works on Paper, Hudson Hills Press, New York, 1984;</p>
+    <p class="bib">Enciclopédia Luso-Brasileira de Cultura, ed. Verbo, Lisboa, s/d;</p>
+    <p class="bib">GAGE, John: J.M.W.Turner: A Wonderful Range of Mind, Yale University Press, New Haven and London, 1987;</p>
+    <p class="bib">KANT, Immanuel (1790): Crítica da Faculdade do Juízo, Imprensa Nacional – Casa da Moeda, Lisboa;</p>
+    <p class="bib">LONGINO: Tratado do Sublime, trad. Custodio José d’ Oliveira, introd. e actualização do texto por Maria Leonor Carvalhão Buescu, Imprensa Nacional-Casa da Moeda, Lisboa, 1984;</p>
+    <p class="bib">ROSENBLUM, Robert: Modern Painting and the Northern Romantic Tradition: Friedrich to Rothko, Harper &amp; Row, New York, 1975;</p>
+    <p class="bib">SCHILLER, Friedrich: Textos sobre o Belo, o Sublime e o Trágico, trad. e introd. Teresa Rodrigues Cadete, Imprensa Nacional-Casa da Moeda, Lisboa, 1997;</p>
+    <p class="bib">SILVA, Vítor Aguiar e : Teoria da Literatura, Livraria Almedina, Coimbra, 1992.</p>
+    <p class="note" style="margin-top:40px">© Pedro Castanheira. Publicado originalmente pela Secção de Estudos Alemães da FCSH/UNL, 2003. <a href="https://helenabarbas.net/alunos/Rothko_Sublime_P_Castanheira.pdf" rel="noopener">Versão original em PDF</a>.</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Pedro Castanheira. <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+</body>
+</html>
