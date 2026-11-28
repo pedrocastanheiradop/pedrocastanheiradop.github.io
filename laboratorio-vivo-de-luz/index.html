@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias — ou escreverias — num dicionário de luz?">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? E qual acrescentarias?">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Laboratório Vivo de Luz — Pedro Castanheira">
-<meta property="og:description" content="Que palavra / entrada procurarias — ou escreverias — num dicionário de luz?">
+<meta property="og:description" content="Que palavra procurarias num dicionário de luz? E qual acrescentarias?">
 <meta property="og:url" content="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:image" content="https://pedrocastanheira.eu/img/dicionario-de-luz-pedro-castanheira-02.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -184,18 +184,21 @@
   <div class="wrap" style="max-width:760px">
     <p style="font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px">Laboratório Vivo de Luz</p>
     <form id="pc-lab">
-      <label for="palavra" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,6vw,58px);line-height:1.12;margin-bottom:10px">Que palavra / entrada procurarias — ou escreverias — num dicionário de luz?</label>
-      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:30px">Which word / entry would you look up — or write — in a dictionary of light?</p>
-      <input id="palavra" name="palavra" required autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
-      <button type="submit" class="badge" style="margin-top:22px;font-size:17px;padding:10px 24px;background:none;cursor:pointer">Enviar · Send →</button>
-      <p style="font-size:13px;color:var(--dim);margin-top:26px;max-width:560px">Ao enviar, abre-se o teu email com a tua palavra ou entrada. A resposta é anónima e pode ser usada na investigação de doutoramento de Pedro Castanheira (NOVA FCSH). · Sending opens your email with the word; answers are anonymous and may be used in this doctoral research. <a href="/dicionario-vivo-de-luz/" style="color:var(--dim)">Sobre o projeto</a></p>
+      <label for="procurarias" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px">Que palavra procurarias num dicionário de luz?</label>
+      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">Which word would you look up in a dictionary of light?</p>
+      <input id="procurarias" name="procurarias" autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
+      <label for="acrescentarias" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px;margin-top:56px">E qual acrescentarias?</label>
+      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">And which one would you add?</p>
+      <input id="acrescentarias" name="acrescentarias" autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
+      <button type="submit" class="badge" style="margin-top:28px;font-size:17px;padding:10px 24px;background:none;cursor:pointer">Enviar · Send →</button>
+      <p style="font-size:13px;color:var(--dim);margin-top:26px;max-width:560px">Ao enviar, abre-se o teu email com as tuas respostas. A resposta é anónima e pode ser usada na investigação de doutoramento de Pedro Castanheira (NOVA FCSH). · Sending opens your email with your answers; answers are anonymous and may be used in this doctoral research. <a href="/dicionario-vivo-de-luz/" style="color:var(--dim)">Sobre o projeto</a></p>
     </form>
   </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
 <script>
-document.getElementById('pc-lab').addEventListener('submit',function(e){e.preventDefault();var w=e.target.palavra.value.trim();location.href='mailto:castanheira.cine@gmail.com?subject='+encodeURIComponent('Laboratório Vivo de Luz — '+w)+'&body='+encodeURIComponent('Laboratório Vivo de Luz\n\nPalavra / entrada: '+w+'\n');});
+document.getElementById('pc-lab').addEventListener('submit',function(e){e.preventDefault();var p=e.target.procurarias.value.trim(),a=e.target.acrescentarias.value.trim();if(!p&&!a){e.target.procurarias.focus();return;}location.href='mailto:castanheira.cine@gmail.com?subject='+encodeURIComponent('Laboratório Vivo de Luz — '+(p||a))+'&body='+encodeURIComponent('Laboratório Vivo de Luz\n\nProcuraria: '+(p||'—')+'\nAcrescentaria: '+(a||'—')+'\n');});
 </script>
 </body>
 </html>
