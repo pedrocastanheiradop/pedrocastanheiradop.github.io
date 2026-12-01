@@ -180,42 +180,164 @@
   </div>
 </nav>
 <main>
-<section style="min-height:78vh;display:flex;align-items:center;padding:100px 0 60px">
+<style>
+.lab-q{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px}
+.lab-en{color:var(--dim);font-size:17px;margin-bottom:22px}
+.lab-in{width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit}
+.lab-btn{margin-top:28px;font-size:17px;padding:10px 24px;background:none;cursor:pointer}
+.lab-btn.ghost{border-color:var(--line);color:var(--dim)}
+.lab-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lab-row .lab-btn{margin-top:18px}
+#lab-c{width:100%;height:auto;display:block;background:#000;border:1px solid var(--line);margin-top:18px}
+.lab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.lab-chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.lab-chips span.new{color:var(--dim);border-style:dashed}
+.lab-teach{margin-top:28px;padding:20px 22px;border:1px dashed #4a4239;background:#151311}
+.lab-teach h3{font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-bottom:4px}
+.lab-teach .g{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.lab-teach .g b{font-weight:500;font-size:13px;color:var(--dim);width:100px}
+.lab-teach button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.lab-teach button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(224,164,88,.08)}
+.lab-prompt{background:#151311;border:1px solid var(--line);padding:14px 16px;margin-top:10px;font-size:15px;color:#d9d1c4;white-space:pre-wrap}
+.lab-small{font-size:13px;color:var(--dim)}
+.lab-consent{display:flex;gap:12px;align-items:flex-start;margin-top:34px;font-size:15px;line-height:1.5;cursor:pointer;max-width:640px}
+.lab-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e0a458}
+.lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}
+</style>
+<section style="min-height:78vh;padding:100px 0 60px">
   <div class="wrap" style="max-width:760px">
     <p style="font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px">Laboratório Vivo de Luz</p>
-    <form id="pc-lab">
-      <label for="procurarias" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px">Que palavra procurarias num dicionário de luz?</label>
-      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">Which word would you look up in a dictionary of light?</p>
-      <input id="procurarias" name="procurarias" autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
-      <label for="acrescentarias" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px;margin-top:56px">E qual acrescentarias?</label>
-      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">And which one would you add?</p>
-      <input id="acrescentarias" name="acrescentarias" autocomplete="off" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit">
-      <label for="semnome" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px;margin-top:56px">Esquece o nome que lhe deste. Como a dirias sem palavras?</label>
-      <p lang="en" style="color:var(--dim);font-size:17px;margin-bottom:22px">Forget the name you gave it. How would you say it without words?</p>
-      <textarea id="semnome" name="semnome" rows="3" style="width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit;resize:vertical"></textarea>
-      <p style="font-size:14px;color:var(--dim);margin-top:10px">Um gesto, um som, uma imagem — descreve-o aqui, ou envia fotos e áudios na conversa do WhatsApp. · A gesture, a sound, an image — describe it here, or send photos and voice notes in the WhatsApp chat.</p>
-      <label style="display:flex;align-items:center;gap:12px;margin-top:26px;font-size:17px;cursor:pointer"><input type="checkbox" name="fotos" style="width:20px;height:20px;accent-color:#e0a458"> 📷 Quero juntar fotos · I'll add photos</label>
-      <button type="submit" class="badge" style="margin-top:28px;font-size:17px;padding:10px 24px;background:none;cursor:pointer">Enviar por WhatsApp · Send via WhatsApp →</button>
-      <p style="font-size:13px;color:var(--dim);margin-top:26px;max-width:560px">Ao enviar, abre-se o WhatsApp com as tuas respostas já escritas: só tens de carregar em enviar e, se quiseres, juntar fotos (📎 ou 📷). As respostas podem ser usadas, sem identificar ninguém, na investigação de doutoramento de Pedro Castanheira (NOVA FCSH). · Sending opens WhatsApp with your answers already written: just press send and, if you like, add photos. Answers may be used, without identifying anyone, in this doctoral research.</p>
+
+    <form id="pc-lab" novalidate>
+      <label class="lab-q" for="procurarias">Que palavra procurarias num dicionário de luz?</label>
+      <p lang="en" class="lab-en">Which word would you look up in a dictionary of light?</p>
+      <input class="lab-in" id="procurarias" name="procurarias" autocomplete="off" maxlength="200">
+      <label class="lab-q" for="acrescentarias" style="margin-top:56px">E qual acrescentarias?</label>
+      <p lang="en" class="lab-en">And which one would you add?</p>
+      <input class="lab-in" id="acrescentarias" name="acrescentarias" autocomplete="off" maxlength="200">
+      <label class="lab-q" for="semnome" style="margin-top:56px">Esquece o nome que lhe deste. Como a dirias sem palavras?</label>
+      <p lang="en" class="lab-en">Forget the name you gave it. How would you say it without words?</p>
+      <textarea class="lab-in" id="semnome" name="semnome" rows="3" maxlength="1000" style="resize:vertical"></textarea>
+      <p class="lab-small" style="font-size:14px;margin-top:10px">Um gesto, um som, uma imagem — descreve-o aqui. · A gesture, a sound, an image — describe it here.</p>
+      <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
     </form>
-    <style>.pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}</style>
-    <div class="pc-qr" style="align-items:center;gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" width="150" height="150" role="img" aria-label="QR code: pedrocastanheira.eu/laboratorio-vivo-de-luz"><rect width="41" height="41" fill="#fff"/><path fill="#0d0c0b" d="M4 4h7v1h-7zM13 4h4v1h-4zM18 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM17 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h4v1h-4zM24 6h4v1h-4zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM19 7h1v1h-1zM24 7h2v1h-2zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM19 8h1v1h-1zM21 8h2v1h-2zM25 8h1v1h-1zM27 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h4v1h-4zM18 11h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h4v1h-4zM17 12h3v1h-3zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h5v1h-5zM33 12h3v1h-3zM4 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM18 13h2v1h-2zM23 13h1v1h-1zM26 13h2v1h-2zM32 13h3v1h-3zM5 14h2v1h-2zM9 14h2v1h-2zM13 14h3v1h-3zM19 14h2v1h-2zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h3v1h-3zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h3v1h-3zM8 15h1v1h-1zM11 15h3v1h-3zM15 15h2v1h-2zM18 15h3v1h-3zM27 15h8v1h-8zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h2v1h-2zM12 16h3v1h-3zM17 16h2v1h-2zM20 16h3v1h-3zM24 16h1v1h-1zM27 16h5v1h-5zM35 16h2v1h-2zM5 17h5v1h-5zM11 17h2v1h-2zM14 17h5v1h-5zM20 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM30 17h2v1h-2zM34 17h3v1h-3zM7 18h4v1h-4zM12 18h2v1h-2zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h2v1h-2zM25 18h1v1h-1zM28 18h3v1h-3zM33 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h3v1h-3zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h3v1h-3zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h2v1h-2zM36 19h1v1h-1zM4 20h1v1h-1zM7 20h5v1h-5zM13 20h5v1h-5zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h3v1h-3zM36 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM18 21h2v1h-2zM21 21h4v1h-4zM26 21h2v1h-2zM29 21h2v1h-2zM33 21h4v1h-4zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h2v1h-2zM13 22h3v1h-3zM18 22h2v1h-2zM23 22h3v1h-3zM27 22h2v1h-2zM31 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM12 23h3v1h-3zM17 23h2v1h-2zM20 23h5v1h-5zM26 23h1v1h-1zM29 23h1v1h-1zM32 23h5v1h-5zM5 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h3v1h-3zM18 24h3v1h-3zM23 24h2v1h-2zM29 24h1v1h-1zM31 24h3v1h-3zM35 24h2v1h-2zM4 25h1v1h-1zM7 25h2v1h-2zM11 25h1v1h-1zM14 25h3v1h-3zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h2v1h-2zM26 25h2v1h-2zM29 25h1v1h-1zM31 25h4v1h-4zM4 26h1v1h-1zM7 26h1v1h-1zM9 26h2v1h-2zM13 26h2v1h-2zM16 26h5v1h-5zM22 26h1v1h-1zM24 26h1v1h-1zM31 26h2v1h-2zM34 26h2v1h-2zM4 27h1v1h-1zM7 27h3v1h-3zM11 27h1v1h-1zM13 27h3v1h-3zM18 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM33 27h2v1h-2zM4 28h3v1h-3zM8 28h3v1h-3zM13 28h1v1h-1zM15 28h2v1h-2zM19 28h1v1h-1zM22 28h3v1h-3zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h5v1h-5zM22 29h5v1h-5zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM24 30h5v1h-5zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h2v1h-2zM18 31h1v1h-1zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h2v1h-2zM18 33h1v1h-1zM20 33h2v1h-2zM23 33h2v1h-2zM27 33h3v1h-3zM31 33h3v1h-3zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM23 34h3v1h-3zM28 34h2v1h-2zM31 34h2v1h-2zM35 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM19 35h2v1h-2zM22 35h1v1h-1zM24 35h1v1h-1zM29 35h1v1h-1zM31 35h4v1h-4zM4 36h7v1h-7zM12 36h1v1h-1zM14 36h2v1h-2zM17 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM26 36h3v1h-3zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg>
-      <p style="font-size:15px;color:var(--dim);max-width:340px">No computador? Aponta a câmara do telemóvel para responder lá e enviar fotos mais facilmente. · On a computer? Scan with your phone to answer there and send photos easily.</p>
+
+    <div id="lab-out" hidden style="margin-top:72px;padding-top:44px;border-top:1px solid var(--line)">
+      <p class="lab-small" style="letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">A tua luz · Your light</p>
+      <p id="lab-ttl" style="font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px"></p>
+      <canvas id="lab-c" width="1500" height="1000" role="img" aria-label="Imagem da luz descrita · Image of the described light"></canvas>
+      <div class="lab-chips" id="lab-chips"></div>
+      <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button></div>
+
+      <div id="lab-teach"></div>
+
+      <p class="lab-small" style="margin-top:30px;letter-spacing:.1em;text-transform:uppercase">A tua luz em palavras · Your light in words</p>
+      <div class="lab-prompt" id="lab-ppt"></div>
+      <details style="margin-top:8px"><summary class="lab-small" style="cursor:pointer">English prompt</summary><div class="lab-prompt" id="lab-pen"></div></details>
+
+      <div id="lab-save-box">
+        <label class="lab-consent"><input type="checkbox" id="lab-consent"><span>Aceito que estas respostas sejam guardadas, <strong>sem nome nem contacto</strong>, e usadas na investigação de doutoramento de Pedro Castanheira (NOVA FCSH), podendo ser citadas ou mostradas de forma anónima, incluindo a imagem gerada. · I agree that these answers may be stored anonymously and used in this doctoral research.</span></label>
+        <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-save">Deixar a minha luz no Laboratório · Leave my light →</button></div>
+        <p id="lab-msg" class="lab-small" role="status" style="margin-top:12px"></p>
+        <p class="lab-small" style="margin-top:14px;max-width:620px">As respostas ficam numa folha privada de Pedro Castanheira (Google). Não é guardado nome, email, telefone ou endereço IP. Para retirar uma resposta, escreve para castanheira.cine@gmail.com indicando a data e as palavras. · Answers are kept in a private spreadsheet; no name, email, phone or IP address is stored.</p>
+      </div>
+
+      <div id="lab-done" hidden style="margin-top:34px">
+        <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:10px">Obrigado. A tua luz ficou no Laboratório.</p>
+        <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
+        <div class="lab-row">
+          <a class="badge lab-btn" id="lab-wa" href="https://wa.me/351916950832" target="_blank" rel="noopener" style="text-decoration:none">Enviar por WhatsApp · Send via WhatsApp</a>
+          <button type="button" class="badge lab-btn ghost" id="lab-img">Guardar imagem · Save image</button>
+          <button type="button" class="badge lab-btn ghost" id="lab-restart">↺ Procurar outra luz · Another light</button>
+        </div>
+      </div>
     </div>
-    <div id="pc-restart" hidden style="margin-top:40px">
-      <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:10px">Obrigado. Procura outra luz.</p>
-      <p id="pc-fotos-nota" hidden style="color:var(--dim);font-size:16px;margin-bottom:16px">No WhatsApp, carrega em 📎 ou 📷 para juntar as fotos. · In WhatsApp, tap 📎 or 📷 to add your photos.</p>
-      <p style="color:var(--dim);font-size:14px;margin-bottom:18px">O WhatsApp não abriu? <a id="pc-wa-again" href="#" target="_blank" rel="noopener" style="color:var(--accent)">Abrir outra vez · Open again</a></p>
-      <button type="button" class="badge" onclick="var f=document.getElementById('pc-lab');f.reset();this.parentNode.hidden=true;f.hidden=false;window.scrollTo({top:0,behavior:'smooth'});document.getElementById('procurarias').focus()" style="font-size:17px;padding:10px 24px;background:none;cursor:pointer">↺ Recomeçar · Start again</button>
+
+    <div class="pc-qr" style="align-items:center;gap:24px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" width="150" height="150" role="img" aria-label="QR code"><rect width="41" height="41" fill="#fff"/><path fill="#0d0c0b" d="M4 4h7v1h-7zM13 4h4v1h-4zM18 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM17 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h4v1h-4zM24 6h4v1h-4zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM19 7h1v1h-1zM24 7h2v1h-2zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM19 8h1v1h-1zM21 8h2v1h-2zM25 8h1v1h-1zM27 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h4v1h-4zM18 11h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h4v1h-4zM17 12h3v1h-3zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h5v1h-5zM33 12h3v1h-3zM4 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM18 13h2v1h-2zM23 13h1v1h-1zM26 13h2v1h-2zM32 13h3v1h-3zM5 14h2v1h-2zM9 14h2v1h-2zM13 14h3v1h-3zM19 14h2v1h-2zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h3v1h-3zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h3v1h-3zM8 15h1v1h-1zM11 15h3v1h-3zM15 15h2v1h-2zM18 15h3v1h-3zM27 15h8v1h-8zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h2v1h-2zM12 16h3v1h-3zM17 16h2v1h-2zM20 16h3v1h-3zM24 16h1v1h-1zM27 16h5v1h-5zM35 16h2v1h-2zM5 17h5v1h-5zM11 17h2v1h-2zM14 17h5v1h-5zM20 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM30 17h2v1h-2zM34 17h3v1h-3zM7 18h4v1h-4zM12 18h2v1h-2zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h2v1h-2zM25 18h1v1h-1zM28 18h3v1h-3zM33 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h3v1h-3zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h3v1h-3zM27 19h1v1h-1zM29 19h1v1h-1zM33 19h2v1h-2zM36 19h1v1h-1zM4 20h1v1h-1zM7 20h5v1h-5zM13 20h5v1h-5zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h3v1h-3zM36 20h1v1h-1zM4 21h1v1h-1zM13 21h1v1h-1zM18 21h2v1h-2zM21 21h4v1h-4zM26 21h2v1h-2zM29 21h2v1h-2zM33 21h4v1h-4zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h2v1h-2zM13 22h3v1h-3zM18 22h2v1h-2zM23 22h3v1h-3zM27 22h2v1h-2zM31 22h1v1h-1zM33 22h2v1h-2zM36 22h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM12 23h3v1h-3zM17 23h2v1h-2zM20 23h5v1h-5zM26 23h1v1h-1zM29 23h1v1h-1zM32 23h5v1h-5zM5 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h3v1h-3zM18 24h3v1h-3zM23 24h2v1h-2zM29 24h1v1h-1zM31 24h3v1h-3zM35 24h2v1h-2zM4 25h1v1h-1zM7 25h2v1h-2zM11 25h1v1h-1zM14 25h3v1h-3zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h2v1h-2zM26 25h2v1h-2zM29 25h1v1h-1zM31 25h4v1h-4zM4 26h1v1h-1zM7 26h1v1h-1zM9 26h2v1h-2zM13 26h2v1h-2zM16 26h5v1h-5zM22 26h1v1h-1zM24 26h1v1h-1zM31 26h2v1h-2zM34 26h2v1h-2zM4 27h1v1h-1zM7 27h3v1h-3zM11 27h1v1h-1zM13 27h3v1h-3zM18 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM33 27h2v1h-2zM4 28h3v1h-3zM8 28h3v1h-3zM13 28h1v1h-1zM15 28h2v1h-2zM19 28h1v1h-1zM22 28h3v1h-3zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h5v1h-5zM22 29h5v1h-5zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM24 30h5v1h-5zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h2v1h-2zM18 31h1v1h-1zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM13 33h2v1h-2zM18 33h1v1h-1zM20 33h2v1h-2zM23 33h2v1h-2zM27 33h3v1h-3zM31 33h3v1h-3zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM23 34h3v1h-3zM28 34h2v1h-2zM31 34h2v1h-2zM35 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM19 35h2v1h-2zM22 35h1v1h-1zM24 35h1v1h-1zM29 35h1v1h-1zM31 35h4v1h-4zM4 36h7v1h-7zM12 36h1v1h-1zM14 36h2v1h-2zM17 36h1v1h-1zM21 36h1v1h-1zM23 36h1v1h-1zM26 36h3v1h-3zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg>
+      <p style="font-size:15px;color:var(--dim);max-width:340px">No computador? Aponta a câmara do telemóvel para responder lá. · On a computer? Scan with your phone to answer there.</p>
     </div>
   </div>
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+<script src="/laboratorio-vivo-de-luz/luz.js?v=1"></script>
 <script>
-document.getElementById('pc-lab').addEventListener('submit',function(e){e.preventDefault();var f=e.target,p=f.procurarias.value.trim(),a=f.acrescentarias.value.trim(),z=f.semnome.value.trim(),ft=f.fotos.checked;if(!p&&!a&&!z&&!ft){f.procurarias.focus();return;}var t='Laboratório Vivo de Luz\n\nProcuraria: '+(p||'—')+'\nAcrescentaria: '+(a||'—')+'\nSem palavras: '+(z||'—')+(ft?'\n\n📷 Junto fotos a seguir.':'');var u='https://wa.me/351916950832?text='+encodeURIComponent(t);document.getElementById('pc-wa-again').href=u;document.getElementById('pc-fotos-nota').hidden=!ft;var w=window.open(u,'_blank');if(!w){location.href=u;}f.hidden=true;document.getElementById('pc-restart').hidden=false;window.scrollTo({top:0});});
+{
+const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
+const $=id=>document.getElementById(id);
+const f=$('pc-lab');
+let cur=null,variant=0,taught={};
+
+try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
+
+function answers(){return{p:f.procurarias.value.trim(),a:f.acrescentarias.value.trim(),z:f.semnome.value.trim()}}
+
+function render(){
+  const {p,a,z}=answers();
+  const extra=Object.values(taught).filter(w=>w.temp||w.qual||w.dir||w.mov).map(teachEntry);
+  L.push(...extra);
+  const r=read(p,a,z);
+  L.splice(L.length-extra.length,extra.length);
+  const P=params(r.hits,p+'|'+a+'|'+z);
+  state={...P,variant};grainCanvas=makeGrain(P.g,P.seed+variant);
+  cancelAnimationFrame(anim);
+  const moving=P.f||P.modes.some(m=>['rain','dust','shimmer'].includes(m));
+  if(moving&&!matchMedia('(prefers-reduced-motion: reduce)').matches)anim=requestAnimationFrame(loop);else draw(0);
+  const unknown=r.unknown.filter(u=>!taught[u]||!(taught[u].temp||taught[u].qual||taught[u].dir||taught[u].mov));
+  const pr=prompts(r.hits,unknown,p,a,z);
+  cur={p,a,z,known:r.hits.map(h=>h.e.pt).join('; '),unknown:r.unknown.join(', '),ppt:pr.pt,pen:pr.en};
+  $('lab-ttl').textContent=p||a||'A tua luz';
+  $('lab-chips').innerHTML=r.hits.map(h=>'<span>'+esc(h.e.pt)+'</span>').join('')+unknown.map(u=>'<span class="new" title="Ainda não está no dicionário">'+esc(u)+'</span>').join('');
+  $('lab-ppt').textContent=pr.pt;$('lab-pen').textContent=pr.en;
+  return r;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const OPTS={temp:['quente','neutra','fria'],qual:['suave','dura'],dir:['de cima','de lado','de baixo','de trás','de frente'],mov:['parada','a tremer']};
+const LBL={temp:'Temperatura',qual:'Qualidade',dir:'Direção',mov:'Movimento'};
+function teachUI(words){
+  const box=$('lab-teach');
+  words=words.slice(0,3);
+  if(!words.length){box.innerHTML='';return}
+  for(const w of words)if(!taught[w])taught[w]={word:w};
+  box.innerHTML=words.map(w=>'<div class="lab-teach"><h3>«'+esc(w)+'» ainda não está no dicionário.</h3><p class="lab-small" style="font-size:15px">Como é essa luz? Ensina-a ao dicionário — a imagem muda logo. · Teach this light to the dictionary.</p>'+
+    Object.keys(OPTS).map(k=>'<div class="g"><b>'+LBL[k]+'</b>'+OPTS[k].map(o=>'<button type="button" data-w="'+esc(w)+'" data-k="'+k+'" data-v="'+o+'" aria-pressed="'+(taught[w][k]===o)+'">'+o+'</button>').join('')+'</div>').join('')+'</div>').join('');
+}
+$('lab-teach').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const t=taught[b.dataset.w];
+  t[b.dataset.k]=t[b.dataset.k]===b.dataset.v?'':b.dataset.v;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t[b.dataset.k]));render()});
+
+f.addEventListener('submit',e=>{e.preventDefault();const {p,a,z}=answers();if(!p&&!a&&!z){f.procurarias.focus();return}
+  taught={};variant=0;const r=render();teachUI(r.unknown);
+  $('lab-out').hidden=false;$('lab-save-box').hidden=false;$('lab-done').hidden=true;$('lab-msg').textContent='';
+  $('lab-out').scrollIntoView({behavior:'smooth'})});
+$('lab-again').onclick=()=>{variant++;render()};
+
+$('lab-save').onclick=async()=>{
+  const msg=$('lab-msg');
+  if(!$('lab-consent').checked){msg.textContent='Para guardar, marca a caixa de consentimento. · Please tick the consent box.';$('lab-consent').focus();return}
+  const btn=$('lab-save');btn.disabled=true;msg.textContent='A guardar… · Saving…';
+  const teach=Object.values(taught).filter(w=>w.temp||w.qual||w.dir||w.mov);
+  const body=JSON.stringify({...cur,variant,teach,consent:true,hp:f.website.value});
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
+    $('lab-save-box').hidden=true;$('lab-done').hidden=false;
+    const t='Laboratório Vivo de Luz\n\nProcuraria: '+(cur.p||'—')+'\nAcrescentaria: '+(cur.a||'—')+'\nSem palavras: '+(cur.z||'—')+'\n\nA minha luz: '+cur.ppt;
+    $('lab-wa').href='https://wa.me/351916950832?text='+encodeURIComponent(t);
+  }catch(err){msg.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco. · Could not save, please try again.';}
+  btn.disabled=false};
+
+$('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||cur.a||'luz').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')+'.png';
+  const file=new File([b],name,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
+  const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
+
+$('lab-restart').onclick=()=>{f.reset();$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+}
 </script>
 </body>
 </html>
-
