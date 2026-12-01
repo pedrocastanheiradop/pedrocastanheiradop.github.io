@@ -183,6 +183,11 @@
     .bio figure{position:static;max-width:420px}
     section{padding:80px 0}
   }
+.reel-modal{position:fixed;inset:0;z-index:60;background:rgba(8,7,6,.94);display:flex;align-items:center;justify-content:center;padding:4vw}
+  .reel-modal .frame{position:relative;width:min(1200px,92vw);aspect-ratio:16/9}
+  .reel-modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .reel-modal .close{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.8}
+  .reel-modal .close:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -207,7 +212,7 @@
   <div class="wrap">
     <h1>Pedro Castanheira</h1>
     <p class="role">Cinematographer <span>·</span> Director of Photography <span>·</span> Lighting Designer</p>
-    <p class="sub">Diretor de fotografia — cinema, documentário, televisão, dança e teatro. Lisboa.</p><p style="margin-top:22px"><a href="#showreel" class="badge" onclick="var p=document.querySelector('#showreel .player');if(p)p.click();" style="text-decoration:none;font-size:14px;padding:6px 14px">▶ Watch the showreel</a></p>
+    <p class="sub">Diretor de fotografia — cinema, documentário, televisão, dança e teatro. Lisboa.</p><p style="margin-top:22px"><a href="https://vimeo.com/1103218370" class="badge" onclick="return openReel(event)" style="text-decoration:none;font-size:14px;padding:6px 14px">▶ Watch showreel</a></p>
   </div>
 </header>
 
@@ -694,6 +699,19 @@
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
 
 <script>
+
+  // Showreel em janela sobreposta, a tocar logo
+  function openReel(e){
+    if(e) e.preventDefault();
+    var m=document.createElement('div'); m.className='reel-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Showreel');
+    m.innerHTML='<button class="close" aria-label="Close">×</button><div class="frame"><iframe src="https://player.vimeo.com/video/1103218370?autoplay=1&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Pedro Castanheira — showreel"></iframe></div>';
+    function close(){ m.remove(); document.removeEventListener('keydown',esc); }
+    function esc(ev){ if(ev.key==='Escape') close(); }
+    m.addEventListener('click',function(ev){ if(ev.target===m||ev.target.classList.contains('close')) close(); });
+    document.addEventListener('keydown',esc);
+    document.body.appendChild(m);
+    return false;
+  }
   // Carrega o player do Vimeo só quando se clica (página mais rápida = melhor no Google)
   document.querySelectorAll('.player[data-vimeo]').forEach(function(el){
     el.addEventListener('click', function(){
