@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do raio à nebulosa: pequena história do sublime — Pedro Castanheira</title>
+<meta name="description" content="Do raio à nebulosa: pequena história do sublime, de Longino, Burke e Kant a Rothko, ao sublime tecnológico e à inteligência artificial. Releitura de «Rothko e o Sublime» (2003), por Pedro Castanheira.">
+<meta name="author" content="Pedro Castanheira">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pedrocastanheira.eu/do-raio-a-nebulosa/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do raio à nebulosa: pequena história do sublime — Pedro Castanheira">
+<meta property="og:description" content="O sublime de Longino à inteligência artificial, e a hipótese de que hoje ele está na espera.">
+<meta property="og:url" content="https://pedrocastanheira.eu/do-raio-a-nebulosa/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Do raio à nebulosa: pequena história do sublime","author":{"@type":"Person","name":"Pedro Castanheira","url":"https://pedrocastanheira.eu/"},"datePublished":"2026-12-02","inLanguage":"pt","url":"https://pedrocastanheira.eu/do-raio-a-nebulosa/","isBasedOn":"https://pedrocastanheira.eu/rothko-e-o-sublime/","about":["Sublime","Edmund Burke","Immanuel Kant","Mark Rothko","Sublime tecnológico","Inteligência artificial","Luz"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0b; --fg:#ece6dc; --dim:#9b938a; --line:#2a2724; --accent:#e0a458;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font:500 15px Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--dim)}
+  nav ul a:hover{color:var(--fg)}
+
+  /* hero */
+  header.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.32)}.hero-media iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.15) 30%,rgba(13,12,11,.95))}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:72px;width:100%}
+  h1{font:300 clamp(48px,9vw,120px)/.95 Fraunces,Georgia,serif;letter-spacing:-.02em}
+  .role{margin-top:18px;font-size:clamp(16px,2vw,20px);color:var(--fg)}
+  .role span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:15px;margin-top:6px}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  h2{font:300 clamp(32px,4.5vw,52px)/1.1 Fraunces,Georgia,serif;margin-bottom:40px}
+  h2 small{display:block;font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+  /* work grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:34px}
+  .work{display:block}
+  .player{position:relative;aspect-ratio:16/9;background:#1a1816 center/cover no-repeat;cursor:pointer;overflow:hidden}
+  .player::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);transition:.3s}
+  .player:hover::before{background:rgba(0,0,0,.05)}
+  .player button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .work h3{font:500 18px/1.3 Inter;margin-top:16px}
+  .work p{color:var(--dim);font-size:14.5px;margin-top:4px}
+  .badge{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:20px}
+
+  /* bio */
+  .bio{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:60px;align-items:start}
+  .bio figure{position:sticky;top:90px;margin:0}
+  .bio img{display:block;width:100%;height:auto;filter:grayscale(.2)}
+  .bio p{margin-bottom:18px;max-width:68ch}
+  .bio p.lead{font:300 24px/1.45 Fraunces,Georgia,serif}
+  details{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+  summary{cursor:pointer;color:var(--accent);font-size:15px;margin-bottom:16px}
+
+  /* stage gallery */
+  .stage-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:44px}
+  .stage-intro p{max-width:62ch;margin-bottom:14px;color:var(--fg)}
+  .stage-intro p.dim{color:var(--dim);font-size:15px}
+  .credits{list-style:none;font-size:15px}
+  .credits li{padding:8px 0;border-bottom:1px solid var(--line)}
+  .credits li span{color:var(--dim)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .gallery a{display:block;overflow:hidden;background:#1a1816}
+  .gallery img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .5s}
+  .gallery a:hover img{transform:scale(1.03)}
+  .gallery a.tall img{object-position:50% 30%}
+  @media (max-width:760px){.stage-intro{grid-template-columns:1fr;gap:24px}}
+
+  /* lists */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px}
+  .cols h3{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .cols ul{list-style:none}
+  .cols li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .cols li em{font-style:normal;color:var(--dim)}
+
+  /* contact */
+  .contact a.big{font:300 clamp(26px,4vw,44px) Fraunces,Georgia,serif;text-decoration:none;border-bottom:1px solid var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;font-size:15px}
+  .links a{color:var(--dim);text-decoration:none}
+  .links a:hover{color:var(--fg)}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    nav ul{gap:16px} nav ul li:nth-child(2),nav ul li:nth-child(4){display:none}
+    .bio{grid-template-columns:1fr;gap:34px}
+    .bio figure{position:static;max-width:420px}
+    section{padding:80px 0}
+  }
+
+  .page-head{padding:120px 0 40px}
+  .page-head h1{font-size:clamp(44px,8vw,104px)}
+  .crumbs{font-size:13px;color:var(--dim);margin-bottom:28px}.crumbs a{color:var(--dim)}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .works a,.gallery a{display:block;overflow:hidden;background:#1a1816}
+  .works img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+  .works a:hover img{transform:scale(1.03)}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  .lb.on{display:flex}.lb img{max-width:94vw;max-height:88vh;object-fit:contain}
+  .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--dim);font-size:13px;padding:0 20px}
+  .lb button{position:absolute;top:50%;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:20px;transform:translateY(-50%)}
+  .lb .prev{left:6px}.lb .next{right:6px}
+</style>
+<style>.essay{max-width:72ch}.essay p{margin-bottom:18px;line-height:1.75}.essay h2.eh{font:300 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:56px 0 22px}.essay blockquote{margin:0 0 22px 0;padding-left:22px;border-left:2px solid var(--accent);color:var(--dim);font-style:italic}.essay sup a{color:var(--accent);text-decoration:none;font-size:.8em}.essay p.note,.essay p.bib{font-size:14.5px;color:var(--dim);margin-bottom:10px}.essay .meta{color:var(--dim);font-size:15px;margin-bottom:40px}</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/">Pedro Castanheira</a>
+    <ul>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#stage">Stage</a></li>
+      <li><a href="/#bio">Bio</a></li>
+      <li><a href="/#filmography">Filmography</a></li>
+      <li><a href="/#exhibitions">Writing</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Pedro Castanheira</a> / Ensaio</p>
+    <h1>Do raio à nebulosa</h1>
+    <p class="role">Pequena história do sublime <span>·</span> Pedro Castanheira</p>
+    <p class="sub">Almada, dezembro de 2026 · releitura de <a href="/rothko-e-o-sublime/">Rothko e o Sublime</a> (FCSH, 2003)</p>
+  </div>
+</header>
+<section style="padding-top:50px">
+  <div class="wrap">
+    <article class="essay">
+    <h2 class="eh">I. Regresso de um texto</h2>
+    <p>Há textos que não envelhecem: mudam de leitor. Em setembro de 2003, nas aulas de Teorias e Estéticas Literárias da FCSH, escrevi um trabalho chamado <em>Rothko e o Sublime</em>. Ainda com as consoantes mudas de uma ortografia que entretanto deixámos cair, «exacta», «reflectido», defendia que Rothko devolvera ao século XX um sublime que o Romantismo esgotara, e terminava com uma advertência: o sublime não se procura, vem ao nosso encontro, e quem o persegue arrisca-se a gastá-lo. Vinte e três anos depois, reencontrei-o numa noite de dezembro.</p>
+    <p>Relido hoje, pede outra coisa além da memória: pede um ponto da situação. O que se segue percorre, por ordem, os lugares onde o sublime foi pensado, da retórica antiga à estética do século XVIII, da pintura à técnica, até à bibliografia recente sobre a inteligência artificial. No fim, proponho uma hipótese que essa bibliografia ainda não formulou: a de que o sublime do nosso tempo não está na imagem gerada, mas no intervalo em que ela se forma, e que esse intervalo é, antes de tudo, uma questão de luz.</p>
+    <p>O conceito nasce na retórica. O tratado <em>Peri Hypsous</em>, atribuído a um Longino de quem nada se sabe e datado em geral do século I, responde a um certo Cecílio, defensor de um discurso simples e formalmente perfeito. Longino contrapõe-lhe o discurso elevado, que pode ter defeitos desde que arrebate. A sua distinção essencial é entre persuadir e arrebatar: «o persuasivo depende de nós», ao passo que o sublime nos subjuga e surge, no momento certo, «como um raio».</p>
+    <p>O tratado sobreviveu num manuscrito medieval e foi impresso no século XVI, mas ficou esquecido até Boileau o traduzir em 1674. A partir daí, paradoxalmente, serviu primeiro a reforma neoclássica e depois a sua dissolução: o sublime era o que escapava às regras. Em 2003 tomei o partido de Longino sem hesitar. Hoje a querela soa de outra maneira. Cecílio voltou, numa máquina que escreve sem erro e persuade sem esforço. O persuasivo já não depende de nós: fabrica-se.</p>
+    <h2 class="eh">II. Burke, diretor de fotografia</h2>
+    <p>Com Burke, em 1757, o sublime deixa a retórica e passa a ser uma experiência do mundo. O belo é pequeno, liso, gradual; o sublime é vasto, obscuro, poderoso, e produz um deleite que nasce do terror sentido em segurança. O ensaio de 2003 citava Burke ao lado de Kant, mas passava por ele sem se deter no que hoje mais me interessa: as secções sobre a luz. Relidas por quem passou vinte anos atrás de uma câmara, parecem um manual de direção de fotografia.</p>
+    <p>A luz comum, diz Burke, não é sublime. Só o extremo o é: o sol que encandeia, o relâmpago rápido demais para ser visto e, mais do que qualquer luz, a passagem súbita da luz à treva. Cita Milton, «escuro de luz excessiva», e acrescenta que o verso é exato: a luz em excesso apaga os objetos como a escuridão. A alta luz queimada é tão cega como a sombra entupida, e é nesse encontro dos extremos que o sublime acontece, porque o sublime abomina a mediocridade. A escuridão vale mais do que a claridade, o céu nublado mais do que o azul, e as cores do sublime são o negro, o castanho, o púrpura profundo. Duas observações parecem escritas para o nosso tempo: à noite, quanto mais iluminada a sala, maior o efeito, que é a definição exata do cinema; e a luz incerta, trémula, inquieta mais do que a escuridão total.</p>
+    <p>Kant, em 1790, dá a volta decisiva. Distingue o sublime matemático, do que é grande demais, e o dinâmico, do que é forte demais. Em ambos a imaginação falha, e a razão descobre em si algo maior do que a natureza: a capacidade de pensar o infinito. O sublime não está na montanha, está em quem a pensa. E pode encontrar-se num objeto sem forma, desde que nele se represente uma ilimitação pensada na sua totalidade.</p>
+    <h2 class="eh">III. O sublime é agora</h2>
+    <p>O Romantismo herda a teoria e transforma-a em programa. Friedrich põe o monge diante do mar e o caminhante diante do nevoeiro; Turner dissolve a matéria em ar, água e fogo, ao ponto de Hazlitt, em 1816, lhe chamar «imagens do nada». O sublime torna-se paisagem, e a paisagem, com o tempo, torna-se lugar-comum: o castelo em ruínas, a falésia, a tempestade.</p>
+    <p>O século XX resgata-o tirando-lhe a figura. Em 1948, Barnett Newman publica <em>The Sublime is Now</em>: a pintura deve libertar-se das memórias e dos mitos da Europa e fazer «catedrais» a partir de nós próprios. Era essa a tese central do ensaio de 2003: Rothko dá o passo decisivo ao deixar de representar o sublime e passar a fazê-lo sentir. Os retângulos que flutuam entre a nitidez e a desfocagem, a luz que parece vir de dentro das camadas finas de tinta, o espectador a dois passos da tela: já não há monge entre nós e o abismo. A capela de Houston, em chumbo, castanho e preto, é o ponto extremo desse programa, e foi contra ela que o estudante levantou a sua única objeção: o sublime procurado de propósito banaliza-se.</p>
+    <p>Lyotard, em 1984, dá a fórmula teórica a esta pintura: o sublime moderno consiste em apresentar que há o impresentável. As vanguardas viveram disso. A pergunta que fica, e que atravessa o resto deste percurso, é o que acontece ao impresentável quando tudo passa a poder ser apresentado.</p>
+    <h2 class="eh">IV. Da aura à probabilidade</h2>
+    <p>Enquanto a pintura procurava o sublime na tela, a técnica fabricava-o noutro lado. Em 1936, Benjamin definia a aura como a aparição única de uma distância, por mais próxima que esteja, e via-a declinar com a reprodução técnica. A aura não é o sublime, mas partilham uma condição: a distância. Burke queria a tempestade vista de terra firme, Rothko queria o espectador a dois passos da tela.</p>
+    <p>A expressão «sublime tecnológico» circulava já nos anos sessenta, com Perry Miller e Leo Marx; David Nye deu-lhe o livro em 1994. Caminhos de ferro, pontes, barragens, a bomba: aplaude-se a máquina como antes se contemplava a cascata. Jameson, em 1991, fala de um sublime pós-moderno, «histérico», em que já não é a natureza que nos esmaga, mas a rede global do capital, que ninguém consegue representar. Vincent Mosco, em 2004, mostra como cada tecnologia digital chega envolta no mito do fim da história, da geografia e da política.</p>
+    <p>Há também quem tenha pensado o contrário. Lev Manovich, em 2002, chamou à visualização de dados um anti-sublime: o que era grande demais para ser visto passa a caber num gráfico. E Timothy Morton, em 2013, com os hiperobjetos, desloca o sublime para coisas tão vastas e dispersas no tempo, como o aquecimento global, que já não estão diante de nós, mas à nossa volta. O sublime mudou de morada várias vezes: da retórica para a montanha, da montanha para a razão, da razão para a tela, da tela para a fábrica, a rede e o clima. A morada seguinte é o servidor.</p>
+    <h2 class="eh">V. A biblioteca de todos os Rothkos</h2>
+    <p>A inteligência artificial reúne os ingredientes do manual: a escala (biliões de parâmetros, o sublime matemático), o poder e o medo (o discurso do risco, o dinâmico), a obscuridade (a caixa negra que nem os seus construtores conseguem abrir por inteiro). A bibliografia que dela trata divide-se em duas atitudes.</p>
+    <p>Uns quiseram dissolver esse sublime. Morgan Ames, em 2018, deu-lhe nome, «sublime algorítmico», para o desmontar: o assombro e o terror que o discurso público sobre os algoritmos alimenta sobrepõem-se ao pensamento e escondem que os algoritmos continuam presos às pessoas e às instituições que os fazem. J. Grandinetti, já em 2026, junta-lhe a «caixa negra» como a outra narrativa que obscurece a IA, e responde indo ao próprio código.</p>
+    <p>Outros aceitaram o sublime e procuraram-lhe a forma. Regina Rini contraria Kant, para quem o sublime não podia nascer do artifício: a IA generativa põe-nos diante de uma profundidade incalculável e de um caos moral avassalador, isto é, do sublime matemático e do dinâmico. Shane Denson, em 2023, desloca a questão para o corpo de quem vê, a partir de obras como as de Refik Anadol, cuja <em>Unsupervised</em>, uma máquina a «sonhar» a coleção do MoMA num ecrã do tamanho de uma parede, esteve no museu entre 2022 e 2023: diante delas, o espectador oscila entre o assombro sublime, a desorientação e o embaraço. Um estudo recente em língua espanhola dá nome ao par, um «sublime algorítmico», feito do espanto perante a escala dos dados, e um «sinistro sintético», o estranho das imagens geradas. A sombra desse estranho vem de longe, do vale da estranheza descrito por Masahiro Mori em 1970, e Mark Windsor propõe lê-lo, precisamente, como antissublime.</p>
+    <p>A estes contributos o ensaio de 2003 acrescenta duas observações. A primeira: se Longino passou para Rothko «substituindo as palavras por cores», a substituição seguinte é a das cores por probabilidades. A máquina não escolhe a palavra justa nem a cor justa; escolhe a mais provável, e o sublime sempre foi o improvável. A segunda: Rothko deixou de representar o sublime para o fazer sentir; a nossa época faz o inverso, representa tudo e não sente nada. Tem o abismo, mas falta-lhe a distância: está sempre ao alcance da mão. Todos estes autores olham para o objeto, a escala, a caixa negra, a imagem terminada, ou para o discurso que o envolve. Nenhum, que eu saiba, olha para o tempo: para o intervalo entre o pedido e a imagem.</p>
+    <h2 class="eh">VI. O que a luz não diz</h2>
+    <p>Burke separa duas luzes. A do belo é limpa, suave, gradual, sem extremos; a do sublime é excessiva, súbita, incerta. A imagem gerada ilumina tudo pela cartilha do belo: luz dourada, gradientes perfeitos, nada queimado, nada entupido. É a luz mais provável, a média de todos os pores do sol, aquilo a que Burke chamaria mediocridade. E é uma luz que não tocou em nada. Uma fotografia é luz que tocou o mundo antes de tocar a película; a imagem gerada tem iluminação, mas ninguém esteve debaixo daquele sol. A luz deixou de ser um acontecimento e passou a ser um adjetivo do pedido.</p>
+    <p>Há, no entanto, um instante em que algo de antigo regressa: o tempo de espera, depois de pedir uma imagem e antes de ela chegar. No ecrã forma-se primeiro uma nuvem difusa, uma nebulosa de grão e de cor sem contorno, de onde a figura vai lentamente emergindo. Não é só uma metáfora. Muitos destes sistemas geram as imagens a partir do ruído, limpando-o passo a passo num «espaço latente» até que dele saia uma forma. Para quem vem da película, a palavra não é inocente: a imagem latente é a que já está gravada mas ainda não se vê, até surgir no banho do revelador. A espera diante do ecrã repete a espera diante da tina, com uma diferença: desta vez, nenhuma luz tocou coisa nenhuma.</p>
+    <p>Durante esses segundos, o ecrã lembra o mar de névoa de Friedrich, as imagens do nada de Turner, as bordas indecisas de um Rothko. É a luz trémula de Burke, que inquieta mais do que o escuro e obriga o olho a esforçar-se até ver clarões que não existem. Ficamos a olhar, hipnotizados, como o monge diante do mar, mas de telemóvel na mão. Não é o sublime: é um minissublime, um sublime sublimado. Em química, a sublimação é a passagem direta do estado sólido ao gasoso, sem passar pelo líquido; aqui, é a passagem direta do arrebatamento ao scroll, sem passar pela lágrima.</p>
+    <p>Quando a imagem se resolve, nítida e correta, a nebulosa evapora-se e o sublime com ela. O estudante de 2003 escreveu que o sublime não se procura. Talvez tivesse razão de uma maneira que não podia prever: hoje pede-se tudo, e o sublime só sobrevive no que ainda não chegou. Não está na resposta. Está na espera.</p>
+    <p style="margin-top:34px"><em>Pedro Castanheira, Almada, dezembro de 2026</em></p>
+    <p class="note">Releitura de «Rothko e o Sublime» (trabalho apresentado em Teorias e Estéticas Literárias, FCSH-UNL, 2003). O ensaio original está em <a href="/rothko-e-o-sublime/">pedrocastanheira.eu/rothko-e-o-sublime</a>.</p>
+    <h2 class="eh">Apêndice. Pequeno tratado do sublime por assinatura</h2>
+    <p class="note"><em>(inventário provisório, para uso de estudantes que já não estudam)</em></p>
+    <p><strong>1.</strong> Sublime: do latim <em>sublimis</em>, «elevado», talvez de sub limen, «até ao limiar». Hoje: elevado à nuvem. Paga-se ao mês.</p>
+    <p><strong>2.</strong> Longino, século I: o sublime é um raio no discurso. Autor desconhecido, nome emprestado, obra esquecida durante dezasseis séculos. Primeiro caso documentado de sublime: o autor desaparecer e o texto ficar.</p>
+    <p><strong>3.</strong> Burke, 1757: o terror, a uma distância segura, produz deleite. Atualização: o terror, à distância de um ecrã, produz conteúdo.</p>
+    <p><strong>4.</strong> Kant, 1790: a imaginação perde, a razão ganha. O sublime não está na montanha, está em quem a pensa. A montanha não foi consultada. Dois sublimes, o matemático e o dinâmico; a IA, por via das dúvidas, candidata-se aos dois.</p>
+    <p><strong>5.</strong> Rothko pedia ao espectador que se pusesse a dois passos da tela. O telemóvel fica a trinta centímetros. O sublime fica sempre do outro lado do braço.</p>
+    <p><strong>6.</strong> Nye, 1994: aplaude-se a máquina como antes se aplaudia a cascata. A cascata não explodia.</p>
+    <p><strong>7.</strong> Manovich, 2002: a visualização de dados como anti-sublime, o que era grande demais passa a caber num gráfico. A IA faz o caminho inverso. Re-sublime, com taxa de serviço.</p>
+    <p><strong>8.</strong> Morton, 2013: o sublime já não está diante de nós. Está à nossa volta, e está a subir.</p>
+    <p><strong>9.</strong> Anadol, 2022: uma máquina sonha com a coleção do MoMA num ecrã do tamanho de uma parede. O público filma a nebulosa. Primeiro sublime da IA com bilhete de museu. O MoMA comprou-o.</p>
+    <p><strong>10.</strong> Instruções de utilização. Escreva na caixa: <em>falésia, tempestade, monge de costas, luz dourada, estilo Turner, 8K</em>. Carregue em Enter. Aguarde o arrebatamento. Prompt, em português: pronto. Está tudo pronto. Mas nada está a acontecer.</p>
+    <p class="note" style="margin-top:40px">© Pedro Castanheira, 2026. Todos os direitos reservados. Reprodução só com autorização do autor (<a href="/licenciamento/">licenciamento</a>).</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Pedro Castanheira. <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+</body>
+</html>
