@@ -156,4 +156,18 @@
     <image:image><image:loc>https://pedrocastanheira.eu/img/stills/amer-zayan-07.jpg</image:loc></image:image>
     <image:image><image:loc>https://pedrocastanheira.eu/img/stills/amer-zayan-08.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://pedrocastanheira.eu/film/escombros/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-08.jpg</image:loc></image:image>
+  </url>
 </urlset>
