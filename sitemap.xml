@@ -170,4 +170,10 @@
     <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-07.jpg</image:loc></image:image>
     <image:image><image:loc>https://pedrocastanheira.eu/img/stills/escombros-08.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://pedrocastanheira.eu/film/ortega/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
