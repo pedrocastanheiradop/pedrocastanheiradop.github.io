@@ -203,4 +203,15 @@
     <image:image><image:loc>https://pedrocastanheira.eu/img/outro-mundo/outro-mundo-kandinsky.jpg</image:loc></image:image>
     <image:image><image:loc>https://pedrocastanheira.eu/img/outro-mundo/outro-mundo-van-gogh.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://pedrocastanheira.eu/film/refugiados-en-el-libano/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pedrocastanheira.eu/img/stills/refugiados-libano-06.jpg</image:loc></image:image>
+  </url>
 </urlset>
