@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot de Luz — o jogo</title>
+<link rel="canonical" href="https://pedrocastanheira.eu/loja/jogo.html">
+<meta property="og:url" content="https://pedrocastanheira.eu/loja/jogo.html">
+<meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
+<meta name="description" content="Escolhe, fotografia a fotografia, e descobre a tua carta do Tarot de Luz. Dicionário de Luz, Pedro Castanheira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, de galeria; um oráculo jogado em duelos
+   IDEA: a mesa de leitura — duas fotografias postas lado a lado, e no fim uma carta que se vira
+   PICTURE: as próprias fotografias, grandes; a carta do baralho a virar do verso para a frente
+   COLOUR and TYPE: o castanho-negro das cartas, papel claro, o dourado dos títulos do baralho; EB Garamond como nas cartas
+   LAYOUT: título discreto, duas fotos frente a frente, revelação com carta à esquerda e leitura à direita */
+:root{--bg:#14110e;--panel:#1d1915;--ink:#efe8dc;--soft:#cbbfae;--mute:#8f8476;--line:#332c25;--gold:#c9a36a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--gold)}
+button{font:500 17px/1 "EB Garamond",Georgia,serif;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;letter-spacing:.01em}
+button.solid{background:var(--gold);color:#17130f}
+button:disabled{opacity:.3;cursor:not-allowed}
+button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 56px}
+.hide{display:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px;font-size:16px;color:var(--mute)}
+.top b{color:var(--gold);font-weight:400;font-style:italic}
+</style>
+<header class="top"><span><b>Tarot de Luz</b> · Dicionário de Luz · Pedro Castanheira</span><span class="row" style="gap:18px"><span id="step"></span><a href="index.html">Pré-venda</a></span></header>
+
+<!-- INÍCIO -->
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.intro h1{font-size:clamp(44px,6vw,64px);margin-bottom:18px}
+.intro h1 i{color:var(--gold)}
+.intro p{color:var(--soft);max-width:44ch;margin:0 0 24px}
+.intro small{display:block;color:var(--mute);font-size:15px;margin-top:12px}
+.fan{position:relative;aspect-ratio:1.15}
+.fan img{position:absolute;width:52%;aspect-ratio:1;left:24%;top:16%;box-shadow:0 30px 50px -20px #000;border:1px solid #3a3229;transform-origin:50% 120%}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.fan{order:-1;max-width:420px;width:100%;justify-self:center}}
+</style>
+<section id="s0" class="intro">
+  <div>
+    <h1>Qual é a tua <i>carta de luz?</i></h1>
+    <p>As 26 fotografias do <em>Dicionário de Luz</em> são as 26 cartas do <em>Tarot de Luz</em>: os 22 arcanos e os quatro naipes. Aparecem duas a duas, sem nome. Escolhe a que te prende o olhar, sem pensar muito. A última que ficar vira-se e mostra a tua carta.</p>
+    <div class="row"><button class="solid" id="full" type="button">Tirar a minha carta</button></div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</section>
+
+<!-- DUELO -->
+<style>
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.meta h2{font-size:clamp(30px,4vw,44px);font-style:italic}
+.meta span{color:var(--mute);font-size:16px}
+.prog{height:4px;background:var(--line);margin-bottom:24px;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2.4vw,28px);align-items:center}
+.or{display:grid;place-items:center;width:clamp(52px,6vw,72px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-style:italic;font-size:clamp(22px,2.6vw,30px);background:var(--bg);box-shadow:0 0 40px rgba(201,163,106,.18);animation:orp .4s ease-out}
+@keyframes orp{from{transform:scale(.4);opacity:0}}
+.pick .go{display:block;margin-top:10px;text-align:center;border:1px solid var(--line);padding:10px;color:var(--soft);font-size:17px;transition:background .2s,color .2s,border-color .2s}
+.pick:hover .go,.pick:focus-visible .go{background:var(--gold);color:#17130f;border-color:var(--gold)}
+.pick.win .go{background:var(--gold);color:#17130f;border-color:var(--gold)}
+.pick{all:unset;cursor:pointer;display:block;position:relative;transition:opacity .35s,transform .35s,filter .35s}
+.pick img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#221d18;box-shadow:0 30px 60px -30px #000}
+.pick::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);pointer-events:none;transition:border-color .3s}
+.pick:hover img{filter:brightness(1.07)}
+.pick.win{transform:scale(1.015)}.pick.win::after{border-color:var(--gold)}
+.pick.lose{opacity:.1;filter:grayscale(1)}
+.hint{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-size:16px}
+.hint button{min-height:40px;font-size:15px;padding:0 16px;border-color:var(--line)}
+@media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.or{grid-column:1/-1;grid-row:1;justify-self:center;width:48px;font-size:20px;margin-bottom:-4px}.pick .go{font-size:15px;padding:8px}.kb{display:none}}
+</style>
+<section id="s1" class="hide">
+  <div class="meta"><h2>Qual te prende mais o olhar?</h2><span id="rinfo"></span></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="duel">
+    <button class="pick" id="pA" type="button" aria-label="Escolher a fotografia da esquerda"><img id="iA" alt=""><span class="go">← Esta</span></button>
+    <div class="or" id="or" aria-hidden="true">ou</div>
+    <button class="pick" id="pB" type="button" aria-label="Escolher a fotografia da direita"><img id="iB" alt=""><span class="go">Esta →</span></button>
+  </div>
+  <div class="hint"><span>Toca na que preferes. A outra sai do jogo.<span class="kb"> Teclado: ← →</span></span><span class="row"><button id="undo" type="button">Voltar atrás</button><button id="quit" type="button">Recomeçar</button></span></div>
+</section>
+
+<!-- REVELAÇÃO -->
+<style>
+.reveal{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.flip{perspective:1400px;width:100%;max-width:560px;justify-self:center}
+.flip .in{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.3,.7,.2,1)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 80px -30px #000}
+.flip .front{transform:rotateY(180deg)}
+.read .k{color:var(--gold);font-style:italic;font-size:19px;margin:0 0 6px}
+.read h2{font-size:clamp(42px,5.5vw,60px);margin-bottom:16px}
+.read .txt{font-size:20px;color:var(--soft);margin:0 0 22px;max-width:44ch}
+.also{display:flex;gap:10px;margin:0 0 24px;align-items:center;color:var(--mute);font-size:16px;flex-wrap:wrap}
+.also img{width:52px;height:52px;object-fit:cover;border:1px solid var(--line)}
+.cta{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.cta p{margin:0 0 12px;color:var(--soft);max-width:46ch}
+.cta .mail{color:var(--mute);font-size:15px;margin-top:10px}
+#copied{color:var(--gold);font-size:16px}
+.top a{color:var(--gold)}
+.read>*{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.reveal.shown .read>*{opacity:1;transform:none}
+.pod{grid-column:1/-1;margin-top:clamp(20px,4vw,40px);opacity:0;transform:translateY(16px);transition:opacity .7s .5s,transform .7s .5s}
+.reveal.shown .pod{opacity:1;transform:none}
+.pod h3{font-weight:400;font-style:italic;font-size:clamp(28px,3.4vw,38px);text-align:center;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;max-width:820px;margin:0 auto;gap:clamp(8px,1.6vw,18px)}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.st img{width:min(100%,var(--w));aspect-ratio:1;object-fit:cover;border:1px solid var(--line);box-shadow:0 20px 40px -20px #000}
+.st .nm{font-size:16px;color:var(--soft);line-height:1.25;min-height:2.5em}
+.st .blk{width:100%;display:grid;place-items:center;background:linear-gradient(180deg,#2a241e,#1a1612);border-top:2px solid var(--c);font-size:clamp(30px,4vw,44px);color:var(--c);font-style:italic}
+.st.p1{--w:220px;--c:var(--gold)}.st.p1 .blk{height:clamp(110px,14vw,150px)}
+.st.p2{--w:170px;--c:#c9c3b8}.st.p2 .blk{height:clamp(76px,10vw,104px)}
+.st.p3{--w:150px;--c:#b07a4a}.st.p3 .blk{height:clamp(54px,7vw,72px)}
+.st small{color:var(--mute);font-size:14px}
+.lk{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font-size:17px}
+.lk.solid{background:var(--gold);color:#17130f}
+.lk:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sup{grid-column:1/-1;max-width:900px;width:100%;margin:clamp(30px,5vw,56px) auto 0;border-top:1px solid var(--gold);padding-top:clamp(22px,3vw,34px);opacity:0;transition:opacity .7s .8s}
+.reveal.shown .sup{opacity:1}
+.sup h3{font-weight:400;font-size:clamp(32px,4vw,44px);margin:0 0 10px}
+.lead2{color:var(--soft);font-size:19px;max-width:60ch;margin:0 0 22px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tier{all:unset;cursor:pointer;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--panel);transition:border-color .2s}
+.tier:hover{border-color:#5a4c3c}
+.tier[aria-checked=true]{border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+.tier:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tier .v{font-size:38px;line-height:1;color:var(--gold);white-space:nowrap}
+.tier b{font-weight:500;font-size:19px}
+.tier span{color:var(--mute);font-size:15px;line-height:1.35}
+.tier input{font:18px "EB Garamond",serif;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;min-height:44px}
+.pay{margin-top:20px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2.4vw,24px)}
+.pay .sum{font-size:22px;margin:0 0 12px}
+.pay .sum b{color:var(--gold);font-weight:400}
+.prow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prow .l{color:var(--mute)}
+.prow .d{font-size:19px;overflow-wrap:anywhere}
+.prow button,.pay .cp{min-height:40px;font-size:15px;padding:0 14px}
+.pay textarea{width:100%;min-height:160px;margin-top:8px;font:17px/1.45 "EB Garamond",serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px}
+.pay .ok{color:var(--gold);font-size:15px;min-height:1.4em}
+.pay h4{font-weight:400;font-style:italic;font-size:21px;margin:18px 0 0}
+@media(max-width:760px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .l{grid-column:1/-1}.st .nm{font-size:14px}}
+.reveal.shown .read>*:nth-child(2){transition-delay:.1s}.reveal.shown .read>*:nth-child(3){transition-delay:.2s}.reveal.shown .read>*:nth-child(n+4){transition-delay:.3s}
+@media(max-width:760px){.reveal{grid-template-columns:minmax(0,1fr)}.flip{max-width:440px}}
+</style>
+<section id="s2" class="hide reveal">
+  <div class="flip" id="flip"><div class="in"><img src="tarot/verso.jpg" alt=""><img class="front" id="cImg" alt=""></div></div>
+  <div class="read">
+    <p class="k" id="cK"></p>
+    <h2 id="cTitle"></h2>
+    <p class="txt" id="cText"></p>
+    <div class="row"><button class="solid" id="share" type="button">Copiar o meu resultado</button><button id="again" type="button">Jogar outra vez</button><span id="copied" role="status"></span></div>
+    <div class="cta">
+      <p>Esta carta nasceu de uma investigação de doutoramento sobre a luz. Se te disse alguma coisa, podes devolver-lhe um pouco de luz.</p>
+      <div class="row"><a class="lk solid" href="#sup">Apoiar o laboratório</a><a class="lk" href="index.html#pre-venda">Ver a pré-venda</a></div>
+    </div>
+  </div>
+  <div class="pod">
+    <h3>O teu pódio de luz</h3>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="sup" id="sup">
+    <h3>Apoia o laboratório de luz</h3>
+    <p class="lead2">O <em>Tarot de Luz</em> e o <em>Dicionário de Luz</em> fazem parte do meu doutoramento sobre a luz no cinema, na NOVA FCSH. A tese tem um laboratório, um estúdio onde se filma, compara e escreve a luz, e é ele que precisa de ajuda agora: equipamento, maquetas e dias de filmagem. Cada contributo acende uma parte.</p>
+    <div class="tiers" id="tiers" role="radiogroup" aria-label="Escolhe um valor"></div>
+    <div class="pay" id="pay"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Tarot de Luz: letra, arcano, n.º no Dicionário de Luz, leitura (do oráculo do baralho) */
+const DECK=[
+['A','O Louco',21,'Energia pura, sem número. Liberdade, impulso, movimento sem destino fixo. Pode ser libertação ou fuga: pergunta-te se vais para alguma coisa ou se foges de alguma coisa. Vai, mas sabe porque vais.'],
+['B','I · O Mago',1,'Tudo começa. Tens diante de ti as ferramentas, os talentos e as possibilidades, ainda por escolher. É a energia da primeira vez. A dúvida faz parte: escolhe uma coisa e começa por ela.'],
+['C','II · A Papisa',11,'Acumulação e gestação. É tempo de estudar, guardar e preparar em silêncio; o que nasce aqui ainda não se mostra. Cuidado com o fechar-te: o saber pede, um dia, para sair do livro.'],
+['D','III · A Imperatriz',17,'Explosão criativa. A energia guardada rebenta e cria sem plano, pelo prazer de criar. Sedução, fertilidade, abundância. Deixa crescer antes de julgar: a direção vem depois.'],
+['E','IV · O Imperador',10,'Estabilidade e domínio da matéria. Construir, ordenar, dar segurança, assumir responsabilidade. É o chão firme. Cuidado com a rigidez: o poder verdadeiro sustenta, não aprisiona.'],
+['F','V · O Papa',7,'A ponte entre o que és e o teu ideal. Ensinar e aprender, transmitir, comunicar. Abre um horizonte novo. Pergunta-te quem é o teu mestre, e para quem és tu o mestre.'],
+['G','VI · O Namorado',15,'As primeiras escolhas do coração: o prazer, a relação, fazer o que se ama. Vida em comum, união, mas também dúvida. Escolhe a partir do que te dá alegria, não do que te disseram.'],
+['H','VII · O Carro',14,'Ação no mundo. Avançar, conquistar, viajar, levar o espírito para dentro do corpo e o corpo para a estrada. É o triunfo do movimento. Confia no que és e segue.'],
+['I','VIII · A Justiça',4,'Equilíbrio e perfeição. Dar a cada coisa o seu lugar, a ti também. Olha-te tal como és, sem castigo e sem desculpa. Decide, corta o que está a mais, acolhe o que é teu.'],
+['J','IX · O Eremita',5,'Crise e passagem. Deixas para trás o conhecido e caminhas para o que ainda não vês, com uma luz que serve também a quem vem depois. A solidão aqui é sabedoria, não abandono.'],
+['K','X · A Roda da Fortuna',6,'Fim de um ciclo. Algo parou, à espera de uma força nova para voltar a girar. Não dês voltas no mesmo sítio: aceita a ajuda que chega e prepara-te para recomeçar de outra forma.'],
+['L','XI · A Força',13,'Um novo começo, agora a partir de dentro. A energia criativa e animal sobe das profundezas e alia-se ao espírito. Nem reprimir nem ceder: ouvir o instinto e caminhar com ele.'],
+['M','XII · O Pendurado',18,'Pausa e entrega. Parar de agir para olhar para dentro, largar o que já não serve, meditar. A imobilidade é uma gestação. O que procuras não se alcança: recebe-se.'],
+['N','XIII · Arcano sem nome',20,'Transformação profunda. Limpar, cortar o que está morto, deixar espaço para o novo crescer. Não é a morte: é a revolução que permite a vida. Larga o que já não te pertence.'],
+['O','XIV · Temperança',25,'Circulação e cura. Os opostos misturam-se e a energia volta a correr. Proteção, harmonia, a medida justa entre o dentro e o fora. Deixa passar, como água entre dois vasos.'],
+['P','XV · O Diabo',26,'As forças das profundezas: desejo, paixão, dinheiro, a criatividade escura. O que te prende também te pode dar poder. Não fujas da tua sombra: aceita-a e usa a sua energia para criar.'],
+['Q','XVI · A Casa de Deus',8,'Abertura. A energia contida sai para fora: alegria, festa, libertação. As paredes que caem eram uma prisão. Não te agarres ao que desaba; deixa-te sair.'],
+['R','XVII · A Estrela',22,'Encontraste o teu lugar no mundo. Dar e receber sem esforço, agir com generosidade, purificar. É a verdade sem disfarce e a confiança na vida. O que dás volta a ti.'],
+['S','XVIII · A Lua',3,'Receptividade máxima. Intuição, sonho, imaginação, o mistério do inconsciente. Pode haver ilusão ou medo, mas também poesia. Escuta antes de compreender.'],
+['T','XIX · O Sol',12,'Uma nova construção, à luz do dia. Amor consciente, fraternidade, colaboração, sucesso partilhado. É o calor que dá vida. Constrói com alguém.'],
+['U','XX · O Julgamento',23,'Um chamamento irresistível. Nasce uma consciência nova, uma vocação, um desejo que vem de mais longe do que tu. Levanta-te e responde.'],
+['V','XXI · O Mundo',2,'Realização total. Os quatro centros, corpo, emoção, intelecto e desejo, em harmonia. É a plenitude. Celebra, e prepara-te para sair para um mundo ainda maior.'],
+['W','Copas · água',9,'O centro emocional: o amor, os afetos, o que o coração pede e o que oferece. Pergunta-te o que sentes de verdade, e a quem dás o teu coração.'],
+['X','Espadas · ar',16,'O centro intelectual: o pensamento, a palavra, a decisão. A espada corta e esclarece. Diz o que pensas e separa o que é teu do que é dos outros.'],
+['Y','Paus · fogo',19,'O centro sexual e criativo: o desejo, a energia, o impulso de fazer. É o fogo que te move. Pergunta-te o que desejas, e o que estás a criar com esse desejo.'],
+['Z','Ouros · terra',24,'O centro material: o corpo, a saúde, a casa, o dinheiro, o trabalho. É a terra onde tudo se concretiza. Cuida do concreto: é aí que o espírito se torna real.']
+].map(([L,name,n,text])=>({L,name,n,text,photo:`tarot/f/${L}.jpg`,card:`tarot/c/${L}.jpg`}));
+const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
+/* ===== PAGAMENTOS E CONTACTO: preenche aqui. O que ficar vazio não aparece. =====
+   mbway: número de telemóvel · revolut: o teu @ (sem @) · iban: PT50 ... · whatsapp: 351XXXXXXXXX */
+const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'',email:'castanheira.cine@gmail.com',instagram:''};
+/* Valores de apoio e o que cada um recebe. v:0 é "outro valor". */
+const TIERS=[
+ {v:5,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório.'},
+ {v:15,t:'Luz e música',d:'Agradecimento e o álbum do Dicionário de Luz em primeira mão.'},
+ {v:36,t:'O baralho',d:'O Tarot de Luz, em caixa, em janeiro. Portes à parte fora de Lisboa.'},
+ {v:0,t:'Outro valor',d:'O que puderes. Tudo conta.'}];
+
+/* leque da capa */
+const fanCards=['S','B','H','V','M'];
+$('fan').innerHTML=fanCards.map((L,i)=>`<img src="tarot/f/${L}.jpg" style="transform:rotate(${(i-2)*9}deg) translateX(${(i-2)*14}%)">`).join('');
+DECK.forEach(p=>{const i=new Image();i.src=p.photo});
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rname=n=>n===2?'A última escolha':n<=4?'Meias-finais':n<=8?'Quartos de final':n<=16?'Oitavos de final':'Primeira ronda';
+let st=null,hist=[],busy=false;
+function show(i){[0,1,2].forEach(k=>$('s'+k).classList.toggle('hide',k!==i));window.scrollTo({top:0})}
+function start(quick){
+  const pool=shuffle(DECK).slice(0,quick?8:DECK.length);
+  st={cur:pool,next:[],i:0,out:[],done:0,total:pool.length-1};hist=[];advance();show(1);render();
+}
+const clone=s=>({...s,cur:s.cur.slice(),next:s.next.slice(),out:s.out.slice()});
+function advance(){
+  while(st.i>=st.cur.length-1){
+    if(st.i===st.cur.length-1){st.next.push(st.cur[st.i]);st.i++}
+    if(st.next.length===1)return;
+    st.cur=st.next;st.next=[];st.i=0;
+  }
+}
+function render(){
+  if(st.next.length===1&&st.i>=st.cur.length-1)return finish(st.next[0]);
+  const a=st.cur[st.i],b=st.cur[st.i+1];
+  $('iA').src=a.photo;$('iB').src=b.photo;$('pA').className=$('pB').className='pick';
+  $('rinfo').textContent=`${rname(st.cur.length)} · escolha ${st.done+1} de ${st.total}`;
+  const o=$('or');o.style.animation='none';o.offsetWidth;o.style.animation='';
+  $('step').textContent='';
+  $('pbar').style.width=(st.done/st.total*100)+'%';
+  $('undo').disabled=!hist.length;
+}
+function choose(side){
+  if(busy||!st||$('s1').classList.contains('hide'))return;busy=true;
+  hist.push(clone(st));
+  const a=st.cur[st.i],b=st.cur[st.i+1],w=side?b:a,l=side?a:b;
+  $(side?'pB':'pA').classList.add('win');$(side?'pA':'pB').classList.add('lose');
+  setTimeout(()=>{st.out.push(l);st.next.push(w);st.i+=2;st.done++;advance();busy=false;render()},420);
+}
+function finish(p){
+  st.result=p;
+  $('step').textContent='A tua carta';
+  $('flip').classList.remove('on');$('s2').classList.remove('shown');
+  $('cImg').src=p.card;$('cImg').alt=`${p.L} · ${p.name}, Tarot de Luz`;
+  $('cK').textContent=`Letra ${p.L} · n.º ${p.n} do Dicionário de Luz`;
+  $('cTitle').textContent=p.name;
+  $('cText').textContent=p.text;
+  /* pódio: 1.º a tua carta, 2.º a finalista, 3.º a última eliminada antes da final */
+  const [second,third]=st.out.slice(-2).reverse();
+  st.podium=[p,second,third];
+  const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
+  $('steps').innerHTML=step(second,2,'quase')+step(p,1,'a tua carta')+step(third,3,'também te tocou');
+  tier=1;custom='';renderSup();
+  show(2);
+  const go=()=>{$('flip').classList.add('on');setTimeout(()=>$('s2').classList.add('shown'),700)};
+  if($('cImg').complete)setTimeout(go,500);else{$('cImg').onload=()=>setTimeout(go,300)}
+}
+/* ---------- apoio ao laboratório ---------- */
+let tier=1,custom='';
+const amount=()=>TIERS[tier].v||Math.max(0,Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100);
+function renderSup(){
+  if(!st||!st.result)return;
+  $('tiers').innerHTML=TIERS.map((T,i)=>`<div class="tier" role="radio" tabindex="0" aria-checked="${i===tier}" data-t="${i}"><span class="v">${T.v?T.v+' €':'€ ?'}</span><b>${esc(T.t)}</b><span>${esc(T.d)}</span>${!T.v&&i===tier?`<input id="cv" inputmode="decimal" placeholder="Valor em €" value="${esc(custom)}" aria-label="Outro valor em euros">`:''}</div>`).join('');
+  renderPay();
+}
+const fmt=v=>v.toLocaleString('pt-PT');
+function renderPay(){
+  const p=st.result,a=amount(),T=TIERS[tier],ref='LUZ-'+p.L;
+  const rows=[];
+  if(PAY.mbway)rows.push(['MB WAY',PAY.mbway,PAY.mbway,'']);
+  if(PAY.revolut)rows.push(['Revolut','@'+PAY.revolut,'@'+PAY.revolut,`https://revolut.me/${encodeURIComponent(PAY.revolut)}`]);
+  if(PAY.iban)rows.push(['IBAN',PAY.iban+(PAY.titular?' · '+PAY.titular:''),PAY.iban,'']);
+  const msg=[`Olá Pedro! Joguei o Tarot de Luz e a minha carta é ${p.L} · ${nameOnly(p)}.`,
+    a?`Contribuí com ${fmt(a)} € para o laboratório (${T.v?T.t:'valor livre'}).`:'Quero apoiar o laboratório.',
+    `Referência: ${ref}`,'Nome para os agradecimentos:','Email:',T.v===36?'Morada para o baralho (ou entrega em mão em Lisboa):':null].filter(Boolean).join('\n');
+  const links=[];
+  if(PAY.whatsapp)links.push(`<a class="lk solid" href="https://wa.me/${encodeURIComponent(PAY.whatsapp)}?text=${encodeURIComponent(msg)}">Enviar por WhatsApp</a>`);
+  if(PAY.email)links.push(`<a class="lk" href="mailto:${PAY.email}?subject=${encodeURIComponent('Apoio ao laboratório · '+ref)}&body=${encodeURIComponent(msg)}">Enviar por email</a>`);
+  if(PAY.instagram)links.push(`<a class="lk" href="https://instagram.com/${encodeURIComponent(PAY.instagram)}">Instagram</a>`);
+  $('pay').innerHTML=`<p class="sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar'} · referência <b>${ref}</b></p>`+
+   (rows.length?rows.map(([l,d,c,h])=>`<div class="prow"><span class="l">${l}</span><span class="d">${h?`<a href="${h}">${esc(d)}</a>`:esc(d)}</span><button type="button" class="cp" data-copy="${esc(c)}">Copiar</button></div>`).join('')
+     :`<p style="margin:0;color:var(--soft)">Escreve-me com a mensagem de baixo e envio-te logo os dados para pagares por MB WAY, Revolut ou transferência.</p>`)+
+   `<h4>${rows.length?'Depois de pagares, manda-me esta mensagem':'A tua mensagem'}</h4><textarea id="pmsg" readonly>${esc(msg)}</textarea>`+
+   `<div class="row" style="margin-top:10px"><button type="button" class="cp" data-copy="__msg">Copiar mensagem</button>${links.join('')}</div>`+
+   `<p class="ok" id="pok" role="status"></p><p style="margin:0;color:var(--mute);font-size:15px">${esc(PAY.email)}${PAY.whatsapp?' · +'+esc(PAY.whatsapp):''}</p>`;
+}
+$('sup').addEventListener('click',async e=>{
+  const cp=e.target.closest('.cp');
+  if(cp){const v=cp.dataset.copy==='__msg'?$('pmsg').value:cp.dataset.copy;
+    try{await navigator.clipboard.writeText(v);$('pok').textContent='Copiado.'}catch(err){$('pok').textContent='Seleciona e copia à mão: '+v.split('\n')[0]}return}
+  if(e.target.id==='cv')return;
+  const t=e.target.closest('.tier');
+  if(t){tier=+t.dataset.t;renderSup();const cv=$('cv');if(cv)cv.focus();else $('tiers').querySelector(`[data-t="${tier}"]`).focus()}
+});
+$('sup').addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tier');if(t&&e.target===t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
+$('sup').addEventListener('input',e=>{if(e.target.id==='cv'){custom=e.target.value;renderPay()}});
+
+$('full').addEventListener('click',()=>start(false));
+$('pA').addEventListener('click',()=>choose(0));
+$('pB').addEventListener('click',()=>choose(1));
+$('undo').addEventListener('click',()=>{if(busy||!hist.length)return;st=hist.pop();render()});
+const home=()=>{st=null;$('step').textContent='';$('copied').textContent='';show(0)};
+$('quit').addEventListener('click',home);
+$('again').addEventListener('click',home);
+$('share').addEventListener('click',async()=>{
+  const p=st&&st.result;if(!p)return;
+  const [,s2,s3]=st.podium;
+  const t=`A minha carta do Tarot de Luz é ${p.L} · ${nameOnly(p)}. «${p.text.split('. ')[0]}.»`+(s2?` Pódio: 1.º ${p.L}, 2.º ${s2.L}${s3?', 3.º '+s3.L:''}.`:'')+` — Dicionário de Luz, Pedro Castanheira`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiado.'}catch(e){$('copied').textContent=t}
+});
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}
+  else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}
+});
+}
+</script>
+</body>
+</html>

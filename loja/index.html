@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicionário de Luz</title>
+<meta name="description" content="Pré-venda do Dicionário de Luz de Pedro Castanheira: fotografias em Dibond 40×40, o Tarot de Luz, o livro e o álbum. Lisboa, dezembro 2026.">
+<link rel="canonical" href="https://pedrocastanheira.eu/loja/">
+<meta property="og:url" content="https://pedrocastanheira.eu/loja/">
+<meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: an artist's pre-sale, few hues, lots of dark air
+   IDEA a dictionary of light: each photograph is an entry, numbered n.º 1 to 26
+   PICTURE the golden curtain (n.º 1) full-bleed, title in its dark corner; then the 26 entries as a grid
+   COLOUR night ground #0e0d0c, warm paper ink #efe9df, curtain gold #d9a24a for prices, red #c8231e from n.º 26 for selection
+   TYPE Instrument Serif display + Inter text
+   LAYOUT laptop: photo bleeding right 60%, title and packs teaser left; phone: photo, title, packs stacked */
+:root{color-scheme:dark;--bg:#0e0d0c;--ink:#efe9df;--mute:#a59d92;--line:#2c2925;--panel:#171513;--gold:#d9a24a;--red:#d8322b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(100svh,880px)}
+.hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(52px,8vw,108px)}
+.entry{font-family:"Instrument Serif",Georgia,serif;font-size:22px;color:var(--mute);margin:14px 0 0}
+.entry i{color:var(--ink)}
+.lead{font-size:17px;max-width:34em;color:var(--ink)}
+.lead b{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.pk:focus-visible,.tile:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{font-size:14px;color:var(--mute)}
+h2{font-size:clamp(36px,4.6vw,52px)}
+.sub{color:var(--mute);max-width:40em;margin:12px 0 0}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.pk{background:var(--bg);padding:26px 22px 24px;display:flex;flex-direction:column;gap:10px;text-align:left;color:var(--ink);border:0;font:inherit;cursor:pointer}
+.pk:hover{background:var(--panel)}
+.pk[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 -3px 0 var(--red)}
+.pk .pr{font-family:"Instrument Serif",serif;font-size:56px;line-height:1;color:var(--gold);white-space:nowrap}
+.pk h3{font-size:26px}
+.pk ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.pk li{padding:6px 0;border-top:1px solid var(--line)}
+.pk .tag{font-size:13px;color:var(--red);font-weight:600}
+.pk.star{background:linear-gradient(180deg,#1d1710,var(--bg) 70%)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:32px}
+.tile{position:relative;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:8px;bottom:6px;font:13px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.tile[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
+.tile[aria-pressed=true]::after{content:"escolhida";position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:99px}
+.spec{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px;color:var(--mute)}
+.spec b{color:var(--ink);font-weight:500}
+.pre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.preitem{background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px}
+.preitem>img{width:100%;height:auto;display:block}
+.preitem h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:32px;margin:6px 0 0}
+.preitem p{margin:0;color:var(--mute)}
+.prerow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.pr2{font-family:"Instrument Serif",serif;font-size:44px;color:var(--gold);line-height:1}
+.albumart{position:relative;background:#000;aspect-ratio:1782/360;overflow:hidden}
+.albumart img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto}
+.preitem .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){.pre{grid-template-columns:1fr}}
+.omgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:28px}
+.omt{position:relative;background:#000;border:1px solid var(--line);padding:0;cursor:pointer;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.omt img{max-width:100%;max-height:100%;object-fit:contain}
+.omt span{position:absolute;left:8px;bottom:6px;font:13px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.omt[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
+.omt:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
+.box{background:var(--panel);border:1px solid var(--line);padding:24px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row .v{white-space:nowrap;text-align:right}
+.chosen{display:flex;gap:14px;align-items:center}
+.chosen img{width:64px;height:64px;object-fit:cover}
+label{display:block;font-size:14px;color:var(--mute);margin:18px 0 6px}
+select{width:100%;min-height:48px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid #4a453f;border-radius:6px;padding:0 12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid #4a453f}
+.total b{font-family:"Instrument Serif",serif;font-size:48px;font-weight:400;color:var(--gold);white-space:nowrap}
+textarea{width:100%;min-height:190px;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid #4a453f;border-radius:6px;padding:12px;resize:vertical}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;counter-reset:s}
+.steps div{border-top:1px solid var(--ink);padding-top:14px}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--mute);font-size:14px}
+.warn{color:var(--gold)}
+@media(max-width:1000px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .ph{order:-1;aspect-ratio:1}.order{grid-template-columns:1fr}}
+@media(max-width:520px){.packs{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.steps{grid-template-columns:1fr}.pk .pr{font-size:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <div>
+      <h1>Dicionário de Luz</h1>
+      <p class="entry"><i>luz</i>, s.f. — um alfabeto em que cada letra é uma fotografia.</p>
+    </div>
+    <div>
+      <p class="lead">Pré-venda de dezembro. Quem apoia agora <b>ouve o álbum primeiro</b>, com uma <b>faixa exclusiva</b>, e pode levar o <b>Tarot de Luz</b>, o livro em digital ou fotografias em <b>Dibond 40×40 cm</b>, assinadas e numeradas.</p>
+      <div class="cta" style="margin-top:24px">
+        <a class="btn" href="#packs">Ver os packs</a>
+        <a class="btn ghost" href="#fotos">As 26 fotografias</a>
+        <a class="btn ghost" href="jogo.html">Qual é a tua carta?</a>
+      </div>
+      <p class="note" style="margin-top:18px">Encomendas até 15 de dezembro para entregar ainda em dezembro. O Tarot de Luz chega em janeiro.</p>
+    </div>
+  </div>
+  <div class="ph"><img src="img/01.jpg" alt="Dicionário de Luz, n.º 1: cortina dourada iluminada num palco escuro"></div>
+</header>
+
+<section class="band" id="packs">
+  <div class="wrap">
+    <h2>Quatro formas de apoiar</h2>
+    <p class="sub">Escolhe um pack. Tudo inclui o álbum em primeira mão, antes do lançamento no Spotify.</p>
+    <div class="packs" id="packList"></div>
+  </div>
+</section>
+
+<section class="band" id="fotos" style="background:#080706">
+  <div class="wrap">
+    <h2>26 fotografias em Dibond</h2>
+    <p class="sub">Fotografias do Dicionário de Luz, todas em Dibond 40×40 cm, numa tiragem limitada. Toca nas fotografias que queres: uma, duas, três ou uma palavra inteira. 1 por 60 €, 2 por 110 €, 3 por 150 €. No pack Colecionador escolhes três.</p>
+    <div class="spec"><span><b>40 × 40 cm</b> impressão em alumínio Dibond</span><span><b>Assinada e numerada</b> no verso</span><span><b>Entrega em mão</b> ou ao domicílio</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="#encomendar">Encomendar as escolhidas</a><span class="note" id="dlSel"></span></div>
+  </div>
+</section>
+
+<section class="band" id="pre-venda" style="background:#080706">
+  <div class="wrap">
+    <h2>Pré-venda</h2>
+    <p class="sub">Paga agora, recebe primeiro. Preço de pré-venda até 31 de dezembro.</p>
+    <div class="pre">
+      <div class="preitem">
+        <img src="img/tarot.jpg" alt="Tarot de Luz: O Louco e O Mundo, frente e verso, e o verso das cartas de oráculo">
+        <h3>Tarot de Luz</h3>
+        <p>26 cartas quadradas de 8,8 cm: 22 arcanos e 4 naipes na ordem de Marselha, cada um com uma fotografia, uma letra e o seu nome. Mais 10 cartas com as instruções e o sentido de cada carta, segundo a leitura de Jodorowsky. Cartolina plastificada, cantos redondos, em caixa.</p>
+        <p class="prerow"><span class="pr2">36 €</span><span class="note">36 cartas · entrega em janeiro</span></p>
+        <div class="cta"><button class="btn" type="button" data-pre="tarot">Reservar o Tarot</button><a class="btn ghost" href="jogo.html">Descobre a tua carta</a></div>
+      </div>
+      <div class="preitem">
+        <div class="albumart"><img src="img/01.jpg" alt="Capa provisória do álbum"></div>
+        <h3>O álbum</h3>
+        <p>As canções do Dicionário de Luz, compostas e cantadas por Pepitos, com vozes e instrumentos de amigos. Antes do Spotify: ouves primeiro, com uma faixa exclusiva e download incluído.</p>
+        <p class="prerow"><span class="pr2">5 €</span><span class="note">depois 8 € · sai a 24 de dezembro</span></p>
+        <button class="btn" type="button" data-pre="album">Reservar o álbum</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="outro-mundo">
+  <div class="wrap">
+    <h2>O Outro Mundo</h2>
+    <p class="sub">Vinte e seis fotografias de outra série, em Dibond e assinadas. Toca nas que queres: escolhe uma, duas ou três.</p>
+    <div class="spec"><span><b>Dibond</b> assinado, 40 cm no lado maior, na proporção original</span><span><b>60 €</b> cada</span><span><b>2</b> por 110 €</span><span><b>3</b> por 150 €</span><span><b>Entrega</b> 1 a 2 semanas</span></div>
+    <div class="omgrid" id="omgrid"></div>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="#encomendar">Encomendar as escolhidas</a><span class="note" id="omSel"></span></div>
+  </div>
+</section>
+
+<section class="band" id="encomendar">
+  <div class="wrap">
+    <h2>Encomendar</h2>
+    <p class="sub">Monta o teu pedido, copia a mensagem e envia-ma por WhatsApp, Instagram ou SMS. Respondo com a confirmação e os dados de pagamento.</p>
+    <div class="order">
+      <div class="box">
+        <div class="row"><span>Pack</span><span class="v" id="oPack"></span></div>
+        <div class="row" id="oPhotoRow"><span>Fotografia</span><span class="v chosen" id="oPhoto"></span></div>
+        <label for="ship">Entrega</label>
+        <select id="ship"></select>
+        <label for="gift">É para oferecer?</label>
+        <select id="gift"><option value="0">Não, é para mim</option><option value="1">Sim, com dedicatória para outra pessoa</option></select>
+        <div class="total"><span>Total</span><b id="oTotal"></b></div>
+        <p class="note" id="oPay"></p>
+      </div>
+      <div>
+        <label for="msg" style="margin-top:0">A tua mensagem</label>
+        <textarea id="msg" readonly></textarea>
+        <div class="cta" style="margin-top:14px">
+          <button class="btn" id="copy" type="button">Copiar mensagem</button>
+          <span class="note" id="copied" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:#080706">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div><h3>Escolhes</h3><p>O pack e as fotografias. Cada Dibond é numerado; quando uma tiragem esgota, deixa de estar disponível.</p></div>
+      <div><h3>Pagas</h3><p>Por MB WAY, Revolut ou transferência bancária. Os dados seguem na resposta à tua mensagem.</p></div>
+      <div><h3>Ouves primeiro</h3><p>Depois do pagamento recebes o link para ouvir e descarregar o álbum, com uma faixa exclusiva que nunca irá para o Spotify. O livro digital chega por email, com o teu nome.</p></div>
+      <div><h3>Recebes</h3><p>Os Dibond assinados, em mão em Lisboa ou por transportadora para o resto do país, ainda em dezembro. O Tarot de Luz segue em janeiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Dicionário de Luz · O Outro Mundo · Pepitos aka Pedro Castanheira</span>
+    <span>Lisboa · dezembro 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+// Preenche aqui os teus dados de pagamento; enquanto estiverem vazios, a página diz que os envias por mensagem.
+const CFG={mbway:"916950832",revolut:"",iban:""};
+const PACKS=[
+ {id:"album",name:"Álbum",price:5,items:["Álbum em primeira mão, antes do Spotify","Faixa exclusiva, só para quem apoia","Link para ouvir e descarregar"],ship:false},
+ {id:"livro",name:"Livro digital",price:12,items:["O livro Dicionário de Luz em PDF, 122 páginas","Exemplar personalizado com o teu nome","Inclui o álbum"],ship:false},
+ {id:"foto",name:"Fotografia",price:60,items:["Fotografias à escolha em Dibond 40×40 cm","1 por 60 €, 2 por 110 €, 3 por 150 €","Assinadas e numeradas, com o álbum"],ship:true,multi:true},
+ {id:"dibond",name:"Colecionador",price:175,items:["Três fotografias à escolha em Dibond 40×40 cm","O Tarot de Luz, em pré-venda","O livro digital e o álbum","O teu nome nos agradecimentos","Os 2 primeiros recebem um dos últimos exemplares impressos do livro"],ship:true,multi:true,fixed:true,max:3,star:true}
+];
+const SHIP=[
+ {id:"mao",name:"Em mão, em Lisboa",fee:0},
+ {id:"lx",name:"Ao domicílio, em Lisboa",fee:5},
+ {id:"pt",name:"Envio CTT, resto do país",fee:5,noDibond:true},
+ {id:"fora",name:"Fora de Portugal (a combinar)",fee:null}
+];
+const N=26;
+/* letra de cada fotografia no Tarot de Luz (n.º do dicionário → letra) */
+const LET={1:"B",2:"V",3:"S",4:"I",5:"J",6:"K",7:"F",8:"Q",9:"W",10:"E",11:"C",12:"T",13:"L",14:"H",15:"G",16:"X",17:"D",18:"M",19:"Y",20:"N",21:"A",22:"R",23:"U",24:"Z",25:"O",26:"P"};
+const dlPrice=k=>Math.floor(k/3)*150+[0,60,110][k%3];
+const lab=n=>`n.º ${n}${LET[n]?" ("+LET[n]+")":""}`;
+const OM=[1,2,3,5,8,11,12,13,15,17,18,19,22,26,28,39,46,52,54,55,58,61,64,71,74,75];
+const DIM={1:[3840,3840],2:[3840,2560],3:[8831,5674],5:[2369,3656],8:[5728,3222],11:[3840,3840],12:[3840,3840],13:[3538,2359],15:[2298,1286],17:[5760,2803],18:[8810,4303],19:[5364,3017],22:[5760,3840],26:[8214,4857],28:[8810,5610],39:[7803,5353],46:[5282,3167],52:[7781,5492],54:[3840,3840],55:[3840,2560],58:[3864,3057],61:[3840,3840],64:[5096,3822],71:[4848,3342],74:[7924,3853],75:[1936,2592]};
+const cm=(n,L)=>{const[w,h]=DIM[n];const s=L/Math.max(w,h);return `${Math.round(w*s)}×${Math.round(h*s)} cm`};
+const SIZES={p:{name:"20 cm",f:1},m:{name:"30 cm",f:2},g:{name:"40 cm",f:3}};
+const omPrice=(k,f)=>f*(Math.floor(k/3)*150+[0,60,110][k%3]);
+PACKS.push({id:"tarot",name:"Tarot de Luz (pré-venda)",price:36,items:[],ship:true,hidden:true});
+PACKS.push({id:"om",name:"O Outro Mundo",price:90,items:[],ship:true,hidden:true});
+const st={pack:"foto",photo:1,oms:new Set(),dl:[1]};
+const $=s=>document.querySelector(s);
+const euro=v=>v+" €";
+
+$("#packList").innerHTML=PACKS.filter(p=>!p.hidden).map(p=>`<button class="pk${p.star?" star":""}" type="button" data-p="${p.id}" aria-pressed="false">
+ ${p.star?'<span class="tag">Tiragem limitada</span>':'<span class="tag" style="visibility:hidden">·</span>'}
+ <h3>${p.name}</h3><span class="pr">${euro(p.price)}</span>
+ <ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul></button>`).join("");
+
+const nn=i=>String(i).padStart(2,"0");
+$("#grid").innerHTML=Array.from({length:N},(_,k)=>k+1).map(i=>`<button class="tile" type="button" data-n="${i}" aria-pressed="false" aria-label="Fotografia n.º ${i}"><img src="img/${nn(i)}.jpg" alt="Dicionário de Luz, n.º ${i}" loading="lazy"><span>${LET[i]} · n.º ${i}</span></button>`).join("");
+
+$("#omgrid").innerHTML=OM.map(n=>`<button class="omt" type="button" data-om="${n}" aria-pressed="false" aria-label="O Outro Mundo, OM ${n}"><img src="img/om${n}.jpg" alt="O Outro Mundo, OM ${n}" loading="lazy"><span>OM ${n}</span></button>`).join("");
+const shipSel=$("#ship");
+function render(){
+ const p=PACKS.find(x=>x.id===st.pack);
+ const isOM=p.id==="om"; const omList=[...st.oms].sort((a,b)=>a-b); if(isOM)p.price=omPrice(omList.length,1);
+ document.querySelectorAll(".omt").forEach(b=>b.setAttribute("aria-pressed",isOM&&st.oms.has(+b.dataset.om)));
+ $("#omSel").textContent=isOM&&omList.length?`${omList.length} escolhida${omList.length>1?"s":""} · ${euro(p.price)}`:"";
+ document.querySelectorAll(".pk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.pack));
+ const isMulti=!!p.multi; if(isMulti&&!p.fixed)p.price=dlPrice(st.dl.length);
+ document.querySelectorAll(".tile").forEach(b=>{const n=+b.dataset.n;b.setAttribute("aria-pressed",isMulti?st.dl.includes(n):(!!p.photo&&n===st.photo))});
+ $("#dlSel").textContent=isMulti&&st.dl.length?`${p.max?st.dl.length+" de "+p.max:st.dl.length} escolhida${st.dl.length>1?"s":""} · ${euro(p.price)}${st.dl.length>1&&st.dl.every(n=>LET[n])?" · palavra: "+st.dl.map(n=>LET[n]).join(""):""}`:"";
+ $("#oPack").textContent=p.name+(isOM?` (${omList.length} em Dibond)`:"")+(isMulti?` (${p.max?st.dl.length+" de "+p.max:st.dl.length} em Dibond)`:"")+" · "+euro(p.price);
+ const isD=!!p.photo||isMulti;
+ $("#oPhotoRow").style.display=(isD||isOM)?"":"none";
+ if(p.photo)$("#oPhoto").innerHTML=`<img src="img/${nn(st.photo)}.jpg" alt=""><span>${lab(st.photo)}</span>`;
+ if(isMulti&&!st.dl.length)$("#oPhoto").innerHTML="<span>Escolhe pelo menos uma fotografia</span>";
+ else if(isMulti)$("#oPhoto").innerHTML=st.dl.map(n=>`<img src="img/${nn(n)}.jpg" alt="" style="width:48px;height:48px">`).join("")+`<span>${st.dl.map(lab).join("<br>")}</span>`;
+ if(isOM)$("#oPhoto").innerHTML=omList.map(n=>`<img src="img/om${n}.jpg" alt="" style="width:48px;height:48px">`).join("")+`<span>${omList.map(n=>`OM ${n} · ${cm(n,40)}`).join("<br>")}</span>`;
+ const keep=shipSel.value;
+ const opts=p.ship?SHIP:[{id:"digital",name:"Digital, por email ou link",fee:0}];
+ shipSel.innerHTML=opts.map(s=>`<option value="${s.id}">${s.name}${s.fee?` (+${s.fee} €)`:""}${isD&&s.noDibond?" · Dibond a combinar":""}</option>`).join("");
+ if(opts.some(s=>s.id===keep))shipSel.value=keep;
+ const s=opts.find(x=>x.id===shipSel.value);
+ const tbd=s.fee===null||(isD&&s.noDibond);
+ const tot=p.price+(tbd?0:s.fee);
+ $("#oTotal").textContent=euro(tot)+(tbd?" + portes":"");
+ const pays=[CFG.mbway&&`MB WAY ${CFG.mbway}`,CFG.revolut&&`Revolut ${CFG.revolut}`,CFG.iban&&`transferência para ${CFG.iban}`].filter(Boolean);
+ $("#oPay").textContent=pays.length?"Pagamento: "+pays.join(" · "):"Pagamento por MB WAY, Revolut ou transferência bancária. Os dados seguem na resposta à tua mensagem.";
+ const gift=$("#gift").value==="1";
+ $("#msg").value=[
+  "Olá! Quero apoiar o Dicionário de Luz 💛","",
+  `Pack: ${p.name} (${euro(p.price)})`,
+  p.photo?`Fotografia em Dibond 40×40: ${lab(st.photo)}`:null,
+  isMulti?`Fotografias em Dibond 40×40 (por esta ordem): ${st.dl.map(lab).join(", ")}`:null,
+  p.id==="dibond"?"Inclui: Tarot de Luz (pré-venda, janeiro), livro digital e álbum":null,
+  p.id==="livro"?"Livro digital em PDF, personalizado com o nome: ______":null,
+  p.id==="tarot"?"Tarot de Luz, pré-venda: entrega em janeiro":null,
+  p.id==="album"?"Álbum em pré-venda: sai a 24 de dezembro":null,
+  isOM?`O Outro Mundo, Dibond: ${omList.map(n=>`OM ${n} (${cm(n,40)})`).join(", ")}`:null,
+  `Entrega: ${s.name}`,
+  `Total: ${euro(tot)}${tbd?" + portes a combinar":""}`,
+  gift?"É para oferecer: a dedicatória é para ______":null,"",
+  "Pago por: MB WAY / Revolut / transferência","Nome:","Contacto:",p.ship&&s.id!=="mao"?"Morada:":null
+ ].filter(x=>x!==null).join("\n");
+ $("#copied").textContent="";
+}
+document.addEventListener("click",e=>{
+ const pre=e.target.closest("[data-pre]");
+ if(pre){st.pack=pre.dataset.pre;render();$("#encomendar").scrollIntoView();return}
+ const pk=e.target.closest(".pk");
+ if(pk){st.pack=pk.dataset.p;const P=PACKS.find(x=>x.id===st.pack);if(P.multi&&!st.dl.length)st.dl=[st.photo];if(P.max&&st.dl.length>P.max)st.dl=st.dl.slice(-P.max);render();return}
+ const o=e.target.closest(".omt");
+ if(o){const n=+o.dataset.om;if(st.pack!=="om"){st.oms.clear();st.pack="om"}st.oms.has(n)?st.oms.delete(n):st.oms.add(n);if(!st.oms.size){st.pack="foto";if(!st.dl.length)st.dl=[st.photo]}render();return}
+ const t=e.target.closest(".tile");
+ if(t){const n=+t.dataset.n;st.photo=n;
+  if(st.pack!=="foto"&&st.pack!=="dibond"){st.pack="foto";st.dl=[]}
+  const P=PACKS.find(x=>x.id===st.pack);const k=st.dl.indexOf(n);
+  if(k>=0)st.dl.splice(k,1);else{st.dl.push(n);if(P.max&&st.dl.length>P.max)st.dl.shift()}
+  render();}
+});
+shipSel.addEventListener("change",render);
+$("#gift").addEventListener("change",render);
+/* vindo do jogo: #n21 escolhe essa fotografia em Dibond */
+const hm=location.hash.match(/^#n(\d+)$/);
+if(hm){const n=+hm[1];if(n>=1&&n<=N){st.pack="foto";st.photo=n;st.dl=[n];setTimeout(()=>document.getElementById("fotos").scrollIntoView(),60)}}
+
+
+$("#copy").addEventListener("click",async()=>{
+ const ta=$("#msg");
+ try{await navigator.clipboard.writeText(ta.value);$("#copied").textContent="Copiada. Agora é só colar e enviar."}
+ catch(err){ta.removeAttribute("readonly");ta.focus();ta.select();$("#copied").textContent="Seleciona o texto e copia à mão."}
+});
+render();
+}
+</script>
+</body>
+</html>
