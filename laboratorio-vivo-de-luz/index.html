@@ -278,19 +278,19 @@
       <div id="lab-done" hidden style="margin-top:34px">
         <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:10px">Obrigado. A tua luz ficou no Laboratório.</p>
         <div class="lab-out">
-          <canvas id="lab-card" width="1200" height="1200" role="img" aria-label="A tua carta de luz"></canvas>
+          <canvas id="lab-card" width="1200" height="1200" role="img" aria-label="A tua entrada de luz"></canvas>
           <div>
-            <h3>A tua carta de luz</h3>
-            <p class="lab-small" style="font-size:15px">A luz que desenhaste, no mesmo desenho das cartas do Tarot de Luz, com a tua palavra. É tua: descarrega-a e partilha-a. Depois de revista, entra no Dicionário Vivo de Luz, sem o teu nome. Agora que participaste, <a id="lab-dic" href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">o dicionário está aberto para ti</a>. · Your light card, yours to keep and share.</p>
+            <h3>A tua entrada de luz</h3>
+            <p class="lab-small" style="font-size:15px">A luz que desenhaste, com a tua palavra, no mesmo desenho das cartas do Tarot de Luz. Já entrou no Dicionário Vivo de Luz, sem o teu nome, e o dicionário está agora aberto para ti: <a id="lab-dic" href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">vê-a no dicionário</a>. É tua: descarrega-a e partilha-a. · Your light entry, yours to keep and share.</p>
             <div class="lab-mail">
-              <label for="lab-mail" class="lab-small" style="display:block;font-size:15px;color:var(--fg)">Queres receber a tua carta de luz por email? · Get your card by email</label>
-              <div class="lab-row" style="margin-top:8px"><input type="email" id="lab-mail" autocomplete="email" placeholder="o teu email" style="flex:1;min-width:200px;padding:12px 14px;font-size:17px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit"><button type="button" class="badge lab-btn" id="lab-mail-send">Enviar-me a carta</button></div>
+              <label for="lab-mail" class="lab-small" style="display:block;font-size:15px;color:var(--fg)">Queres receber a tua entrada de luz por email? · Get it by email</label>
+              <div class="lab-row" style="margin-top:8px"><input type="email" id="lab-mail" autocomplete="email" placeholder="o teu email" style="flex:1;min-width:200px;padding:12px 14px;font-size:17px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit"><button type="button" class="badge lab-btn" id="lab-mail-send">Enviar-me a entrada</button></div>
               <label class="lab-consent" style="margin-top:10px"><input type="checkbox" id="lab-mail-conv"><span>Quero também receber convites do laboratório: sessões, grupos de conversa, luzes novas. · Also send me invitations.</span></label>
               <p class="lab-small" style="font-size:13px;margin-top:6px">O email fica guardado à parte das tuas respostas, que continuam anónimas. Podes pedir para o apagar a qualquer momento.</p>
               <p class="lab-small" id="lab-mail-msg" role="status" style="font-size:14px;margin-top:6px"></p>
             </div>
             <div class="lab-row">
-              <button type="button" class="badge lab-btn ghost" id="lab-dl-card">Descarregar a carta · Card</button>
+              <button type="button" class="badge lab-btn ghost" id="lab-dl-card">Descarregar a entrada · Entry</button>
               <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
             </div>
           </div>
@@ -440,8 +440,8 @@ $('lab-mail-send').onclick=async()=>{const m=$('lab-mail-msg'),v=$('lab-mail').v
   const L=(norm(cur.p||'').replace(/[^a-z]/g,'')[0]||'').toUpperCase();
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'carta',email:v,convites:$('lab-mail-conv').checked,palavra:cardWord(),letra:L,card,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Enviada. Vê a tua caixa de correio (e o spam, por via das dúvidas).'}
-  catch(_){m.textContent='Não foi possível enviar agora. Descarrega a carta aqui em baixo, ou tenta outra vez.';btn.disabled=false}};
-$('lab-dl-card').onclick=()=>saveCanvas($('lab-card'),'carta-de-luz-'+fileWord()+'.png');
+  catch(_){m.textContent='Não foi possível enviar agora. Descarrega a entrada aqui em baixo, ou tenta outra vez.';btn.disabled=false}};
+$('lab-dl-card').onclick=()=>saveCanvas($('lab-card'),'entrada-de-luz-'+fileWord()+'.png');
 $('lab-dl-light').onclick=()=>saveCanvas($('lab-c'),'luz-'+fileWord()+'.jpg','image/jpeg');
 /* fotografia opcional: reduzida no telemóvel antes de enviar */
 let photo='';
