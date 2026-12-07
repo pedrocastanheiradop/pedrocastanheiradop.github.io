@@ -345,11 +345,16 @@ const VERSAO='v2.1 · 7/12/2026 · escreve a luz / é esta? / IA ou fotografia /
 /* letra → n.º da fotografia no Dicionário de Luz */
 const LETP={B:1,V:2,S:3,I:4,J:5,K:6,F:7,Q:8,W:9,E:10,C:11,T:12,L:13,H:14,G:15,X:16,D:17,M:18,Y:19,N:20,A:21,R:22,U:23,Z:24,O:25,P:26};
 /* imagem gerada por IA (Pollinations, gratuito, sem conta) a partir do prompt da pessoa; guardada no Drive com a resposta */
-async function genIA(){
-  const wait=16000-(Date.now()-lastIA);if(wait>0)await new Promise(r=>setTimeout(r,wait));lastIA=Date.now();
+async function genIA(again){
+  const wait=46000-(Date.now()-lastIA);if(wait>0&&lastIA)await new Promise(r=>setTimeout(r,wait));lastIA=Date.now();
   const im=$('lab-ia'),m=$('lab-ia-msg');iaData='';im.removeAttribute('src');m.textContent='A IA está a gerar a imagem com as tuas palavras… (até 30 s) · Generating…';
   iaUrl='https://image.pollinations.ai/prompt/'+encodeURIComponent(cur.pen||cur.ppt)+'?width=768&height=512&nologo=true&seed='+((state&&state.seed)||1);
-  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);const r=await fetch(iaUrl,{signal:ctl.signal});clearTimeout(t);if(!r.ok)throw 0;
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);const r=await fetch(iaUrl,{signal:ctl.signal});clearTimeout(t);
+    if(r.status===402||r.status===429){ /* limite gratuito: uma imagem a cada 45 s por pessoa; espera e tenta de novo uma vez */
+      let sec=45;try{const j=await r.json();const k=/(\d+)\s*s/.exec(j.error&&j.error.message||'');if(k)sec=+k[1]+2}catch(_){}
+      if(again)throw 0;for(let i=sec;i>0;i--){m.textContent=`A IA está ocupada; nova tentativa em ${i} s… · Retrying in ${i}s`;await new Promise(r=>setTimeout(r,1000))}
+      lastIA=0;return genIA(true)}
+    if(!r.ok||!/image/.test(r.headers.get('content-type')||''))throw 0;
     const b=await r.blob();iaData=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});im.src=iaData;m.textContent=''}
   catch(_){m.textContent='Não foi possível gerar a imagem agora. Podes responder na mesma, ou seguir em frente. · Could not generate the image now.'}}
 function showCmp(){const w=(cur.p||'').trim(),L=(norm(w).replace(/[^a-z]/g,'')[0]||'l').toUpperCase(),n=LETP[L];letra=L;
