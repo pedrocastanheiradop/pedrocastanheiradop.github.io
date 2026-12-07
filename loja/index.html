@@ -161,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 <section class="band" id="tarot" style="background:#080706">
   <div class="wrap">
     <h2>Tarot de Luz</h2>
-    <p class="sub">36 cartas quadradas: as 26 fotografias do <i>Dicionário de Luz</i>, que são os 22 arcanos e os quatro naipes, e 10 cartas extra, em caixa. Imprime-se numa tiragem única de 200 baralhos, quando houver reservas para a pagar.</p>
+    <p class="sub">36 cartas quadradas: as 26 fotografias do <i>Dicionário de Luz</i>, que são os 22 arcanos e os quatro naipes, e 10 cartas extra, em caixa. Imprime-se numa tiragem única de 200 baralhos quando as reservas chegarem aos <b>2 000 €</b> que pagam a impressão: 40 baralhos reservados.</p>
     <div class="tarot">
       <div>
         <div class="tcards"><img src="tarot/c/A.jpg" alt="Carta A, O Louco" loading="lazy"><img src="tarot/c/M.jpg" alt="Carta M" loading="lazy"><img src="tarot/c/Z.jpg" alt="Carta Z" loading="lazy"></div>
@@ -342,9 +342,12 @@ $("#copy").addEventListener("click",async()=>{
 render();
 /* ---------- Tarot: reservas sem pagamento, contadas na folha do Laboratório ---------- */
 const API="https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec";
-function showCount(n,meta){meta=meta||200;$("#tMeter").style.width=Math.min(100,n/meta*100)+"%";
-  $("#tCount").textContent=n>=meta?`${n} baralhos reservados: a tiragem está garantida.`:`${n} de ${meta} baralhos reservados. Faltam ${meta-n}.`}
-fetch(API).then(r=>r.json()).then(j=>{if(j.tarot)showCount(j.tarot.reservados,j.tarot.meta)}).catch(()=>{$("#tCount").textContent="Tiragem de 200 baralhos."});
+/* meta: 2 000 € em reservas (40 baralhos a 50 €) pagam a impressão dos 200 */
+const GOAL=2000,DECK=50;
+function showCount(n){const v=n*DECK,f=Math.max(0,Math.ceil((GOAL-v)/DECK));$("#tMeter").style.width=Math.min(100,v/GOAL*100)+"%";
+  $("#tCount").textContent=v>=GOAL?`${fmtE(v)} em reservas (${n} baralhos): a impressão está garantida.`:`${fmtE(v)} de ${fmtE(GOAL)} em reservas · ${n} baralho${n===1?"":"s"} · faltam ${f}.`}
+const fmtE=v=>v.toLocaleString('pt-PT')+' €';
+fetch(API).then(r=>r.json()).then(j=>{if(j.tarot)showCount(j.tarot.reservados,j.tarot.meta)}).catch(()=>{$("#tCount").textContent="Meta: 2 000 € em reservas."});
 $("#rForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#rMsg"),c=$("#rCont").value.trim();
   if(!c){m.textContent="Escreve o teu email ou WhatsApp.";$("#rCont").focus();return}
   if(!$("#rOk").checked){m.textContent="Para reservar, marca a autorização.";$("#rOk").focus();return}
