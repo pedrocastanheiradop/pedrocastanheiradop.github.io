@@ -285,7 +285,7 @@
           <canvas id="lab-card" width="1200" height="1200" role="img" aria-label="A tua carta de luz"></canvas>
           <div>
             <h3>A tua carta de luz</h3>
-            <p class="lab-small" style="font-size:15px">A luz que desenhaste, no mesmo desenho das cartas do Tarot de Luz, com a tua palavra. É tua: descarrega-a e partilha-a. Depois de revista, entra no Dicionário Vivo de Luz, sem o teu nome. Agora que participaste, <a href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">o dicionário está aberto para ti</a>. · Your light card, yours to keep and share.</p>
+            <p class="lab-small" style="font-size:15px">A luz que desenhaste, no mesmo desenho das cartas do Tarot de Luz, com a tua palavra. É tua: descarrega-a e partilha-a. Depois de revista, entra no Dicionário Vivo de Luz, sem o teu nome. Agora que participaste, <a id="lab-dic" href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">o dicionário está aberto para ti</a>. · Your light card, yours to keep and share.</p>
             <div class="lab-row">
               <button type="button" class="badge lab-btn" id="lab-dl-card">Descarregar a carta · Card</button>
               <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
@@ -402,6 +402,7 @@ $('lab-save').onclick=async()=>{
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
     $('lab-save-box').hidden=true;$('lab-done').hidden=false;makeCard();
     try{localStorage.setItem('pc-dvl','lab '+new Date().toISOString())}catch(_){}
+    {const L=(norm(cur.p||'').replace(/[^a-z]/g,'')[0]||'').toUpperCase();if(L)$('lab-dic').href='/laboratorio-vivo-de-luz/dicionario/#l-'+L}
     const t='Laboratório Vivo de Luz\n\nA luz que escrevi: '+(cur.p||'—')+'\nÉ esta? '+esta+(cur.a?' · faltava: '+cur.a:'')+'\nFaz-me lembrar: '+$('lab-onde').value.trim()+' ('+onde+')'+'\n\nA minha luz: '+cur.ppt;
     $('lab-wa').href='https://wa.me/351916950832?text='+encodeURIComponent(t);
   }catch(err){msg.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco. · Could not save, please try again.';}
