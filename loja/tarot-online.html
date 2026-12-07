@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot de Luz online — tiragens</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pedrocastanheira.eu/loja/tarot-online.html">
+<meta property="og:url" content="https://pedrocastanheira.eu/loja/tarot-online.html">
+<meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
+<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com um apoio simbólico a partir de 5 €. Dicionário de Luz, Pedro Castanheira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, de galeria; uma mesa de leitura
+   IDEA: as cartas viradas para baixo, a pessoa tira-as uma a uma e elas viram-se no seu lugar
+   COLOUR and TYPE: as mesmas do jogo: castanho-negro, papel claro, dourado; EB Garamond */
+:root{--bg:#14110e;--panel:#1d1915;--ink:#efe8dc;--soft:#cbbfae;--mute:#8f8476;--line:#332c25;--gold:#c9a36a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--gold)}
+button{font:500 17px/1 "EB Garamond",Georgia,serif;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+button.solid{background:var(--gold);color:#17130f}
+button[aria-pressed=true]{background:var(--gold);color:#17130f}
+button:disabled{opacity:.3;cursor:not-allowed}
+button:focus-visible,.back:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+input{font:inherit;font-size:18px;background:#1a1612;border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:2px;width:100%}
+input:focus{outline:1px solid var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 64px}
+.hide{display:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px;font-size:16px;color:var(--mute)}
+.top b{color:var(--gold);font-weight:400;font-style:italic}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.intro h1{font-size:clamp(42px,6vw,62px);margin-bottom:16px}
+.intro h1 i{color:var(--gold)}
+.intro p{color:var(--soft);max-width:48ch;margin:0 0 18px}
+.k{color:var(--mute);font-size:15px;letter-spacing:.04em;margin:22px 0 8px}
+.spreads button{min-height:52px}
+.status{color:var(--mute);font-size:15px;margin-top:14px}
+.status b{color:var(--gold);font-weight:400}
+/* apoio */
+.apoio{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.apoio h2{font-size:30px;margin-bottom:8px}
+.apoio p{color:var(--soft);margin:0 0 14px;font-size:17px}
+.amt button{min-width:74px}
+.pay{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:12px 14px;margin:14px 0;flex-wrap:wrap}
+.pay span{color:var(--mute);font-size:14px;letter-spacing:.06em}
+.pay strong{font-weight:500;font-size:20px;letter-spacing:.04em}
+.pay button{min-height:36px;font-size:15px;padding:0 14px}
+.apoio .small{color:var(--mute);font-size:14px}
+.on{color:var(--gold)}
+/* mesa */
+.table{margin-top:36px}
+.table h2{font-size:clamp(28px,3.6vw,40px);font-style:italic;margin-bottom:6px}
+.table .sub{color:var(--mute);margin:0 0 18px}
+.deck{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.deck{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.back{all:unset;cursor:pointer;display:block;aspect-ratio:1;background:url(tarot/verso.jpg) center/cover;border:1px solid #3a3229;box-shadow:0 14px 24px -14px #000;transition:transform .25s,opacity .35s}
+.back:hover{transform:translateY(-5px)}
+.back.taken{opacity:.08;pointer-events:none}
+.spread{display:grid;gap:clamp(14px,3vw,34px);margin-top:34px}
+.spread.n1 .slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,60px);align-items:center}
+.spread.n1 .slot h3{font-size:clamp(40px,5vw,58px)}.spread.n1 .slot .txt{font-size:20px;max-width:44ch}
+.spread.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.spread.n3,.spread.n1 .slot{grid-template-columns:minmax(0,1fr)}}
+.slot .pos{color:var(--gold);font-style:italic;font-size:18px;margin:0 0 8px}
+.flip{perspective:1400px}
+.flip .in{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+.flip.on .in{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -30px #000}
+.flip .front{transform:rotateY(180deg)}
+.slot h3{font-size:clamp(26px,3vw,34px);margin:14px 0 8px;opacity:0;transition:opacity .6s .9s}
+.slot .txt{color:var(--soft);margin:0;opacity:0;transition:opacity .6s 1.1s}
+.slot.shown h3,.slot.shown .txt{opacity:1}
+.q{color:var(--soft);font-style:italic;margin:0 0 6px}
+.end{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span><b>Tarot de Luz</b> online · Dicionário de Luz · Pedro Castanheira</span><span class="row" style="gap:18px"><a href="jogo.html">O jogo</a><a href="index.html#tarot">O baralho físico</a></span></header>
+
+<section class="intro">
+  <div>
+    <h1>Tira as tuas <i>cartas de luz.</i></h1>
+    <p>As 26 fotografias do <em>Dicionário de Luz</em> são as cartas do <em>Tarot de Luz</em>: os 22 arcanos e os quatro naipes. Pensa numa pergunta, escolhe a tiragem e tira as cartas da mesa, viradas para baixo.</p>
+    <p class="k">A TUA PERGUNTA (opcional, fica só no teu ecrã)</p>
+    <input id="q" maxlength="140" placeholder="Por exemplo: o que preciso de ver neste momento?">
+    <p class="k">A TIRAGEM</p>
+    <div class="row spreads">
+      <button type="button" data-n="1" aria-pressed="true">Uma carta · a luz de hoje</button>
+      <button type="button" data-n="3" aria-pressed="false">Três cartas · de onde vens, onde estás, para onde vais</button>
+    </div>
+    <div class="row" style="margin-top:20px"><button class="solid" id="go" type="button">Baralhar e pôr na mesa</button></div>
+    <p class="status" id="status"></p>
+  </div>
+
+  <aside class="apoio" id="apoio">
+    <h2 id="aT">Jogar sem limites</h2>
+    <p id="aP">A primeira tiragem é oferta. Para continuares a tirar cartas, sem limites, deixa um apoio simbólico, a partir de 5 €. Ajuda o laboratório de luz do meu doutoramento e a impressão do baralho.</p>
+    <div id="aForm">
+      <div class="row amt" role="group" aria-label="Valor do apoio">
+        <button type="button" data-v="5" aria-pressed="true">5 €</button>
+        <button type="button" data-v="10" aria-pressed="false">10 €</button>
+        <button type="button" data-v="15" aria-pressed="false">15 €</button>
+        <button type="button" data-v="outro" aria-pressed="false">Outro</button>
+      </div>
+      <input id="aOutro" class="hide" type="number" min="5" step="1" placeholder="Valor em euros, a partir de 5" style="margin-top:10px">
+      <div class="pay"><span>MB WAY</span><strong id="mbw">916 950 832</strong><button type="button" id="cp">Copiar</button></div>
+      <p class="small" style="margin:0 0 12px">Revolut ou transferência bancária: escreve-me para <a href="mailto:castanheira.cine@gmail.com?subject=Apoio%20Tarot%20de%20Luz%20online">castanheira.cine@gmail.com</a>.</p>
+      <input id="aNome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)">
+      <input id="aHp" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row" style="margin-top:12px"><button class="solid" id="aOk" type="button">Já enviei o apoio · abrir o Tarot</button></div>
+      <p class="small" style="margin-top:10px">Confio em ti: o Tarot abre logo, neste navegador.</p>
+    </div>
+    <p class="small on hide" id="aDone"></p>
+  </aside>
+</section>
+
+<section class="table hide" id="mesa">
+  <h2 id="mT">Tira uma carta.</h2>
+  <p class="sub" id="mS">Toca numa carta da mesa. Sem pensar muito.</p>
+  <div class="deck" id="deck"></div>
+</section>
+
+<section class="hide" id="leitura">
+  <p class="q" id="qShow"></p>
+  <div class="spread" id="spread"></div>
+  <div class="end row" id="end" style="justify-content:space-between">
+    <span>Cada carta é uma fotografia do <em>Dicionário de Luz</em>. <a href="index.html">Ver as fotografias</a> · <a href="index.html#tarot">Reservar o baralho físico (50 €)</a></span>
+    <button type="button" id="again">Nova tiragem</button>
+  </div>
+</section>
+</div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
+const DECK=[
+['A','O Louco',21,'Energia pura, sem número. Liberdade, impulso, movimento sem destino fixo. Pode ser libertação ou fuga: pergunta-te se vais para alguma coisa ou se foges de alguma coisa. Vai, mas sabe porque vais.'],
+['B','I · O Mago',1,'Tudo começa. Tens diante de ti as ferramentas, os talentos e as possibilidades, ainda por escolher. É a energia da primeira vez. A dúvida faz parte: escolhe uma coisa e começa por ela.'],
+['C','II · A Papisa',11,'Acumulação e gestação. É tempo de estudar, guardar e preparar em silêncio; o que nasce aqui ainda não se mostra. Cuidado com o fechar-te: o saber pede, um dia, para sair do livro.'],
+['D','III · A Imperatriz',17,'Explosão criativa. A energia guardada rebenta e cria sem plano, pelo prazer de criar. Sedução, fertilidade, abundância. Deixa crescer antes de julgar: a direção vem depois.'],
+['E','IV · O Imperador',10,'Estabilidade e domínio da matéria. Construir, ordenar, dar segurança, assumir responsabilidade. É o chão firme. Cuidado com a rigidez: o poder verdadeiro sustenta, não aprisiona.'],
+['F','V · O Papa',7,'A ponte entre o que és e o teu ideal. Ensinar e aprender, transmitir, comunicar. Abre um horizonte novo. Pergunta-te quem é o teu mestre, e para quem és tu o mestre.'],
+['G','VI · O Namorado',15,'As primeiras escolhas do coração: o prazer, a relação, fazer o que se ama. Vida em comum, união, mas também dúvida. Escolhe a partir do que te dá alegria, não do que te disseram.'],
+['H','VII · O Carro',14,'Ação no mundo. Avançar, conquistar, viajar, levar o espírito para dentro do corpo e o corpo para a estrada. É o triunfo do movimento. Confia no que és e segue.'],
+['I','VIII · A Justiça',4,'Equilíbrio e perfeição. Dar a cada coisa o seu lugar, a ti também. Olha-te tal como és, sem castigo e sem desculpa. Decide, corta o que está a mais, acolhe o que é teu.'],
+['J','IX · O Eremita',5,'Crise e passagem. Deixas para trás o conhecido e caminhas para o que ainda não vês, com uma luz que serve também a quem vem depois. A solidão aqui é sabedoria, não abandono.'],
+['K','X · A Roda da Fortuna',6,'Fim de um ciclo. Algo parou, à espera de uma força nova para voltar a girar. Não dês voltas no mesmo sítio: aceita a ajuda que chega e prepara-te para recomeçar de outra forma.'],
+['L','XI · A Força',13,'Um novo começo, agora a partir de dentro. A energia criativa e animal sobe das profundezas e alia-se ao espírito. Nem reprimir nem ceder: ouvir o instinto e caminhar com ele.'],
+['M','XII · O Pendurado',18,'Pausa e entrega. Parar de agir para olhar para dentro, largar o que já não serve, meditar. A imobilidade é uma gestação. O que procuras não se alcança: recebe-se.'],
+['N','XIII · Arcano sem nome',20,'Transformação profunda. Limpar, cortar o que está morto, deixar espaço para o novo crescer. Não é a morte: é a revolução que permite a vida. Larga o que já não te pertence.'],
+['O','XIV · Temperança',25,'Circulação e cura. Os opostos misturam-se e a energia volta a correr. Proteção, harmonia, a medida justa entre o dentro e o fora. Deixa passar, como água entre dois vasos.'],
+['P','XV · O Diabo',26,'As forças das profundezas: desejo, paixão, dinheiro, a criatividade escura. O que te prende também te pode dar poder. Não fujas da tua sombra: aceita-a e usa a sua energia para criar.'],
+['Q','XVI · A Casa de Deus',8,'Abertura. A energia contida sai para fora: alegria, festa, libertação. As paredes que caem eram uma prisão. Não te agarres ao que desaba; deixa-te sair.'],
+['R','XVII · A Estrela',22,'Encontraste o teu lugar no mundo. Dar e receber sem esforço, agir com generosidade, purificar. É a verdade sem disfarce e a confiança na vida. O que dás volta a ti.'],
+['S','XVIII · A Lua',3,'Receptividade máxima. Intuição, sonho, imaginação, o mistério do inconsciente. Pode haver ilusão ou medo, mas também poesia. Escuta antes de compreender.'],
+['T','XIX · O Sol',12,'Uma nova construção, à luz do dia. Amor consciente, fraternidade, colaboração, sucesso partilhado. É o calor que dá vida. Constrói com alguém.'],
+['U','XX · O Julgamento',23,'Um chamamento irresistível. Nasce uma consciência nova, uma vocação, um desejo que vem de mais longe do que tu. Levanta-te e responde.'],
+['V','XXI · O Mundo',2,'Realização total. Os quatro centros, corpo, emoção, intelecto e desejo, em harmonia. É a plenitude. Celebra, e prepara-te para sair para um mundo ainda maior.'],
+['W','Copas · água',9,'O centro emocional: o amor, os afetos, o que o coração pede e o que oferece. Pergunta-te o que sentes de verdade, e a quem dás o teu coração.'],
+['X','Espadas · ar',16,'O centro intelectual: o pensamento, a palavra, a decisão. A espada corta e esclarece. Diz o que pensas e separa o que é teu do que é dos outros.'],
+['Y','Paus · fogo',19,'O centro sexual e criativo: o desejo, a energia, o impulso de fazer. É o fogo que te move. Pergunta-te o que desejas, e o que estás a criar com esse desejo.'],
+['Z','Ouros · terra',24,'O centro material: o corpo, a saúde, a casa, o dinheiro, o trabalho. É a terra onde tudo se concretiza. Cuida do concreto: é aí que o espírito se torna real.']
+].map(([L,name,n,text])=>({L,name,n,text,photo:`tarot/f/${L}.jpg`,card:`tarot/c/${L}.jpg`}));
+
+const $=s=>document.querySelector(s);
+const POS={1:['A luz de hoje'],3:['De onde vens','Onde estás','Para onde vais']};
+const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+let n=1,drawn=[],order=[],amount='5';
+const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>open()||used()<1;
+
+function status(){
+  const s=$('#status');
+  if(open()){s.innerHTML='<b>Tarot aberto.</b> Obrigado pelo apoio. Tira as cartas que quiseres.';$('#aForm').classList.add('hide');$('#aDone').classList.remove('hide');
+    $('#aDone').textContent='Obrigado. O teu apoio chegou ao laboratório, e o Tarot está aberto sem limites neste navegador.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
+  else if(used()<1)s.textContent='A primeira tiragem é oferta.';
+  else{s.innerHTML='Já fizeste a tiragem de oferta. <b>Para continuar, deixa um apoio, a partir de 5 €.</b>'}
+  $('#go').disabled=!canPlay();
+}
+document.querySelectorAll('.spreads button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('.spreads button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{amount=b.dataset.v;document.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#aOutro').classList.toggle('hide',amount!=='outro');if(amount==='outro')$('#aOutro').focus()});
+$('#cp').onclick=()=>{navigator.clipboard?.writeText('916950832');$('#cp').textContent='Copiado'};
+$('#aOk').onclick=()=>{
+  const v=amount==='outro'?Math.round(+$('#aOutro').value||0):+amount;
+  if(v<5){$('#aOutro').classList.remove('hide');$('#aOutro').focus();$('#aOutro').placeholder='O apoio começa nos 5 €';return}
+  set('pc-tdl-apoio',v+' € · '+new Date().toISOString());
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-tarot',valor:v,nome:$('#aNome').value.trim(),hp:$('#aHp').value})}).catch(()=>{});
+  status();
+};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+$('#go').onclick=()=>{
+  if(!canPlay())return status();
+  order=shuffle(DECK);drawn=[];
+  const d=$('#deck');d.innerHTML='';
+  order.forEach((c,i)=>{const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Carta '+(i+1)+', virada para baixo');b.onclick=()=>take(i,b);d.appendChild(b)});
+  $('#mT').textContent=n===1?'Tira uma carta.':'Tira três cartas.';
+  $('#mS').textContent=n===1?'Toca numa carta da mesa. Sem pensar muito.':'A primeira é de onde vens, a segunda onde estás, a terceira para onde vais.';
+  $('#leitura').classList.add('hide');$('#mesa').classList.remove('hide');$('#mesa').scrollIntoView({behavior:'smooth'});
+};
+function take(i,b){
+  if(drawn.length>=n)return;b.classList.add('taken');drawn.push(order[i]);
+  if(drawn.length<n){$('#mS').textContent=['','Agora a segunda: onde estás.','E a terceira: para onde vais.'][drawn.length];return}
+  set('pc-tdl-n',used()+1);
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'jogo',carta:drawn.map(c=>c.L).join(''),podio:'',modo:'tiragem '+n})}).catch(()=>{});
+  setTimeout(read,500);
+}
+function read(){
+  const sp=$('#spread');sp.className='spread n'+n;sp.innerHTML='';
+  const q=$('#q').value.trim();$('#qShow').textContent=q?'«'+q+'»':'';
+  drawn.forEach((c,k)=>{const s=document.createElement('div');s.className='slot';
+    const pos=`<p class="pos">${POS[n][k]}</p>`,flip=`<div class="flip"><div class="in"><img src="tarot/verso.jpg" alt=""><img class="front" src="${c.card}" alt="${c.name}"></div></div>`,txt=`<h3>${c.name}</h3><p class="txt">${c.text}</p>`;
+    s.innerHTML=n===1?flip+'<div>'+pos+txt+'</div>':pos+flip+txt;
+    sp.appendChild(s);setTimeout(()=>{s.querySelector('.flip').classList.add('on');s.classList.add('shown')},300+k*700)});
+  $('#mesa').classList.add('hide');$('#leitura').classList.remove('hide');$('#leitura').scrollIntoView({behavior:'smooth'});status();
+}
+$('#again').onclick=()=>{$('#leitura').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});status();if(!canPlay())$('#apoio').scrollIntoView({behavior:'smooth'})};
+status();
+</script>
+</body>
+</html>
