@@ -158,7 +158,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .reveal.shown .prize{opacity:1}
 .prize h3{font-weight:400;font-size:clamp(32px,4vw,44px);margin:0 0 10px}
 .prize h4{font-weight:400;font-style:italic;font-size:24px;margin:26px 0 10px}
-.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .ladder li{border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:6px}
 .ladder .v{font-size:34px;line-height:1;color:var(--mute)}
 .ladder b{font-weight:500;font-size:18px}
@@ -260,7 +260,9 @@ const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'351916950832',email:'castanheira.cine@gmail.com',instagram:''};
 /* Preços de cada fotografia em Dibond 40×40, por etapa do jogo. pair = 2 fotografias por 180 € (a 2.ª é oferta). */
-const PRICE={full:180,read:150,pod:120,pair:180};
+const PRICE={full:180,read:150,pod:120,ilim:100,pair:180};
+/* quem apoiou o Tarot online (jogo sem limites) tem o preço prémio em qualquer fotografia */
+const ilim=()=>{try{return !!localStorage.getItem('pc-tdl-apoio')}catch(_){return false}};
 /* Valores de apoio e o que cada um recebe. v:0 é "outro valor". */
 const TIERS=[
  {v:15,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório e as imagens novas, primeiro para ti, por email.'},
@@ -361,14 +363,16 @@ function renderPay(){
 /* ---------- prémios: preço por etapa e encomenda; o laboratório é um convite, sem preço ---------- */
 let pick=[];
 const podL=()=>st.podium.filter(Boolean).map(o=>o.L);
-const priceOf=L=>podL().includes(L)?PRICE.pod:PRICE.read;
+const priceOf=L=>ilim()?PRICE.ilim:podL().includes(L)?PRICE.pod:PRICE.read;
 const byL=L=>DECK.find(o=>o.L===L);
 function renderPrize(){
   const steps=[['Sem jogar',PRICE.full,'qualquer fotografia'],
     ['Terminaste a leitura',PRICE.read,'qualquer fotografia'],
     ['O teu pódio',PRICE.pod,'cada uma das 3 fotografias do teu pódio'],
+    ['Jogo sem limites',PRICE.ilim,ilim()?'qualquer fotografia: apoiaste o Tarot online':'qualquer fotografia, para quem <a href="tarot-online.html">joga o Tarot online sem limites</a> (a partir de 15 €, com o livreto)'],
     ['Duas fotografias',PRICE.pair,'a 2.ª é oferta: 90 € cada']];
-  $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${i<3?'done':''} ${i===1||i===2?'cur':''} ${i===0?'was':''}"><span class="v">${v} €</span><b>${t}</b><span>${d}</span></li>`).join('');
+  const on=ilim(),cls=i=>i===0?'done was':i===1||i===2?(on?'done was':'done cur'):i===3?(on?'done cur':''):'';
+  $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${cls(i)}"><span class="v">${v} €</span><b>${t}</b><span>${d}</span></li>`).join('');
   const p=st.result;
   const msg=[`Olá Pedro! Joguei o Tarot de Luz (a minha carta é ${p.L} · ${nameOnly(p)}) e quero fazer parte do laboratório vivo de luz.`,
     'Interessa-me: criar uma luz / os grupos de conversa / construir o Dicionário de Luz','Nome:','Email:','Onde vivo (para as sessões em Lisboa ou à distância):'].join('\n');

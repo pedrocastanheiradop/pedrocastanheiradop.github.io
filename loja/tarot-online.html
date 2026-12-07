@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://pedrocastanheira.eu/loja/tarot-online.html">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/tarot-online.html">
 <meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
-<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com um apoio simbólico a partir de 5 €. Dicionário de Luz, Pedro Castanheira.">
+<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com o livreto das 10 cartas de leitura, a partir de 15 €. Dicionário de Luz, Pedro Castanheira.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -99,22 +99,21 @@ input:focus{outline:1px solid var(--gold)}
   </div>
 
   <aside class="apoio" id="apoio">
-    <h2 id="aT">Jogar sem limites</h2>
-    <p id="aP">A primeira tiragem é oferta. Para continuares a tirar cartas, sem limites, deixa um apoio simbólico, a partir de 5 €. Ajuda o laboratório de luz e a impressão do baralho.</p>
+    <h2 id="aT">Jogo sem limites + livreto</h2>
+    <p id="aP">A primeira tiragem é oferta. Desbloqueia o jogo sem limites e recebe por email o <b>livreto do jogo</b>: as 10 cartas de leitura do Tarot de Luz. Escolhe quanto dás: ajuda o laboratório de luz e a impressão do baralho. E no <a href="jogo.html">jogo</a>, qualquer fotografia em Dibond passa a 100 €.</p>
     <div id="aForm">
       <div class="row amt" role="group" aria-label="Valor do apoio">
-        <button type="button" data-v="5" aria-pressed="true">5 €</button>
-        <button type="button" data-v="10" aria-pressed="false">10 €</button>
-        <button type="button" data-v="15" aria-pressed="false">15 €</button>
-        <button type="button" data-v="outro" aria-pressed="false">Outro</button>
+        <button type="button" data-v="15" aria-pressed="true">15 €</button>
+        <button type="button" data-v="30" aria-pressed="false">30 €</button>
+        <button type="button" data-v="60" aria-pressed="false">60 €</button>
       </div>
-      <input id="aOutro" class="hide" type="number" min="5" step="1" placeholder="Valor em euros, a partir de 5" style="margin-top:10px">
       <div class="pay"><span>MB WAY</span><strong id="mbw">916 950 832</strong><button type="button" id="cp">Copiar</button></div>
       <p class="small" style="margin:0 0 12px">Revolut ou transferência bancária: escreve-me para <a href="mailto:castanheira.cine@gmail.com?subject=Apoio%20Tarot%20de%20Luz%20online">castanheira.cine@gmail.com</a>.</p>
-      <input id="aNome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)">
+      <input id="aMail" type="email" maxlength="120" placeholder="O teu email, para receberes o livreto" autocomplete="email">
+      <input id="aNome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)" style="margin-top:10px">
       <input id="aHp" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row" style="margin-top:12px"><button class="solid" id="aOk" type="button">Já enviei o apoio · abrir o Tarot</button></div>
-      <p class="small" style="margin-top:10px">Confio em ti: o Tarot abre logo, neste navegador.</p>
+      <p class="small" style="margin-top:10px">Confio em ti: o jogo abre logo, neste navegador. O livreto chega por email depois de eu confirmar o MB WAY. O email fica à parte e só serve para isso.</p>
     </div>
     <p class="small on hide" id="aDone"></p>
   </aside>
@@ -171,25 +170,25 @@ const $=s=>document.querySelector(s);
 const POS={1:['A luz de hoje'],3:['De onde vens','Onde estás','Para onde vais']};
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
-let n=1,drawn=[],order=[],amount='5';
+let n=1,drawn=[],order=[],amount='15';
 const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>open()||used()<1;
 
 function status(){
   const s=$('#status');
   if(open()){s.innerHTML='<b>Tarot aberto.</b> Obrigado pelo apoio. Tira as cartas que quiseres.';$('#aForm').classList.add('hide');$('#aDone').classList.remove('hide');
-    $('#aDone').textContent='Obrigado. O teu apoio chegou ao laboratório, e o Tarot está aberto sem limites neste navegador.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
+    $('#aDone').textContent='Obrigado. O jogo está aberto sem limites neste navegador, e o livreto com as 10 cartas de leitura chega ao teu email assim que eu confirmar o MB WAY.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
   else if(used()<1)s.textContent='A primeira tiragem é oferta.';
-  else{s.innerHTML='Já fizeste a tiragem de oferta. <b>Para continuar, deixa um apoio, a partir de 5 €.</b>'}
+  else{s.innerHTML='Já fizeste a tiragem de oferta. <b>Para continuar, desbloqueia o jogo e recebe o livreto, a partir de 15 €.</b>'}
   $('#go').disabled=!canPlay();
 }
 document.querySelectorAll('.spreads button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('.spreads button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{amount=b.dataset.v;document.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#aOutro').classList.toggle('hide',amount!=='outro');if(amount==='outro')$('#aOutro').focus()});
+document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{amount=b.dataset.v;document.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 $('#cp').onclick=()=>{navigator.clipboard?.writeText('916950832');$('#cp').textContent='Copiado'};
 $('#aOk').onclick=()=>{
-  const v=amount==='outro'?Math.round(+$('#aOutro').value||0):+amount;
-  if(v<5){$('#aOutro').classList.remove('hide');$('#aOutro').focus();$('#aOutro').placeholder='O apoio começa nos 5 €';return}
+  const v=+amount,mail=$('#aMail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('#aMail').focus();$('#aMail').placeholder='Escreve o teu email, para receberes o livreto';$('#aMail').style.borderColor='var(--gold)';return}
   set('pc-tdl-apoio',v+' € · '+new Date().toISOString());
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-tarot',valor:v,nome:$('#aNome').value.trim(),hp:$('#aHp').value})}).catch(()=>{});
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-tarot',valor:v,email:mail,nome:$('#aNome').value.trim(),hp:$('#aHp').value})}).catch(()=>{});
   status();
 };
 
