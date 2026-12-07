@@ -203,11 +203,11 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div class="prize" id="prize">
     <h3>Os teus prémios</h3>
-    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 180 €. Jogar baixa o preço, até metade.</p>
+    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 180 €. Jogar baixa o preço.</p>
     <ol class="ladder" id="ladder"></ol>
-    <div id="lab"></div>
     <h4>Escolhe as tuas fotografias</h4>
     <div id="order"></div>
+    <div id="lab"></div>
   </div>
   <div class="sup" id="sup">
     <h3>Apoia o laboratório de luz</h3>
@@ -256,11 +256,8 @@ const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
 /* ===== PAGAMENTOS E CONTACTO: preenche aqui. O que ficar vazio não aparece. =====
    mbway: número de telemóvel · revolut: o teu @ (sem @) · iban: PT50 ... · whatsapp: 351XXXXXXXXX */
 const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'351916950832',email:'castanheira.cine@gmail.com',instagram:''};
-/* ===== LABORATÓRIO: a imagem nova da semana. Põe a imagem em loja/lab/ e escreve aqui o caminho e a data.
-   Sem imagem, o último passo aparece como "em breve". ===== */
-const LAB={img:'',data:''};
-/* Preços de cada fotografia em Dibond 40×40, por etapa do jogo. */
-const PRICE={full:180,read:150,pod:120,lab:90};
+/* Preços de cada fotografia em Dibond 40×40, por etapa do jogo. pair = 2 fotografias por 180 € (a 2.ª é oferta). */
+const PRICE={full:180,read:150,pod:120,pair:180};
 /* Valores de apoio e o que cada um recebe. v:0 é "outro valor". */
 const TIERS=[
  {v:5,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório.'},
@@ -319,7 +316,7 @@ function finish(p){
   st.podium=[p,second,third];
   const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
   $('steps').innerHTML=step(second,2,'quase')+step(p,1,'a tua carta')+step(third,3,'também te tocou');
-  stage='read';labWord='';pick=[p.L];renderPrize();
+  pick=[p.L];renderPrize();
   tier=1;custom='';renderSup();
   show(2);
   const go=()=>{$('flip').classList.add('on');setTimeout(()=>$('s2').classList.add('shown'),700)};
@@ -356,47 +353,50 @@ function renderPay(){
     `Referência: ${ref}`,'Nome para os agradecimentos:','Email:'].join('\n');
   $('pay').innerHTML=`<div class="pay"><p class="sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar'} · referência <b>${ref}</b></p>`+payBlock(msg,'Apoio ao laboratório · '+ref,'p')+'</div>';
 }
-/* ---------- prémios: preço por etapa, o laboratório e a encomenda ---------- */
-let stage='read',labWord='',pick=[];
+/* ---------- prémios: preço por etapa e encomenda; o laboratório é um convite, sem preço ---------- */
+let pick=[];
 const podL=()=>st.podium.filter(Boolean).map(o=>o.L);
-const priceOf=L=>stage==='lab'?PRICE.lab:podL().includes(L)?PRICE.pod:PRICE.read;
+const priceOf=L=>podL().includes(L)?PRICE.pod:PRICE.read;
 const byL=L=>DECK.find(o=>o.L===L);
 function renderPrize(){
-  const lab=stage==='lab';
   const steps=[['Sem jogar',PRICE.full,'qualquer fotografia'],
     ['Terminaste a leitura',PRICE.read,'qualquer fotografia'],
     ['O teu pódio',PRICE.pod,'cada uma das 3 fotografias do teu pódio'],
-    ['O laboratório',PRICE.lab,'qualquer fotografia: dá nome a uma luz nova do laboratório']];
-  const reached=lab?3:2;
-  $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${i<=reached?'done':''} ${i===reached||(!lab&&i===1)?'cur':''} ${i===0?'was':''}"><span class="v">${v} €</span><b>${t}</b><span>${d}</span></li>`).join('');
-  if(!LAB.img)$('lab').innerHTML=`<div class="lab soon"><p><b>O último passo abre em breve.</b> Todas as semanas sai uma imagem nova do laboratório de luz. Quem lhe der nome desbloqueia metade do preço: ${PRICE.lab} € em qualquer fotografia.</p></div>`;
-  else if(lab)$('lab').innerHTML=`<div class="lab"><img src="${esc(LAB.img)}" alt="Imagem nova do laboratório de luz"><div><p class="done">Chamaste-lhe «${esc(labWord)}».</p><p>Obrigado. A tua palavra entra no Dicionário de Luz, e cada fotografia fica agora a ${PRICE.lab} €.</p></div></div>`;
-  else $('lab').innerHTML=`<div class="lab"><img src="${esc(LAB.img)}" alt="Imagem nova do laboratório de luz"><div><p><b>Último passo: o laboratório.</b> Esta luz nasceu ${LAB.data?'a '+esc(LAB.data)+' ':''}no laboratório e ainda não tem nome. Dá-lhe uma palavra e desbloqueias ${PRICE.lab} € em qualquer fotografia.</p><label for="lw">Que palavra dás a esta luz?</label><input id="lw" maxlength="40" autocomplete="off"><button class="solid" id="lgo" type="button">Dar nome a esta luz</button></div></div>`;
+    ['Duas fotografias',PRICE.pair,'a 2.ª é oferta: 90 € cada']];
+  $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${i<3?'done':''} ${i===1||i===2?'cur':''} ${i===0?'was':''}"><span class="v">${v} €</span><b>${t}</b><span>${d}</span></li>`).join('');
+  const p=st.result;
+  const msg=[`Olá Pedro! Joguei o Tarot de Luz (a minha carta é ${p.L} · ${nameOnly(p)}) e quero fazer parte do laboratório vivo de luz.`,
+    'Interessa-me: criar uma luz / os grupos de conversa / construir o Dicionário de Luz','Nome:','Email:','Onde vivo (para as sessões em Lisboa ou à distância):'].join('\n');
+  const links=[];
+  if(PAY.whatsapp)links.push(`<a class="lk solid" href="https://wa.me/${encodeURIComponent(PAY.whatsapp)}?text=${encodeURIComponent(msg)}">Quero participar</a>`);
+  if(PAY.email)links.push(`<a class="lk" href="mailto:${PAY.email}?subject=${encodeURIComponent('Laboratório vivo de luz · participar')}&body=${encodeURIComponent(msg)}">Escrever por email</a>`);
+  $('lab').innerHTML=`<div class="lab soon"><h4 style="margin-top:0">O outro prémio: um convite</h4>
+    <p>O <em>Dicionário de Luz</em> continua a ser escrito no laboratório vivo de luz do meu doutoramento, e podes fazer parte dele:</p>
+    <ul style="color:var(--soft);margin:0 0 14px;padding-left:1.2em"><li>criar uma luz no laboratório, que entra no jogo e no Dicionário com o teu nome;</li><li>participar nos grupos de conversa sobre a luz;</li><li>ajudar a escolher as palavras das próximas letras.</li></ul>
+    <p>É gratuito e não depende de nenhuma compra. A tua luz é tua: recebe-la em digital, nunca é vendida, e antes de começar recebes uma explicação e uma autorização simples.</p>
+    <div class="row">${links.join('')}</div></div>`;
   renderOrder();
 }
 function renderOrder(){
   const p=st.result,pod=podL(),shown=[...pod,...pick.filter(L=>!pod.includes(L))];
-  const chip=L=>{const o=byL(L);return `<button type="button" class="ch" data-l="${L}" aria-pressed="${pick.includes(L)}"><img src="${o.photo}" alt=""><span>n.º ${o.n} · ${L}<small>${priceOf(L)} €${pod.includes(L)&&stage!=='lab'?' · pódio':''}</small></span></button>`};
+  const chip=L=>{const o=byL(L);return `<button type="button" class="ch" data-l="${L}" aria-pressed="${pick.includes(L)}"><img src="${o.photo}" alt=""><span>n.º ${o.n} · ${L}<small>${priceOf(L)} €${pod.includes(L)?' · pódio':''}</small></span></button>`};
   const rest=DECK.filter(o=>!shown.includes(o.L)).sort((a,b)=>a.n-b.n);
-  const total=pick.reduce((t,L)=>t+priceOf(L),0);
-  const ref=`LUZ-${pod.join('')}-${stage==='lab'?'LAB':'JOGO'}`;
-  const lines=pick.map(L=>{const o=byL(L);return `· n.º ${o.n} (${L} · ${nameOnly(o)}): ${priceOf(L)} €`});
+  const game=pick.reduce((t,L)=>t+priceOf(L),0),pair=Math.ceil(pick.length/2)*PRICE.pair,usePair=pick.length>1&&pair<game,total=usePair?pair:game;
+  const ref=`LUZ-${pod.join('')}-${usePair?'2X1':'JOGO'}`;
+  const lines=pick.map(L=>{const o=byL(L);return `· n.º ${o.n} (${L} · ${nameOnly(o)})${usePair?'':': '+priceOf(L)+' €'}`});
   const msg=[`Olá Pedro! Joguei o Tarot de Luz. A minha carta é ${p.L} · ${nameOnly(p)}, pódio ${pod.join(', ')}.`,
-    stage==='lab'?`Dei à luz nova do laboratório o nome «${labWord}».`:null,
-    'Quero em Dibond 40×40:',...lines,`Total: ${fmt(total)} €`,`Código: ${ref}`,
+    'Quero em Dibond 40×40:',...lines,usePair?`Oferta 2 por 180 €: ${Math.floor(pick.length/2)} de oferta`:null,`Total: ${fmt(total)} €`,`Código: ${ref}`,
     'Nome:','Email:','Entrega: em mão em Lisboa / morada para envio:'].filter(Boolean).join('\n');
+  const hint=pick.length%2?'; junta mais uma e, com a oferta 2 por 180 €, ficam a 90 € cada':'';
   $('order').innerHTML=`<div class="chips">${shown.map(chip).join('')}<select id="oth" aria-label="Juntar outra fotografia"><option value="">+ outra fotografia</option>${rest.map(o=>`<option value="${o.L}">n.º ${o.n} · ${o.L} · ${esc(nameOnly(o))}</option>`).join('')}</select></div>`+
-   (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €)</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
-     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar. Os preços do jogo não se juntam a outras ofertas.</p></div>`
+   (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €${usePair?'; aplica-se a oferta 2 por 180 €':''}${hint})</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
+     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar. Aplica-se sempre o preço mais baixo: o do jogo ou o de 2 por 180 €, nunca os dois juntos.</p></div>`
     :`<p style="color:var(--mute)">Toca numa fotografia para a escolher.</p>`);
 }
-function nameLab(){const w=($('lw').value||'').trim();if(!w){$('lw').focus();return}labWord=w;stage='lab';renderPrize();$('prize').scrollIntoView({behavior:'smooth',block:'start'})}
 $('prize').addEventListener('click',e=>{
-  const c=e.target.closest('.ch');if(c){const L=c.dataset.l;pick=pick.includes(L)?pick.filter(x=>x!==L):[...pick,L];renderOrder();const b=$('order').querySelector(`[data-l="${L}"]`);if(b)b.focus();return}
-  if(e.target.id==='lgo')nameLab();
+  const c=e.target.closest('.ch');if(c){const L=c.dataset.l;pick=pick.includes(L)?pick.filter(x=>x!==L):[...pick,L];renderOrder();const b=$('order').querySelector(`[data-l="${L}"]`);if(b)b.focus()}
 });
 $('prize').addEventListener('change',e=>{if(e.target.id==='oth'&&e.target.value){pick.push(e.target.value);renderOrder()}});
-$('prize').addEventListener('keydown',e=>{if(e.target.id==='lw'&&e.key==='Enter'){e.preventDefault();nameLab()}});
 $('s2').addEventListener('click',async e=>{
   const cp=e.target.closest('.cp');if(!cp)return;const k=cp.dataset.k;
   const v=cp.dataset.copy==='__msg'?$(k+'msg').value:cp.dataset.copy;
