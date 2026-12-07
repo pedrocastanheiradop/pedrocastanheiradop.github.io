@@ -220,6 +220,11 @@
 @media(max-width:700px){.lab-out{grid-template-columns:1fr}}
 .lab-pick{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
 .lab-pick[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(224,164,88,.08)}
+.lab-cmp-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lab-cmp-g figure{margin:0}
+.lab-cmp-g img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#0a0908;border:1px solid var(--line)}
+.lab-cmp-g figcaption{font-size:13px;margin-top:6px}
+@media(max-width:560px){.lab-cmp-g{grid-template-columns:1fr}}
 .lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}
 </style>
@@ -252,6 +257,17 @@
         <textarea class="lab-in" id="lab-falta" rows="2" maxlength="600" style="resize:vertical;font-size:18px"></textarea>
         <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-retry">Tentar outra vez com o que falta · Try again →</button></div>
 
+        <div id="lab-cmp" style="margin-top:30px">
+          <h3 id="lab-cmp-q">Qual destas é mais a tua luz?</h3>
+          <p lang="en" class="lab-small" style="font-size:14px" id="lab-cmp-en">Which of these is more your light?</p>
+          <div class="lab-cmp-g">
+            <figure><img id="lab-ia" alt="Imagem gerada por IA a partir das tuas palavras"><figcaption class="lab-small" id="lab-ia-cap">A imagem que uma IA fez com as tuas palavras</figcaption></figure>
+            <figure><img id="lab-ph" alt="Fotografia do Dicionário de Luz"><figcaption class="lab-small" id="lab-ph-cap">Fotografia de Pedro Castanheira, Dicionário de Luz</figcaption></figure>
+          </div>
+          <p class="lab-small" id="lab-ia-msg" role="status" style="font-size:14px;margin-top:6px"></p>
+          <div class="lab-int" role="group" aria-label="Qual é mais a tua luz?"><button type="button" class="lab-pick" data-cmp="a imagem da IA" aria-pressed="false">a imagem da IA</button><button type="button" class="lab-pick" data-cmp="a fotografia" aria-pressed="false">a fotografia</button><button type="button" class="lab-pick" data-cmp="as duas" aria-pressed="false">as duas</button><button type="button" class="lab-pick" data-cmp="nenhuma" aria-pressed="false">nenhuma</button></div>
+          <input class="lab-in" id="lab-cmp-pq" maxlength="400" placeholder="Porquê? (opcional) · Why?" style="margin-top:12px;font-size:18px">
+        </div>
         <label for="lab-onde" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-top:30px">O que te faz lembrar?</label>
         <p lang="en" class="lab-small" style="font-size:14px">What does it remind you of?</p>
         <textarea class="lab-in" id="lab-onde" rows="2" maxlength="400" style="resize:vertical;font-size:18px;margin-top:8px"></textarea>
@@ -273,7 +289,7 @@
           <img id="lab-photo-prev" alt="A tua fotografia" hidden>
           <label class="lab-consent" id="lab-photo-ok-l" hidden><input type="checkbox" id="lab-photo-ok"><span>Autorizo que esta fotografia seja guardada e, depois de revista, mostrada no Dicionário Vivo de Luz, sem o meu nome. · I agree that this photo may be kept and, once reviewed, shown in the Living Dictionary of Light, without my name.</span></label>
         </div>
-        <label class="lab-consent"><input type="checkbox" id="lab-consent"><span>Aceito que estas respostas sejam guardadas, <strong>sem nome nem contacto</strong>, e usadas na investigação de doutoramento de Pedro Castanheira (NOVA FCSH), podendo ser citadas ou mostradas de forma anónima, incluindo a imagem gerada. · I agree that these answers may be stored anonymously and used in this doctoral research.</span></label>
+        <label class="lab-consent"><input type="checkbox" id="lab-consent"><span>Aceito que estas respostas sejam guardadas, <strong>sem nome nem contacto</strong>, e usadas na investigação de doutoramento de Pedro Castanheira (NOVA FCSH), podendo ser citadas ou mostradas de forma anónima, incluindo as imagens geradas. O texto que escreves é enviado, sem nome, a um serviço gratuito de geração de imagens (Pollinations) para criar a imagem de IA. · I agree that these answers may be stored anonymously and used in this doctoral research.</span></label>
         <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-save">Deixar a minha luz no Laboratório · Leave my light →</button></div>
         <p id="lab-msg" class="lab-small" role="status" style="margin-top:12px"></p>
         <p class="lab-small" style="margin-top:14px;max-width:620px">As respostas ficam numa folha privada de Pedro Castanheira (Google). Não é guardado nome, email, telefone ou endereço IP. Para retirar uma resposta, escreve para castanheira.cine@gmail.com indicando a data e as palavras. · Answers are kept in a private spreadsheet; no name, email, phone or IP address is stored.</p>
@@ -324,8 +340,23 @@
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const $=id=>document.getElementById(id);
 const f=$('pc-lab');
-let cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
-const VERSAO='v2 · 7/12/2026 · escreve a luz / é esta? / o que te faz lembrar';
+let cur=null,variant=0,taught={},esta='',onde='',tentativas=1,compara='',iaData='',iaUrl='',lastIA=0,letra='';
+const VERSAO='v2.1 · 7/12/2026 · escreve a luz / é esta? / IA ou fotografia / o que te faz lembrar';
+/* letra → n.º da fotografia no Dicionário de Luz */
+const LETP={B:1,V:2,S:3,I:4,J:5,K:6,F:7,Q:8,W:9,E:10,C:11,T:12,L:13,H:14,G:15,X:16,D:17,M:18,Y:19,N:20,A:21,R:22,U:23,Z:24,O:25,P:26};
+/* imagem gerada por IA (Pollinations, gratuito, sem conta) a partir do prompt da pessoa; guardada no Drive com a resposta */
+async function genIA(){
+  const wait=16000-(Date.now()-lastIA);if(wait>0)await new Promise(r=>setTimeout(r,wait));lastIA=Date.now();
+  const im=$('lab-ia'),m=$('lab-ia-msg');iaData='';im.removeAttribute('src');m.textContent='A IA está a gerar a imagem com as tuas palavras… (até 30 s) · Generating…';
+  iaUrl='https://image.pollinations.ai/prompt/'+encodeURIComponent(cur.pen||cur.ppt)+'?width=768&height=512&nologo=true&seed='+((state&&state.seed)||1);
+  try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);const r=await fetch(iaUrl,{signal:ctl.signal});clearTimeout(t);if(!r.ok)throw 0;
+    const b=await r.blob();iaData=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});im.src=iaData;m.textContent=''}
+  catch(_){m.textContent='Não foi possível gerar a imagem agora. Podes responder na mesma, ou seguir em frente. · Could not generate the image now.'}}
+function showCmp(){const w=(cur.p||'').trim(),L=(norm(w).replace(/[^a-z]/g,'')[0]||'l').toUpperCase(),n=LETP[L];letra=L;
+  $('lab-cmp-q').textContent=w?`Qual destas é mais a tua «${w.length>40?w.slice(0,39)+'…':w}»?`:'Qual destas é mais a tua luz?';
+  $('lab-cmp-en').textContent='Which of these is more your light?';
+  $('lab-ph').src='/loja/img/'+String(n).padStart(2,'0')+'.jpg';$('lab-ph-cap').textContent=`Fotografia de Pedro Castanheira, Dicionário de Luz, letra ${L} (n.º ${n})`;
+  compara='';$('lab-cmp-pq').value='';document.querySelectorAll('[data-cmp]').forEach(b=>b.setAttribute('aria-pressed','false'));genIA()}
 
 try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
 
@@ -370,14 +401,14 @@ $('lab-teach').addEventListener('click',e=>{const b=e.target.closest('button[dat
 
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
   $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('.lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
-  taught={};variant=0;const r=render();teachUI(r.unknown);
+  taught={};variant=0;const r=render();teachUI(r.unknown);showCmp();
   $('lab-out').hidden=false;$('lab-save-box').hidden=false;$('lab-done').hidden=true;$('lab-msg').textContent='';
   $('lab-out').scrollIntoView({behavior:'smooth'})});
 $('lab-again').onclick=()=>{variant++;render()};
 $('lab-gap').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
-  const k=b.dataset.esta!=null?'esta':'onde';if(k==='esta')esta=b.dataset.esta;else onde=b.dataset.onde;
+  if(b.dataset.esta!=null)esta=b.dataset.esta;else if(b.dataset.cmp!=null)compara=b.dataset.cmp;else onde=b.dataset.onde;
   b.parentNode.querySelectorAll('.lab-pick').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-$('lab-retry').onclick=()=>{if(!$('lab-falta').value.trim()){$('lab-falta').focus();return}tentativas++;variant=0;const r=render();teachUI(r.unknown);
+$('lab-retry').onclick=()=>{if(!$('lab-falta').value.trim()){$('lab-falta').focus();return}tentativas++;variant=0;const r=render();teachUI(r.unknown);genIA();
   $('lab-c').scrollIntoView({behavior:'smooth',block:'center'})};
 
 $('lab-save').onclick=async()=>{
@@ -393,9 +424,10 @@ $('lab-save').onclick=async()=>{
   const photoOk=!!photo&&$('lab-photo-ok').checked;
   if(photo&&!photoOk){msg.textContent='Para enviar a fotografia, marca a autorização da fotografia (ou retira-a). · Tick the photo consent, or remove the photo.';$('lab-photo-ok').focus();btn.disabled=false;return}
   if(!esta){msg.textContent='Responde primeiro: é esta a luz? · First: is this the light?';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
+  if(iaData&&!compara){msg.textContent='Responde também: qual das duas imagens é mais a tua luz? · Which image is more your light?';$('lab-cmp').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
   if(!$('lab-onde').value.trim()){msg.textContent='Responde também: o que te faz lembrar? · Also: what does it remind you of?';$('lab-onde').focus();btn.disabled=false;return}
   if(!onde){msg.textContent='Escolhe também: isso é um lugar real, um filme, foto ou ecrã, ou nada que tenhas visto? · Pick one option.';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
-  const v2={versao:VERSAO,escreve:cur.p,esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
+  const v2={versao:VERSAO,escreve:cur.p,esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas,ia:iaData,iaUrl,letra:letra+' (n.º '+LETP[letra]+')',compara,comparaPorque:$('lab-cmp-pq').value.trim()};
   const body=JSON.stringify({...cur,p:'',a:'',z:'',...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
