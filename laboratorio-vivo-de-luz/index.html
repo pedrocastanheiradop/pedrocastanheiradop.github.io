@@ -312,18 +312,20 @@
           <button type="button" class="badge lab-btn ghost" id="lab-restart">↺ Procurar outra luz · Another light</button>
         </div>
         <div class="lab-extra" id="lab-apoio" hidden>
-          <h3>Apoia o laboratório e volta a jogar</h3>
-          <p class="lab-small" style="font-size:15px">A primeira luz é oferta. Para procurares outra, deixa um apoio ao laboratório, a partir de 5&nbsp;€. · Support the lab and play again, from 5&nbsp;€.</p>
+          <h3>Apoia o projeto e procura outra luz</h3>
+          <p class="lab-small" style="font-size:15px">A primeira luz é oferta. Para procurares outra, apoia o projeto, a partir de 5&nbsp;€. · Support the project and look for another light, from 5&nbsp;€.</p>
           <div class="lab-row" role="group" aria-label="Valor do apoio" id="lab-ap-v">
             <button type="button" class="lab-pick" data-v="5" aria-pressed="true">5 €</button>
             <button type="button" class="lab-pick" data-v="15" aria-pressed="false">15 €</button>
             <button type="button" class="lab-pick" data-v="30" aria-pressed="false">30 € · mecenas</button>
           </div>
-          <p class="lab-small" id="lab-ap-info" style="font-size:14px;margin-top:8px">Com 30 € ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos.</p>
+          <p class="lab-small" id="lab-ap-info" style="font-size:15px;margin-top:10px;color:var(--fg)"></p>
           <div class="lab-row" style="align-items:center;border:1px solid var(--line);padding:12px 14px;margin-top:12px;justify-content:space-between"><span class="lab-small" style="margin:0">MB WAY</span><b style="font-weight:500;font-size:20px;letter-spacing:.04em">916 950 832</b><button type="button" class="badge lab-btn ghost" id="lab-ap-cp" style="padding:6px 14px;font-size:14px">Copiar</button></div>
+          <input type="email" id="lab-ap-mail" maxlength="120" placeholder="O teu email" aria-label="O teu email" autocomplete="email" hidden>
           <input type="text" id="lab-ap-nome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)" aria-label="O teu nome" style="margin-top:12px">
+          <p class="lab-small" id="lab-ap-err" role="status" style="font-size:14px;margin-top:8px;color:var(--accent)"></p>
           <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-ap-ok">Já enviei o apoio · procurar outra luz →</button></div>
-          <p class="lab-small" style="font-size:13px;margin-top:8px">Confio em ti: o laboratório abre logo, neste navegador. O apoio não fica ligado às tuas respostas.</p>
+          <p class="lab-small" style="font-size:13px;margin-top:8px">Confio em ti: o laboratório abre logo, neste navegador. O apoio e o email ficam à parte das tuas respostas, que continuam anónimas.</p>
         </div>
       </div>
     </div>
@@ -478,11 +480,18 @@ function restartLab(){f.reset();photo='';$('lab-photo').value='';$('lab-photo-pr
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
 $('lab-restart').onclick=()=>{if(apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
-$('lab-ap-v').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;apV=+b.dataset.v;$('lab-ap-v').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  const m=apV>=30;$('lab-ap-nome').placeholder=m?'O teu nome, como queres aparecer nos créditos de mecenas':'O teu nome (opcional, para te agradecer)';$('lab-ap-info').innerHTML=m?'Ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos. Escreve o nome como queres que apareça.':'Com 30 € ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos.'});
+const AP={5:'<b>5 €</b> · Voltas a procurar luzes, sem limites, neste navegador.',
+  15:'<b>15 €</b> · Voltas a procurar luzes sem limites, o teu nome fica nos agradecimentos do projeto e recebes por email as luzes novas do laboratório, antes de saírem.',
+  30:'<b>30 € · mecenas</b> · Voltas a procurar luzes sem limites, recebes por email as luzes novas do laboratório, o teu nome fica nos créditos de mecenas (no site e nas exposições) e és convidado(a) para a comunidade do laboratório.'};
+function apUI(){$('lab-ap-info').innerHTML=AP[apV];const e=apV>=15;$('lab-ap-mail').hidden=!e;$('lab-ap-err').textContent='';
+  $('lab-ap-nome').placeholder=apV>=30?'O teu nome, como queres aparecer nos créditos de mecenas':apV>=15?'O teu nome, para os agradecimentos':'O teu nome (opcional, para te agradecer)'}
+$('lab-ap-v').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;apV=+b.dataset.v;$('lab-ap-v').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apUI()});
+apUI();
 $('lab-ap-cp').onclick=()=>{try{navigator.clipboard.writeText('916950832')}catch(_){}$('lab-ap-cp').textContent='Copiado'};
-$('lab-ap-ok').onclick=()=>{try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
+$('lab-ap-ok').onclick=()=>{const mail=$('lab-ap-mail').value.trim();
+  if(apV>=15&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('lab-ap-err').textContent='Escreve o teu email, para receberes as luzes novas'+(apV>=30?' e o convite':'')+'.';$('lab-ap-mail').focus();return}
+  try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,email:apV>=15?mail:'',nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
   restartLab()};
 }
 </script>
