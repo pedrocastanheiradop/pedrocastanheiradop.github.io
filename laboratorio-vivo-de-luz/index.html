@@ -317,8 +317,9 @@
           <div class="lab-row" role="group" aria-label="Valor do apoio" id="lab-ap-v">
             <button type="button" class="lab-pick" data-v="5" aria-pressed="true">5 €</button>
             <button type="button" class="lab-pick" data-v="15" aria-pressed="false">15 €</button>
-            <button type="button" class="lab-pick" data-v="30" aria-pressed="false">30 €</button>
+            <button type="button" class="lab-pick" data-v="30" aria-pressed="false">30 € · mecenas</button>
           </div>
+          <p class="lab-small" id="lab-ap-info" style="font-size:14px;margin-top:8px">Com 30 € ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos.</p>
           <div class="lab-row" style="align-items:center;border:1px solid var(--line);padding:12px 14px;margin-top:12px;justify-content:space-between"><span class="lab-small" style="margin:0">MB WAY</span><b style="font-weight:500;font-size:20px;letter-spacing:.04em">916 950 832</b><button type="button" class="badge lab-btn ghost" id="lab-ap-cp" style="padding:6px 14px;font-size:14px">Copiar</button></div>
           <input type="text" id="lab-ap-nome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)" aria-label="O teu nome" style="margin-top:12px">
           <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-ap-ok">Já enviei o apoio · voltar a jogar →</button></div>
@@ -477,10 +478,11 @@ function restartLab(){f.reset();photo='';$('lab-photo').value='';$('lab-photo-pr
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
 $('lab-restart').onclick=()=>{if(apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
-$('lab-ap-v').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;apV=+b.dataset.v;$('lab-ap-v').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('lab-ap-v').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;apV=+b.dataset.v;$('lab-ap-v').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const m=apV>=30;$('lab-ap-nome').placeholder=m?'O teu nome, como queres aparecer nos créditos de mecenas':'O teu nome (opcional, para te agradecer)';$('lab-ap-info').innerHTML=m?'Ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos. Escreve o nome como queres que apareça.':'Com 30 € ficas creditado(a) como <b>mecenas do laboratório</b>, no site e nos agradecimentos.'});
 $('lab-ap-cp').onclick=()=>{try{navigator.clipboard.writeText('916950832')}catch(_){}$('lab-ap-cp').textContent='Copiado'};
 $('lab-ap-ok').onclick=()=>{try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
   restartLab()};
 }
 </script>
