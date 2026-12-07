@@ -42,6 +42,18 @@ a{color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:focus-visible,.pk:focus-visible,.tile:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .note{font-size:14px;color:var(--mute)}
+.tarot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tcards img{aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s}
+.rform{display:grid;gap:6px;background:var(--panel);border:1px solid var(--line);padding:22px}
+.rform input,.rform select,.rform textarea{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 12px;min-height:46px;width:100%}
+.rform textarea{min-height:70px;resize:vertical}
+.rform label{font-size:14px;color:var(--mute);margin-top:8px}
+.rform .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.rform .ck input{width:auto;min-height:0;margin-top:3px;accent-color:var(--gold)}
+@media(max-width:820px){.tarot{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:clamp(36px,4.6vw,52px)}
 .sub{color:var(--mute);max-width:40em;margin:12px 0 0}
 .packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
@@ -120,7 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <a class="btn ghost" href="jogo.html">Jogar e baixar o preço</a>
         <a class="btn ghost" href="../support/">Apoiar o laboratório</a>
       </div>
-      <p class="note" style="margin-top:18px">O Tarot de Luz impresso chega mais tarde, com a campanha do laboratório.</p>
+      <p class="note" style="margin-top:18px">O <a href="#tarot">Tarot de Luz</a> impresso: reserva já o teu baralho.</p>
     </div>
   </div>
   <div class="ph"><img src="img/01.jpg" alt="Dicionário de Luz, n.º 1: cortina dourada iluminada num palco escuro"></div>
@@ -143,6 +155,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     <div class="spec"><span><b>Dibond</b> assinado, 40 cm no lado maior, na proporção original</span><span><b>Preço</b> a combinar</span><span><b>Entrega</b> 1 a 2 semanas</span></div>
     <div class="omgrid" id="omgrid"></div>
     <div class="cta" style="margin-top:20px"><a class="btn" href="#encomendar">Encomendar as escolhidas</a><span class="note" id="omSel"></span></div>
+  </div>
+</section>
+
+<section class="band" id="tarot" style="background:#080706">
+  <div class="wrap">
+    <h2>Tarot de Luz</h2>
+    <p class="sub">36 cartas quadradas: as 26 fotografias do <i>Dicionário de Luz</i>, que são os 22 arcanos e os quatro naipes, e 10 cartas de leitura, em caixa. Imprime-se numa tiragem única de 200 baralhos, quando houver reservas para a pagar.</p>
+    <div class="tarot">
+      <div>
+        <div class="tcards"><img src="tarot/c/A.jpg" alt="Carta A, O Louco" loading="lazy"><img src="tarot/c/M.jpg" alt="Carta M" loading="lazy"><img src="tarot/c/Z.jpg" alt="Carta Z" loading="lazy"></div>
+        <div class="meter" aria-hidden="true"><i id="tMeter"></i></div>
+        <p class="note" id="tCount" aria-live="polite">A contar as reservas…</p>
+        <p class="lead" style="margin-top:18px"><b>36 €</b> por baralho. Reservar não custa nada: quando a tiragem estiver garantida, escrevo-te para pagares e combinarmos a entrega.</p>
+        <div class="cta" style="margin-top:16px"><a class="btn ghost" href="jogo.html">Descobrir a tua carta</a></div>
+      </div>
+      <form class="rform" id="rForm" novalidate>
+        <label for="rNome">Nome</label><input id="rNome" autocomplete="name" maxlength="80">
+        <label for="rCont">Email ou WhatsApp</label><input id="rCont" autocomplete="email" maxlength="120" required>
+        <label for="rN">Baralhos</label><select id="rN"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <label for="rNotas">Notas (opcional)</label><textarea id="rNotas" maxlength="300" placeholder="Por exemplo: um é para oferecer, entrega em Lisboa"></textarea>
+        <input type="text" id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;min-height:0">
+        <label class="ck"><input type="checkbox" id="rOk"><span>Autorizo que Pedro Castanheira guarde este contacto só para esta reserva do Tarot de Luz. Posso pedir para o apagar a qualquer momento.</span></label>
+        <button class="btn" type="submit" id="rGo">Reservar</button>
+        <p class="note" id="rMsg" role="status"></p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -294,7 +332,21 @@ $("#copy").addEventListener("click",async()=>{
  catch(err){ta.removeAttribute("readonly");ta.focus();ta.select();$("#copied").textContent="Seleciona o texto e copia à mão."}
 });
 render();
+/* ---------- Tarot: reservas sem pagamento, contadas na folha do Laboratório ---------- */
+const API="https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec";
+function showCount(n,meta){meta=meta||200;$("#tMeter").style.width=Math.min(100,n/meta*100)+"%";
+  $("#tCount").textContent=n>=meta?`${n} baralhos reservados: a tiragem está garantida.`:`${n} de ${meta} baralhos reservados. Faltam ${meta-n}.`}
+fetch(API).then(r=>r.json()).then(j=>{if(j.tarot)showCount(j.tarot.reservados,j.tarot.meta)}).catch(()=>{$("#tCount").textContent="Tiragem de 200 baralhos."});
+$("#rForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#rMsg"),c=$("#rCont").value.trim();
+  if(!c){m.textContent="Escreve o teu email ou WhatsApp.";$("#rCont").focus();return}
+  if(!$("#rOk").checked){m.textContent="Para reservar, marca a autorização.";$("#rOk").focus();return}
+  $("#rGo").disabled=true;m.textContent="A reservar…";
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"reserva",nome:$("#rNome").value.trim(),contacto:c,baralhos:+$("#rN").value,notas:$("#rNotas").value.trim(),consent:true,hp:$("#rHp").value})});
+    const j=await r.json();if(!j.ok)throw 0;m.textContent="Reservado. Obrigado! Escrevo-te quando a tiragem estiver garantida.";if(j.reservados!=null)showCount(j.reservados,j.meta);$("#rForm").reset()}
+  catch(_){m.textContent="Não foi possível reservar agora. Tenta outra vez, ou escreve-me por WhatsApp.";}
+  $("#rGo").disabled=false});
 }
+
 </script>
 </body>
 </html>
