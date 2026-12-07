@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://pedrocastanheira.eu/loja/tarot-online.html">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/tarot-online.html">
 <meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
-<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com o livreto das 10 cartas de leitura, a partir de 15 €. Dicionário de Luz, Pedro Castanheira.">
+<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com o livreto das 10 cartas extra do Tarot, a partir de 15 €. Dicionário de Luz, Pedro Castanheira.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ input:focus{outline:1px solid var(--gold)}
 
   <aside class="apoio" id="apoio">
     <h2 id="aT">Jogo sem limites + livreto</h2>
-    <p id="aP">A primeira tiragem é oferta. Desbloqueia o jogo sem limites e recebe por email o <b>livreto do jogo</b>: as 10 cartas de leitura do Tarot de Luz. Escolhe quanto dás: ajuda o laboratório de luz e a impressão do baralho. E no <a href="jogo.html">jogo</a>, qualquer fotografia em Dibond passa a 100 €.</p>
+    <p id="aP">A primeira tiragem é oferta. Desbloqueia o jogo sem limites e recebe por email o <b>livreto do jogo</b>: as 10 cartas extra do Tarot de Luz. Escolhe quanto dás: ajuda o laboratório de luz e a impressão do baralho. E no <a href="jogo.html">jogo</a>, qualquer fotografia em Dibond passa a 100 €.</p>
     <div id="aForm">
       <div class="row amt" role="group" aria-label="Valor do apoio">
         <button type="button" data-v="15" aria-pressed="true">15 €</button>
@@ -176,7 +176,7 @@ const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()
 function status(){
   const s=$('#status');
   if(open()){s.innerHTML='<b>Tarot aberto.</b> Obrigado pelo apoio. Tira as cartas que quiseres.';$('#aForm').classList.add('hide');$('#aDone').classList.remove('hide');
-    $('#aDone').textContent='Obrigado. O jogo está aberto sem limites neste navegador, e o livreto com as 10 cartas de leitura chega ao teu email assim que eu confirmar o MB WAY.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
+    $('#aDone').textContent='Obrigado. O jogo está aberto sem limites neste navegador, e o livreto com as 10 cartas extra chega ao teu email assim que eu confirmar o MB WAY.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
   else if(used()<1)s.textContent='A primeira tiragem é oferta.';
   else{s.innerHTML='Já fizeste a tiragem de oferta. <b>Para continuar, desbloqueia o jogo e recebe o livreto, a partir de 15 €.</b>'}
   $('#go').disabled=!canPlay();
