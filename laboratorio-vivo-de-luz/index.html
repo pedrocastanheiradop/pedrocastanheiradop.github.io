@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? Qual acrescentarias? E como a dirias sem palavras?">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? Qual acrescentarias? E como descreverias essa luz sem a nomear?">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Laboratório Vivo de Luz — Pedro Castanheira">
-<meta property="og:description" content="Que palavra procurarias? Qual acrescentarias? Como a dirias sem palavras?">
+<meta property="og:description" content="Que palavra procurarias? Qual acrescentarias? Como descreverias essa luz sem a nomear?">
 <meta property="og:url" content="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:image" content="https://pedrocastanheira.eu/img/dicionario-de-luz-pedro-castanheira-02.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -232,10 +232,11 @@
       <label class="lab-q" for="acrescentarias" style="margin-top:56px">E qual acrescentarias?</label>
       <p lang="en" class="lab-en">And which one would you add?</p>
       <input class="lab-in" id="acrescentarias" name="acrescentarias" autocomplete="off" maxlength="200">
-      <label class="lab-q" for="semnome" style="margin-top:56px">Esquece o nome que lhe deste. Como a dirias sem palavras?</label>
-      <p lang="en" class="lab-en">Forget the name you gave it. How would you say it without words?</p>
+      <label class="lab-q" for="semnome" style="margin-top:56px" id="lab-q3">Agora descreve essa luz sem usar a palavra que escreveste.</label>
+      <p lang="en" class="lab-en" id="lab-q3-en">Now describe that light without using the word you wrote.</p>
       <textarea class="lab-in" id="semnome" name="semnome" rows="3" maxlength="1000" style="resize:vertical"></textarea>
-      <p class="lab-small" style="font-size:14px;margin-top:10px">Um gesto, um som, uma imagem — descreve-o aqui. · A gesture, a sound, an image — describe it here.</p>
+      <p class="lab-small" style="font-size:14px;margin-top:10px">Como se a estivesses a ver: de onde vem? É quente ou fria, dura ou suave? O que ilumina e o que fica na sombra? Mexe-se? · Where does it come from, warm or cold, hard or soft, what does it touch, does it move?</p>
+      <p class="lab-small" style="font-size:14px;margin-top:6px;font-style:italic">Exemplo: «uma janela ao fim da tarde; a luz entra baixa e laranja e desenha a sombra da cadeira na parede».</p>
       <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
     </form>
@@ -388,6 +389,11 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
 
+/* a terceira pergunta cita a palavra que a pessoa escreveu */
+function q3(){const w=($('acrescentarias').value||$('procurarias').value||'').trim().slice(0,40);
+  $('lab-q3').textContent=w?`Agora descreve «${w}» sem usar essa palavra.`:'Agora descreve essa luz sem usar a palavra que escreveste.';
+  $('lab-q3-en').textContent=w?`Now describe «${w}» without using that word.`:'Now describe that light without using the word you wrote.'}
+['acrescentarias','procurarias'].forEach(id=>$(id).addEventListener('input',q3));
 /* a carta de luz: o mesmo desenho das cartas do Tarot (fundo escuro, letra em cima, título em itálico em baixo) */
 function cardWord(){const t=(cur.p||cur.a||'').trim()||'Luz';return t.length>28?t.slice(0,27)+'…':t}
 async function makeCard(){
@@ -421,7 +427,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+$('lab-restart').onclick=()=>{f.reset();q3();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
 }
 </script>
 </body>
