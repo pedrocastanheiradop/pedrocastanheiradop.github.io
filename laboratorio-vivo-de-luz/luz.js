@@ -206,8 +206,8 @@ const TEACH={temp:{quente:{K:2800},neutra:{K:4600},fria:{K:8200}},
  qual:{suave:{h:.08,m:['veil']},dura:{h:.95,m:['beam']}},
  dir:{'de cima':{dir:'top',m:['beam']},'de lado':{dir:'side',m:['window']},'de baixo':{dir:'low',m:['wash']},'de trás':{dir:'back',m:['back']},'de frente':{dir:'front',m:['point']}},
  mov:{parada:{},'a tremer':{f:1}}};
-function teachEntry(w){const e={k:[norm(w.word)],pt:w.word+' (definida pelo público)',en:w.word+' (as defined by a visitor)',m:[]};
+function teachEntry(w){const shown=w.display||w.word;const e={k:[norm(w.word)],pt:shown+' (definida pelo público)',en:shown+' (as defined by a visitor)',m:[]};
  for(const key of ['temp','qual','dir','mov']){const t=TEACH[key][w[key]];if(!t)continue;for(const [p,v] of Object.entries(t)){if(p==='m')e.m.push(...v);else e[p]=v}}
- const d=[w.temp,w.qual,w.dir,w.mov].filter(Boolean);if(d.length)e.pt=w.word+' — '+d.join(', ');
+ const d=[w.temp,w.qual,w.dir,w.mov].filter(Boolean);if(d.length)e.pt=shown+' — '+d.join(', ');
  return e}
 function addApproved(list){for(const w of list||[]){const k=norm(w.word||'').trim();if(!k||L.some(e=>e.k.includes(k)))continue;L.push(teachEntry(w))}}

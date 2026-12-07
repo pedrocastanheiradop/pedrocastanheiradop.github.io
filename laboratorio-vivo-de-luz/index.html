@@ -263,7 +263,7 @@
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
-<script src="/laboratorio-vivo-de-luz/luz.js?v=1"></script>
+<script src="/laboratorio-vivo-de-luz/luz.js?v=2"></script>
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
@@ -302,7 +302,8 @@ function teachUI(words){
   const box=$('lab-teach');
   words=words.slice(0,3);
   if(!words.length){box.innerHTML='';return}
-  for(const w of words)if(!taught[w])taught[w]={word:w};
+  const {p,a}=answers(),orig=(p+' '+a).split(/[^\p{L}\-]+/u);
+  for(const w of words)if(!taught[w])taught[w]={word:w,display:orig.find(o=>norm(o)===w)||w};
   box.innerHTML=words.map(w=>'<div class="lab-teach"><h3>«'+esc(w)+'» ainda não está no dicionário.</h3><p class="lab-small" style="font-size:15px">Como é essa luz? Ensina-a ao dicionário — a imagem muda logo. · Teach this light to the dictionary.</p>'+
     Object.keys(OPTS).map(k=>'<div class="g"><b>'+LBL[k]+'</b>'+OPTS[k].map(o=>'<button type="button" data-w="'+esc(w)+'" data-k="'+k+'" data-v="'+o+'" aria-pressed="'+(taught[w][k]===o)+'">'+o+'</button>').join('')+'</div>').join('')+'</div>').join('');
 }
@@ -321,7 +322,11 @@ $('lab-save').onclick=async()=>{
   if(!$('lab-consent').checked){msg.textContent='Para guardar, marca a caixa de consentimento. · Please tick the consent box.';$('lab-consent').focus();return}
   const btn=$('lab-save');btn.disabled=true;msg.textContent='A guardar… · Saving…';
   const teach=Object.values(taught).filter(w=>w.temp||w.qual||w.dir||w.mov);
-  const body=JSON.stringify({...cur,variant,teach,consent:true,hp:f.website.value});
+  const S=state||{},c=S.col||[0,0,0],moving=S.f||(S.modes||[]).some(m=>['rain','dust','shimmer'].includes(m));
+  const ficha={temp:c[0]-c[2]>40?'quente':c[2]-c[0]>10?'fria':'neutra',qual:S.h<.45?'suave':'dura',
+    dir:{top:'de cima',side:'de lado',low:'de baixo',back:'de trás',front:'de frente'}[S.dir]||'',mov:moving?'em movimento':'parada',
+    modes:(S.modes||[]).join(', '),rgb:c.map(v=>Math.round(v)).join(','),seed:String(S.seed||'')};
+  const body=JSON.stringify({...cur,variant,teach,ficha,origem:'site',consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
