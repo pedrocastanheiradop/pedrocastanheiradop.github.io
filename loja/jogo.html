@@ -194,7 +194,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <p class="txt" id="cText"></p>
     <div class="row"><button class="solid" id="share" type="button">Copiar o meu resultado</button><button id="again" type="button">Jogar outra vez</button><span id="copied" role="status"></span></div>
     <div class="cta">
-      <p>Esta carta nasceu de uma investigação de doutoramento sobre a luz. Se te disse alguma coisa, podes devolver-lhe um pouco de luz.</p>
+      <p>Esta carta nasceu de uma investigação artística sobre a luz. Se te disse alguma coisa, podes devolver-lhe um pouco de luz.</p>
       <div class="row"><a class="lk solid" href="#prize">Ver os teus prémios</a><a class="lk" href="tarot-online.html">Fazer uma tiragem</a><a class="lk" href="index.html#tarot">Reservar o Tarot de Luz</a><a class="lk" href="#sup">Apoiar o laboratório</a></div>
     </div>
   </div>
@@ -212,7 +212,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div class="sup" id="sup">
     <h3>Apoia o laboratório de luz</h3>
-    <p class="lead2">O <em>Tarot de Luz</em> e o <em>Dicionário de Luz</em> fazem parte do meu doutoramento sobre a luz no cinema, na NOVA FCSH. A tese tem um laboratório, um estúdio onde se filma, compara e escreve a luz, e é ele que precisa de ajuda agora: equipamento, maquetas e dias de filmagem. Cada contributo acende uma parte.</p>
+    <p class="lead2">O <em>Tarot de Luz</em> e o <em>Dicionário de Luz</em> fazem parte do Laboratório Vivo de Luz, um projeto de investigação artística de Pedro Castanheira sobre a luz no cinema. O laboratório é um estúdio onde se filma, compara e escreve a luz, e é ele que precisa de ajuda agora: equipamento, maquetas e dias de filmagem. Cada contributo acende uma parte.</p>
     <div class="tiers" id="tiers" role="radiogroup" aria-label="Escolhe um valor"></div>
     <div id="pay"></div>
   </div>
@@ -376,7 +376,7 @@ function renderPrize(){
   if(PAY.whatsapp)links.push(`<a class="lk solid" href="https://wa.me/${encodeURIComponent(PAY.whatsapp)}?text=${encodeURIComponent(msg)}">Quero participar</a>`);
   if(PAY.email)links.push(`<a class="lk" href="mailto:${PAY.email}?subject=${encodeURIComponent('Laboratório vivo de luz · participar')}&body=${encodeURIComponent(msg)}">Escrever por email</a>`);
   $('lab').innerHTML=`<div class="lab soon"><h4 style="margin-top:0">O outro prémio: um convite</h4>
-    <p>O <em>Dicionário de Luz</em> continua a ser escrito no laboratório vivo de luz do meu doutoramento, e podes fazer parte dele:</p>
+    <p>O <em>Dicionário de Luz</em> continua a ser escrito no Laboratório Vivo de Luz, e podes fazer parte dele:</p>
     <ul style="color:var(--soft);margin:0 0 14px;padding-left:1.2em"><li>criar uma luz no laboratório, que entra no jogo e no Dicionário com o teu nome;</li><li>participar nos grupos de conversa sobre a luz;</li><li>ajudar a escolher as palavras das próximas letras.</li></ul>
     <p>É gratuito e não depende de nenhuma compra. A tua luz é tua: recebe-la em digital, nunca é vendida, e antes de começar recebes uma explicação e uma autorização simples.</p>
     <div class="row">${links.join('')}<a class="lk" href="/laboratorio-vivo-de-luz/dicionario/">Abrir o Dicionário Vivo de Luz</a></div><p style="color:var(--mute);font-size:14px;margin-top:10px">Chegaste ao fim: o Dicionário Vivo de Luz está agora aberto para ti.</p></div>`;
