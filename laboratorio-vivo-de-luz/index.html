@@ -324,8 +324,8 @@
           <input type="email" id="lab-ap-mail" maxlength="120" placeholder="O teu email" aria-label="O teu email" autocomplete="email" hidden>
           <input type="text" id="lab-ap-nome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)" aria-label="O teu nome" style="margin-top:12px">
           <p class="lab-small" id="lab-ap-err" role="status" style="font-size:14px;margin-top:8px;color:var(--accent)"></p>
-          <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-ap-ok">Já enviei o apoio · procurar outra luz →</button></div>
-          <p class="lab-small" style="font-size:13px;margin-top:8px">Confio em ti: o laboratório abre logo, neste navegador. O apoio e o email ficam à parte das tuas respostas, que continuam anónimas.</p>
+          <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-ap-ok">Já enviei o apoio · consultar a tua entrada no Dicionário Vivo de Luz →</button></div>
+          <p class="lab-small" style="font-size:13px;margin-top:8px">Confio em ti: o laboratório fica aberto logo, neste navegador. O apoio e o email ficam à parte das tuas respostas, que continuam anónimas.</p>
         </div>
       </div>
     </div>
@@ -491,8 +491,9 @@ $('lab-ap-cp').onclick=()=>{try{navigator.clipboard.writeText('916950832')}catch
 $('lab-ap-ok').onclick=()=>{const mail=$('lab-ap-mail').value.trim();
   if(apV>=15&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('lab-ap-err').textContent='Escreve o teu email, para receberes as luzes novas'+(apV>=30?' e o convite':'')+'.';$('lab-ap-mail').focus();return}
   try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,email:apV>=15?mail:'',nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
-  restartLab()};
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,email:apV>=15?mail:'',nome:$('lab-ap-nome').value.trim(),hp:f.website.value}),keepalive:true}).catch(()=>{});
+  /* depois do apoio: a tua entrada no dicionário; ao voltar, "Procurar outra luz" já não pede nada */
+  setTimeout(()=>{location.href=$('lab-dic').href},300)};
 }
 </script>
 </body>
