@@ -176,7 +176,7 @@
 
     <div class="sp-more">
       <a class="badge" href="/laboratorio-vivo-de-luz/">Participar no Laboratório Vivo de Luz →</a>
-      <a class="badge" href="/loja/">Editions: fotografias, Tarot, livro, álbum →</a>
+      <a class="badge" href="/loja/">Editions: as 26 fotografias em Dibond →</a>
       <a class="badge" href="/tarot/">Joga o Tarot de Luz →</a>
     </div>
   </div>
@@ -190,8 +190,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PAY={mbway:'916950832',whatsapp:'351916950832',email:'castanheira.cine@gmail.com'};
 const TIERS=[
  {v:5,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório.'},
- {v:15,t:'Luz e música',d:'Agradecimento e o álbum do Dicionário de Luz em primeira mão.'},
- {v:36,t:'O baralho',d:'O Tarot de Luz, em caixa, em janeiro. Portes à parte fora de Lisboa.'},
+ {v:15,t:'Manter a luz acesa',d:'Agradecimento e as imagens novas do laboratório, primeiro para ti, por email.'},
+ {v:30,t:'Um dia de luz',d:'Agradecimento, as imagens novas e uma delas em alta resolução, com o nome que lhe deres.'},
  {v:0,t:'Outro valor',d:'O que puderes. Tudo conta.'}];
 let tier=1,custom='';
 const amount=()=>TIERS[tier].v||Math.max(0,Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100);
@@ -204,7 +204,7 @@ function renderPay(){
   const a=amount(),T=TIERS[tier];
   const msg=[`Olá Pedro! Quero apoiar o laboratório de luz.`,
     a?`Contribuí com ${fmt(a)} € por MB WAY (${T.v?T.t:'valor livre'}).`:'Quero contribuir.',
-    'Nome para os agradecimentos:','Email:',T.v===36?'Morada para o baralho (ou entrega em mão em Lisboa):':null].filter(Boolean).join('\n');
+    'Nome para os agradecimentos:','Email:',null].filter(Boolean).join('\n');
   $('pay').innerHTML=`<p class="sp-sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar'}</p>`+
    `<div class="sp-row"><span class="l">MB WAY</span><span class="d">916 950 832</span><button type="button" class="badge" data-copy="${PAY.mbway}">Copiar</button></div>`+
    `<p style="color:var(--dim);font-size:14px;margin:6px 0 0">Revolut ou transferência bancária: pede-me os dados na mensagem.</p>`+
