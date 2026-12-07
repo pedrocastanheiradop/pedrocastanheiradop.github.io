@@ -309,11 +309,11 @@
         <div class="lab-row">
           <a class="badge lab-btn" id="lab-wa" href="https://wa.me/351916950832" target="_blank" rel="noopener" style="text-decoration:none">Enviar por WhatsApp · Send via WhatsApp</a>
           <button type="button" class="badge lab-btn ghost" id="lab-img">Guardar imagem · Save image</button>
-          <button type="button" class="badge lab-btn ghost" id="lab-restart">↺ Procurar outra luz · Another light</button>
+          <button type="button" class="badge lab-btn ghost" id="lab-restart">↺ Voltar a jogar · Play again</button>
         </div>
         <div class="lab-extra" id="lab-apoio" hidden>
-          <h3>Apoia o projeto e procura outra luz</h3>
-          <p class="lab-small" style="font-size:15px">A primeira luz é oferta. Para procurares outra, apoia o projeto, a partir de 5&nbsp;€. · Support the project and look for another light, from 5&nbsp;€.</p>
+          <h3>Apoia o projeto e volta a jogar</h3>
+          <p class="lab-small" style="font-size:15px">A primeira luz é oferta. Para voltares a jogar, apoia o projeto, a partir de 5&nbsp;€. · Support the project and play again, from 5&nbsp;€.</p>
           <div class="lab-row" role="group" aria-label="Valor do apoio" id="lab-ap-v">
             <button type="button" class="lab-pick" data-v="5" aria-pressed="true">5 €</button>
             <button type="button" class="lab-pick" data-v="15" aria-pressed="false">15 €</button>
@@ -492,7 +492,7 @@ $('lab-ap-ok').onclick=()=>{const mail=$('lab-ap-mail').value.trim();
   if(apV>=15&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('lab-ap-err').textContent='Escreve o teu email, para receberes as luzes novas'+(apV>=30?' e o convite':'')+'.';$('lab-ap-mail').focus();return}
   try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,mecenas:apV>=30,email:apV>=15?mail:'',nome:$('lab-ap-nome').value.trim(),hp:f.website.value}),keepalive:true}).catch(()=>{});
-  /* depois do apoio: a tua entrada no dicionário; ao voltar, "Procurar outra luz" já não pede nada */
+  /* depois do apoio: a tua entrada no dicionário; ao voltar, "Voltar a jogar" já não pede nada */
   setTimeout(()=>{location.href=$('lab-dic').href},300)};
 }
 </script>
