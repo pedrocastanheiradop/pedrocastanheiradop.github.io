@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dicionário Vivo de Luz — Laboratório Vivo de Luz | Pedro Castanheira</title>
+<meta name="description" content="O Dicionário de Luz que continua a ser escrito: as 26 fotografias da primeira edição e as palavras e luzes deixadas no Laboratório Vivo de Luz.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0b;--fg:#ece6dc;--dim:#9b938a;--line:#2a2724;--accent:#e0a458}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav .brand{font:500 15px Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--dim)}nav ul a:hover{color:var(--fg)}
+header{padding:72px 0 36px;border-bottom:1px solid var(--line)}
+h1{font:300 clamp(44px,8vw,104px)/.95 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.entry{font:300 italic clamp(20px,2.4vw,26px)/1.4 Fraunces,Georgia,serif;color:var(--dim);margin-top:18px;max-width:40ch}
+.lead{max-width:62ch;margin-top:24px;color:#cfc7bc}
+.lead a{color:var(--accent)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:14px}
+.stats b{display:block;font:300 34px/1 Fraunces,serif;color:var(--fg)}
+.tools{position:sticky;top:60px;z-index:4;background:rgba(13,12,11,.94);border-bottom:1px solid var(--line);padding:12px 0}
+.abc{display:flex;flex-wrap:wrap;gap:4px}
+.abc a{display:grid;place-items:center;min-width:34px;min-height:34px;font:400 18px Fraunces,serif;text-decoration:none;color:var(--dim);border:1px solid transparent}
+.abc a.has{color:var(--fg)}.abc a:hover{border-color:var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--dim);align-items:center}
+.filters button{font:13px Inter;color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.letter{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+.letter.empty{display:none}
+.lhead{position:sticky;top:160px;align-self:start}
+.lhead .L{font:300 clamp(72px,9vw,120px)/.85 Fraunces,serif}
+.lhead figure{margin-top:16px}
+.lhead img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--line)}
+.lhead figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.lhead figcaption b{color:var(--fg);font-weight:500}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;align-content:start}
+.w{border:1px solid var(--line);background:#141210}
+.w canvas,.w .ph{display:block;width:100%;aspect-ratio:3/2;background:#0a0908}
+.w .tx{padding:12px 14px 14px}
+.w h3{font:400 24px/1.15 Fraunces,serif}
+.w .who{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.w .who.pub{color:var(--accent)}
+.w p{font-size:14px;color:#c4bcb1;margin-top:6px;line-height:1.45}
+.w .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.w .ch span{font-size:12px;border:1px solid var(--line);padding:1px 8px;border-radius:999px;color:var(--dim)}
+.nowords{color:var(--dim);font-size:15px;align-self:center}
+.cta{padding:56px 0;text-align:center}
+.cta h2{font:300 clamp(30px,4vw,44px)/1.1 Fraunces,serif}
+.cta p{color:var(--dim);margin:10px auto 20px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--accent);color:var(--fg);text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--bg)}
+footer{padding:40px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--dim)}
+#lab-c{display:none}
+@media(max-width:760px){.letter{grid-template-columns:1fr}.lhead{position:static;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end}.lhead figure{margin:0;max-width:200px}.tools{top:0;position:relative}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="/">Pedro Castanheira</a>
+  <ul><li><a href="/laboratorio-vivo-de-luz/">Laboratório Vivo de Luz</a></li><li><a href="/dicionario-de-luz/">Exposição</a></li><li><a href="/#contact">Contact</a></li></ul>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>Dicionário Vivo de Luz</h1>
+  <p class="entry"><i>luz</i>, s.f. — um dicionário que continua a ser escrito por quem o lê.</p>
+  <p class="lead">A primeira edição do <a href="/dicionario-de-luz/">Dicionário de Luz</a> são 26 fotografias, uma por letra. Cada letra recebe depois as palavras e as luzes deixadas no <a href="/laboratorio-vivo-de-luz/">Laboratório Vivo de Luz</a>: a palavra, a luz que ela desenha e a sua ficha (cor, qualidade, direção, movimento), para que se possam ler e comparar umas com as outras.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="tools"><div class="wrap">
+  <div class="abc" id="abc" aria-label="Letras"></div>
+  <div class="filters" id="filters" aria-label="Filtrar por ficha da luz"></div>
+</div></div>
+
+<main class="wrap" id="dict"></main>
+
+<section class="cta"><div class="wrap">
+  <h2>Que palavra falta aqui?</h2>
+  <p>Deixa a tua no Laboratório Vivo de Luz. É anónimo e gratuito, e a tua luz pode entrar nesta página depois de revista.</p>
+  <a class="btn solid" href="/laboratorio-vivo-de-luz/">Ir ao laboratório</a>
+</div></section>
+
+<footer><div class="wrap">© 2026 Pedro Castanheira. Investigação de doutoramento <i>Escrever a Luz</i>, NOVA FCSH. Fotografias protegidas por direitos de autor — <a href="/licenciamento/">licenciamento</a>.</div></footer>
+
+<canvas id="lab-c" width="600" height="400" aria-hidden="true"></canvas>
+<script src="/laboratorio-vivo-de-luz/luz.js?v=1"></script>
+<script>
+{
+/* Mesma fonte que o laboratório: palavras aprovadas por Pedro na folha privada. */
+const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
+/* Primeira edição: n.º da fotografia no Dicionário de Luz → letra */
+const LET={1:"B",2:"V",3:"S",4:"I",5:"J",6:"K",7:"F",8:"Q",9:"W",10:"E",11:"C",12:"T",13:"L",14:"H",15:"G",16:"X",17:"D",18:"M",19:"Y",20:"N",21:"A",22:"R",23:"U",24:"Z",25:"O",26:"P"};
+const PHOTO={};for(const[n,l]of Object.entries(LET))PHOTO[l]=+n;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/* a palavra com acentos, tirada da definição quando existe (manha → manhã) */
+function headword(e){
+  const k=e.k[0],words=(e.pt||'').split(/[^\p{L}\-]+/u);
+  for(let n=Math.min(4,words.length);n>=1;n--)for(let i=0;i+n<=words.length;i++){const w=words.slice(i,i+n).join(' ');if(norm(w)===k)return w}
+  return k;
+}
+/* ficha comparável: as mesmas quatro categorias para todas as entradas */
+function ficha(e){
+  const f={};
+  if(e.K)f.temp=e.K<3800?'quente':e.K<5500?'neutra':'fria';else if(e.col)f.temp='cor';
+  if(e.h!=null)f.qual=e.h<.45?'suave':'dura';
+  if(e.dir)f.dir={top:'de cima',side:'de lado',low:'de baixo',back:'de trás',front:'de frente'}[e.dir];
+  f.mov=e.f||(e.m||[]).some(m=>['rain','dust','shimmer'].includes(m))?'em movimento':'parada';
+  return f;
+}
+const CATS=[['temp','Cor',['quente','neutra','fria','cor']],['qual','Qualidade',['suave','dura']],['dir','Direção',['de cima','de lado','de baixo','de trás','de frente']],['mov','Movimento',['parada','em movimento']]];
+
+let entries=[],filter={};
+function build(pub){
+  const seen=new Set();entries=[];
+  const add=(e,origin)=>{const hw=headword(e),key=norm(hw);if(!key||seen.has(key))return;seen.add(key);
+    const L=norm(hw)[0].toUpperCase();if(!ABC.includes(L))return;
+    entries.push({e,hw,L,origin,def:origin==='pub'?(e.pt.split(' — ')[1]||'definida no laboratório'):e.pt,f:ficha(e)})};
+  L.forEach(e=>add(e,'lab'));
+  (pub||[]).forEach(w=>{if(w&&w.word)add(teachEntry(w),'pub')});
+  entries.sort((a,b)=>a.hw.localeCompare(b.hw,'pt'));
+  render();
+}
+function visible(x){return Object.entries(filter).every(([k,v])=>x.f[k]===v)}
+function render(){
+  const vis=entries.filter(visible);
+  $('stats').innerHTML=`<span><b>26</b>fotografias da primeira edição</span><span><b>${entries.filter(x=>x.origin==='lab').length}</b>palavras do laboratório</span><span><b>${entries.filter(x=>x.origin==='pub').length}</b>palavras do público</span>`;
+  $('abc').innerHTML=ABC.map(l=>`<a href="#l-${l}" class="${vis.some(x=>x.L===l)?'has':''}">${l}</a>`).join('');
+  $('filters').innerHTML='<span>Ficha:</span>'+CATS.map(([k,lab,opts])=>opts.map(o=>`<button type="button" data-k="${k}" data-v="${o}" aria-pressed="${filter[k]===o}" title="${lab}">${o}</button>`).join('')).join('<span aria-hidden="true">·</span>')+(Object.keys(filter).length?' <button type="button" data-clear="1">limpar</button>':'');
+  const filtering=Object.keys(filter).length>0;
+  $('dict').innerHTML=ABC.map(l=>{
+    const ws=vis.filter(x=>x.L===l),n=PHOTO[l];
+    const cls=filtering&&!ws.length?'letter empty':'letter';
+    return `<section class="${cls}" id="l-${l}"><div class="lhead"><div class="L">${l}</div>${n?`<figure><img src="/loja/img/${String(n).padStart(2,'0')}.jpg" alt="Dicionário de Luz, n.º ${n}, letra ${l}" loading="lazy"><figcaption><b>1.</b> fotografia n.º ${n}, Dicionário de Luz, 2026</figcaption></figure>`:''}</div>`+
+      (ws.length?`<div class="words">${ws.map((x,i)=>`<article class="w"><canvas width="300" height="200" data-i="${entries.indexOf(x)}" role="img" aria-label="Luz de «${esc(x.hw)}»"></canvas><div class="tx"><h3>${i+2}. ${esc(x.hw)}</h3><div class="who${x.origin==='pub'?' pub':''}">${x.origin==='pub'?'acrescentada no laboratório':'dicionário do laboratório'}</div><p>${esc(x.def)}</p><div class="ch">${Object.values(x.f).map(v=>`<span>${esc(v)}</span>`).join('')}</div></div></article>`).join('')}</div>`
+       :`<p class="nowords">Ainda sem palavras nesta letra.</p>`)+`</section>`}).join('');
+  paint();
+}
+/* desenha cada luz com o mesmo motor do laboratório, uma de cada vez */
+let job=0;
+function paint(){
+  const my=++job,cvs=[...document.querySelectorAll('#dict canvas[data-i]')];
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);queue.push(en.target);pump()}})},{rootMargin:'400px'});
+  const queue=[];let busy=false;
+  function pump(){if(busy||my!==job)return;const c=queue.shift();if(!c)return;busy=true;
+    setTimeout(()=>{const x=entries[+c.dataset.i];const P=params([{e:x.e,w:1}],x.hw);
+      state={...P,variant:0};grainCanvas=makeGrain(P.g,P.seed);draw(900);
+      c.getContext('2d').drawImage(document.getElementById('lab-c'),0,0,c.width,c.height);busy=false;pump()},0)}
+  cvs.forEach(c=>io.observe(c));
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.clear)filter={};else{const{k,v}=b.dataset;if(filter[k]===v)delete filter[k];else filter[k]=v}render()});
+
+build([]);
+try{fetch(API).then(r=>r.json()).then(j=>build(j.words)).catch(()=>{})}catch(_){}
+}
+</script>
+</body>
+</html>
