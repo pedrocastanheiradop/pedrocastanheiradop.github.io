@@ -163,6 +163,21 @@
 .sp-more .badge{text-decoration:none;font-size:14px;padding:6px 14px}
 @media(max-width:760px){.sp-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.sp-row{grid-template-columns:minmax(0,1fr) auto}.sp-row .l{grid-column:1/-1}}
+.sp-join{margin-top:64px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.sp-join h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:10px}
+.sp-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
+.sp-way{all:unset;cursor:pointer;border:1px solid var(--line);background:#151311;padding:18px;display:flex;flex-direction:column;gap:8px}
+.sp-way[aria-checked=true]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.sp-way:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sp-way b{font-family:Fraunces,serif;font-weight:300;font-size:26px;color:var(--accent)}
+.sp-way span{color:var(--dim);font-size:15px;line-height:1.5}
+.sp-form{display:grid;gap:12px}
+.sp-form input[type=text],.sp-form textarea{font:17px Inter,sans-serif;width:100%;background:#1a1816;color:var(--fg);border:1px solid var(--line);padding:10px 12px}
+.sp-form textarea{min-height:90px}
+.sp-checks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.sp-checks label,.sp-cons{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.sp-cons{font-size:14px;color:var(--dim)}
+@media(max-width:620px){.sp-ways{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section style="min-height:78vh;padding:100px 0 60px">
   <div class="wrap" style="max-width:860px">
@@ -174,6 +189,26 @@
 
     <div class="sp-tiers" id="tiers" role="radiogroup" aria-label="Escolhe um valor · Choose an amount"></div>
     <div class="sp-pay" id="pay"></div>
+
+    <div class="sp-join" id="fazer-parte">
+      <p class="sp-eyebrow">Fazer parte · Join</p>
+      <h2>Colaborador ou mecenas do laboratório</h2>
+      <p class="sp-lead">Se gostaste do laboratório e queres ir mais longe, há duas maneiras de fazer parte dele.</p>
+      <div class="sp-ways" role="radiogroup" aria-label="Como queres fazer parte">
+        <div class="sp-way" role="radio" tabindex="0" aria-checked="true" data-w="colaborar"><b>Colaborador(a)</b><span>Dás tempo e olhar: vens às sessões do laboratório e aos grupos de conversa, ajudas a construir o <em>Dicionário Vivo de Luz</em>, fotografas ou filmas luzes. O teu nome fica nos agradecimentos da tese.</span></div>
+        <div class="sp-way" role="radio" tabindex="0" aria-checked="false" data-w="mecenas"><b>Mecenas</b><span>Dás um apoio maior ou regular, pessoal, de empresa ou de instituição, combinado comigo. O teu nome fica como mecenas no site e nos agradecimentos da tese, e és convidado(a) para as sessões e para a exposição.</span></div>
+      </div>
+      <form class="sp-form" id="jForm" novalidate>
+        <input type="text" id="jNome" maxlength="80" placeholder="Nome (ou empresa / instituição)" autocomplete="name">
+        <input type="text" id="jCont" maxlength="120" placeholder="Email ou WhatsApp" autocomplete="email">
+        <div class="sp-checks" id="jOpts"></div>
+        <textarea id="jMsg" maxlength="600" placeholder="Queres dizer mais alguma coisa? (opcional)"></textarea>
+        <input type="text" id="jHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <label class="sp-cons"><input type="checkbox" id="jOk"><span>Autorizo que Pedro Castanheira guarde este contacto para falarmos sobre o laboratório. Fica à parte das respostas do laboratório e posso pedir para o apagar a qualquer momento.</span></label>
+        <div class="sp-btns"><button type="submit" class="badge" id="jSend">Quero fazer parte</button></div>
+        <p class="sp-ok" id="jSt" role="status"></p>
+      </form>
+    </div>
 
     <div class="sp-more">
       <a class="badge" href="/laboratorio-vivo-de-luz/">Participar no Laboratório Vivo de Luz →</a>
@@ -223,6 +258,25 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.sp-tier');if(t&&e.target===t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
 document.addEventListener('input',e=>{if(e.target.id==='cv'){custom=e.target.value;renderPay()}});
+/* fazer parte: colaborador(a) ou mecenas; vai para a aba Contactos */
+const OPTS={colaborar:['Sessões presenciais','Grupos de conversa','Construir o dicionário','Fotografar ou filmar luz','Divulgar'],
+  mecenas:['Apoio único','Apoio mensal','Empresa ou instituição','Em espécie (equipamento, espaço)']};
+let way='colaborar';
+const renderOpts=()=>{$('jOpts').innerHTML=OPTS[way].map(o=>`<label><input type="checkbox" value="${esc(o)}">${esc(o)}</label>`).join('')};
+document.querySelectorAll('.sp-way').forEach(w=>{const pick=()=>{way=w.dataset.w;document.querySelectorAll('.sp-way').forEach(x=>x.setAttribute('aria-checked',String(x===w)));renderOpts()};
+  w.addEventListener('click',pick);w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+renderOpts();
+if(location.hash==='#mecenas')document.querySelector('[data-w=mecenas]').click();
+$('jForm').addEventListener('submit',async e=>{e.preventDefault();const st=$('jSt');
+  const nome=$('jNome').value.trim(),cont=$('jCont').value.trim();
+  if(!cont){st.textContent='Deixa um email ou WhatsApp, para eu te responder.';$('jCont').focus();return}
+  if(!$('jOk').checked){st.textContent='Marca a autorização para eu guardar o contacto.';return}
+  const opts=[...$('jOpts').querySelectorAll('input:checked')].map(i=>i.value);
+  const interesse=(way==='mecenas'?'MECENAS':'COLABORADOR(A)')+(opts.length?': '+opts.join(', '):'')+($('jMsg').value.trim()?' · '+$('jMsg').value.trim():'');
+  $('jSend').disabled=true;st.textContent='A enviar…';
+  try{const r=await fetch('https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:(nome?nome+' · ':'')+cont,interesse,consent:true,hp:$('jHp').value})});
+    const j=await r.json();if(!j.ok)throw 0;st.textContent='Obrigado! Recebi o teu contacto e escrevo-te em breve.';$('jForm').reset();renderOpts()}
+  catch(_){st.textContent='Não foi possível enviar agora. Escreve-me para castanheira.cine@gmail.com.';$('jSend').disabled=false}});
 renderTiers();
 }
 </script>
