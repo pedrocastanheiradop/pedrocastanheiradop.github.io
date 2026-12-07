@@ -53,6 +53,9 @@ h1{font:300 clamp(44px,8vw,104px)/.95 Fraunces,Georgia,serif;letter-spacing:-.02
 .w p{font-size:14px;color:#c4bcb1;margin-top:6px;line-height:1.45}
 .w .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .w .ch span{font-size:12px;border:1px solid var(--line);padding:1px 8px;border-radius:999px;color:var(--dim)}
+.w .dl{display:inline-block;margin-top:10px;font-size:12px;color:var(--dim);background:none;border:1px solid var(--line);padding:4px 10px;cursor:pointer;font-family:inherit}
+.w .dl:hover{color:var(--fg)}
+.w img.ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .nowords{color:var(--dim);font-size:15px;align-self:center}
 .cta{padding:56px 0;text-align:center}
 .cta h2{font:300 clamp(30px,4vw,44px)/1.1 Fraunces,serif}
@@ -93,7 +96,7 @@ footer a{color:var(--dim)}
 
 <footer><div class="wrap">© 2026 Pedro Castanheira. Investigação de doutoramento <i>Escrever a Luz</i>, NOVA FCSH. Fotografias protegidas por direitos de autor — <a href="/licenciamento/">licenciamento</a>.</div></footer>
 
-<canvas id="lab-c" width="600" height="400" aria-hidden="true"></canvas>
+<canvas id="lab-c" width="1500" height="1000" aria-hidden="true"></canvas>
 <script src="/laboratorio-vivo-de-luz/luz.js?v=2"></script>
 <script>
 {
@@ -124,13 +127,16 @@ function ficha(e){
 const CATS=[['temp','Cor',['quente','neutra','fria','cor']],['qual','Qualidade',['suave','dura']],['dir','Direção',['de cima','de lado','de baixo','de trás','de frente']],['mov','Movimento',['parada','em movimento']]];
 
 let entries=[],filter={};
-function build(pub){
+function build(pub,photos){
   const seen=new Set();entries=[];
   const add=(e,origin)=>{const hw=headword(e),key=norm(hw);if(!key||seen.has(key))return;seen.add(key);
     const L=norm(hw)[0].toUpperCase();if(!ABC.includes(L))return;
     entries.push({e,hw,L,origin,def:origin==='pub'?(e.pt.split(' — ')[1]||'definida no laboratório'):e.pt,f:ficha(e)})};
   L.forEach(e=>add(e,'lab'));
   (pub||[]).forEach(w=>{if(w&&w.word)add(teachEntry(w),'pub')});
+  (photos||[]).forEach(ph=>{const hw=String(ph.word||'').trim();if(!hw)return;const L=norm(hw)[0].toUpperCase();if(!ABC.includes(L))return;
+    entries.push({hw,L,origin:'foto',img:ph.img,def:ph.origem==='sessão'?'fotografia de uma sessão no laboratório':'fotografia deixada no laboratório',
+      f:{temp:ph.temp,qual:ph.qual,dir:ph.dir,mov:ph.mov}})});
   entries.sort((a,b)=>a.hw.localeCompare(b.hw,'pt'));
   render();
 }
@@ -145,7 +151,7 @@ function render(){
     const ws=vis.filter(x=>x.L===l),n=PHOTO[l];
     const cls=filtering&&!ws.length?'letter empty':'letter';
     return `<section class="${cls}" id="l-${l}"><div class="lhead"><div class="L">${l}</div>${n?`<figure><img src="/loja/img/${String(n).padStart(2,'0')}.jpg" alt="Dicionário de Luz, n.º ${n}, letra ${l}" loading="lazy"><figcaption><b>1.</b> fotografia n.º ${n}, Dicionário de Luz, 2026</figcaption></figure>`:''}</div>`+
-      (ws.length?`<div class="words">${ws.map((x,i)=>`<article class="w"><canvas width="300" height="200" data-i="${entries.indexOf(x)}" role="img" aria-label="Luz de «${esc(x.hw)}»"></canvas><div class="tx"><h3>${i+2}. ${esc(x.hw)}</h3><div class="who${x.origin==='pub'?' pub':''}">${x.origin==='pub'?'acrescentada no laboratório':'dicionário do laboratório'}</div><p>${esc(x.def)}</p><div class="ch">${Object.values(x.f).map(v=>`<span>${esc(v)}</span>`).join('')}</div></div></article>`).join('')}</div>`
+      (ws.length?`<div class="words">${ws.map((x,i)=>`<article class="w">${x.img?`<img class="ph" src="${esc(x.img)}" alt="Fotografia de «${esc(x.hw)}»" loading="lazy" referrerpolicy="no-referrer">`:`<canvas width="300" height="200" data-i="${entries.indexOf(x)}" role="img" aria-label="Luz de «${esc(x.hw)}»"></canvas>`}<div class="tx"><h3>${i+2}. ${esc(x.hw)}</h3><div class="who${x.origin!=='lab'?' pub':''}">${x.origin==='pub'?'acrescentada no laboratório':x.origin==='foto'?'fotografia do laboratório':'dicionário do laboratório'}</div><p>${esc(x.def)}</p><div class="ch">${Object.values(x.f).filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div>${x.img?`<a class="dl" href="${esc(x.img)}" target="_blank" rel="noopener">Abrir imagem</a>`:`<button type="button" class="dl" data-dl="${entries.indexOf(x)}">Descarregar imagem</button>`}</div></article>`).join('')}</div>`
        :`<p class="nowords">Ainda sem palavras nesta letra.</p>`)+`</section>`}).join('');
   paint();
 }
@@ -161,11 +167,17 @@ function paint(){
       c.getContext('2d').drawImage(document.getElementById('lab-c'),0,0,c.width,c.height);busy=false;pump()},0)}
   cvs.forEach(c=>io.observe(c));
 }
+/* descarregar uma luz em tamanho grande (1500×1000), desenhada de novo pelo mesmo motor */
+$('dict').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const x=entries[+b.dataset.dl];
+  const big=document.createElement('canvas');big.width=1500;big.height=1000;
+  const P=params([{e:x.e,w:1}],x.hw);state={...P,variant:0};grainCanvas=makeGrain(P.g,P.seed);draw(900);
+  big.getContext('2d').drawImage(document.getElementById('lab-c'),0,0,1500,1000);
+  big.toBlob(bl=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='luz-'+norm(x.hw).replace(/[^a-z0-9]+/g,'-')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png')});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.clear)filter={};else{const{k,v}=b.dataset;if(filter[k]===v)delete filter[k];else filter[k]=v}render()});
 
 build([]);
-try{fetch(API).then(r=>r.json()).then(j=>build(j.words)).catch(()=>{})}catch(_){}
+try{fetch(API).then(r=>r.json()).then(j=>build(j.words,j.photos)).catch(()=>{})}catch(_){}
 }
 </script>
 </body>

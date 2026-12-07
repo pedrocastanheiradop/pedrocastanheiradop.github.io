@@ -203,6 +203,15 @@
 .lab-small{font-size:13px;color:var(--dim)}
 .lab-consent{display:flex;gap:12px;align-items:flex-start;margin-top:34px;font-size:15px;line-height:1.5;cursor:pointer;max-width:640px}
 .lab-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e0a458}
+.lab-extra{margin-top:34px;padding:20px 22px;border:1px solid var(--line);background:#151311;max-width:680px}
+.lab-extra h3{font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-bottom:4px}
+.lab-extra input[type=file]{margin-top:12px;color:var(--dim);font:inherit;font-size:14px;max-width:100%}
+.lab-extra input[type=text],.lab-extra input[type=email]{width:100%;margin-top:12px;padding:12px 14px;font-size:18px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit}
+.lab-extra .lab-consent{margin-top:14px}
+.lab-extra img{display:block;max-width:240px;margin-top:12px;border:1px solid var(--line)}
+.lab-int{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lab-int label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.lab-int input{accent-color:#e0a458}
 .lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}
 </style>
@@ -239,6 +248,13 @@
       <details style="margin-top:8px"><summary class="lab-small" style="cursor:pointer">English prompt</summary><div class="lab-prompt" id="lab-pen"></div></details>
 
       <div id="lab-save-box">
+        <div class="lab-extra">
+          <h3>Tens uma fotografia desta luz? <span class="lab-small">(opcional)</span></h3>
+          <p class="lab-small" style="font-size:14px">Uma luz que viste ou que fizeste. Sem pessoas reconhecíveis. · A photo of this light, optional, with no recognisable people.</p>
+          <input type="file" id="lab-photo" accept="image/*">
+          <img id="lab-photo-prev" alt="A tua fotografia" hidden>
+          <label class="lab-consent" id="lab-photo-ok-l" hidden><input type="checkbox" id="lab-photo-ok"><span>Autorizo que esta fotografia seja guardada e, depois de revista, mostrada no Dicionário Vivo de Luz, sem o meu nome. · I agree that this photo may be kept and, once reviewed, shown in the Living Dictionary of Light, without my name.</span></label>
+        </div>
         <label class="lab-consent"><input type="checkbox" id="lab-consent"><span>Aceito que estas respostas sejam guardadas, <strong>sem nome nem contacto</strong>, e usadas na investigação de doutoramento de Pedro Castanheira (NOVA FCSH), podendo ser citadas ou mostradas de forma anónima, incluindo a imagem gerada. · I agree that these answers may be stored anonymously and used in this doctoral research.</span></label>
         <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-save">Deixar a minha luz no Laboratório · Leave my light →</button></div>
         <p id="lab-msg" class="lab-small" role="status" style="margin-top:12px"></p>
@@ -248,6 +264,15 @@
       <div id="lab-done" hidden style="margin-top:34px">
         <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:10px">Obrigado. A tua luz ficou no Laboratório.</p>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
+        <div class="lab-extra" id="lab-com">
+          <h3>Queres fazer parte do laboratório?</h3>
+          <p class="lab-small" style="font-size:14px">Convites para criar uma luz no laboratório, para os grupos de conversa e para construir o Dicionário. Opcional e à parte: o contacto não fica ligado às tuas respostas. · Invitations to the lab, optional and kept apart from your answers.</p>
+          <input type="text" id="lab-contact" placeholder="Email ou WhatsApp" autocomplete="email" aria-label="Email ou WhatsApp">
+          <div class="lab-int"><label><input type="checkbox" value="criar uma luz">criar uma luz</label><label><input type="checkbox" value="grupos de conversa">grupos de conversa</label><label><input type="checkbox" value="construir o Dicionário">construir o Dicionário</label></div>
+          <label class="lab-consent"><input type="checkbox" id="lab-contact-ok"><span>Autorizo que Pedro Castanheira guarde este contacto, separado das respostas, só para convites do Laboratório Vivo de Luz. Posso pedir para o apagar a qualquer momento, por castanheira.cine@gmail.com.</span></label>
+          <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-contact-send">Quero ser convidado · Invite me</button></div>
+          <p id="lab-contact-msg" class="lab-small" role="status" style="margin-top:10px"></p>
+        </div>
         <div class="lab-row">
           <a class="badge lab-btn" id="lab-wa" href="https://wa.me/351916950832" target="_blank" rel="noopener" style="text-decoration:none">Enviar por WhatsApp · Send via WhatsApp</a>
           <button type="button" class="badge lab-btn ghost" id="lab-img">Guardar imagem · Save image</button>
@@ -327,7 +352,10 @@ $('lab-save').onclick=async()=>{
   const ficha={temp:c[0]-c[2]>40?'quente':c[2]-c[0]>10?'fria':'neutra',qual:S.h<.45?'suave':'dura',
     dir:{top:'de cima',side:'de lado',low:'de baixo',back:'de trás',front:'de frente'}[S.dir]||'',mov:moving?'em movimento':'parada',
     modes:(S.modes||[]).join(', '),rgb:c.map(v=>Math.round(v)).join(','),seed:String(S.seed||'')};
-  const body=JSON.stringify({...cur,variant,teach,ficha,origem:'site',consent:true,hp:f.website.value});
+  let luz='';try{luz=$('lab-c').toDataURL('image/jpeg',.88)}catch(_){}
+  const photoOk=!!photo&&$('lab-photo-ok').checked;
+  if(photo&&!photoOk){msg.textContent='Para enviar a fotografia, marca a autorização da fotografia (ou retira-a). · Tick the photo consent, or remove the photo.';$('lab-photo-ok').focus();btn.disabled=false;return}
+  const body=JSON.stringify({...cur,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
@@ -342,7 +370,23 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
 
-$('lab-restart').onclick=()=>{f.reset();$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+/* fotografia opcional: reduzida no telemóvel antes de enviar */
+let photo='';
+$('lab-photo').addEventListener('change',e=>{const file=e.target.files[0];photo='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;if(!file)return;
+  const img=new Image();img.onload=()=>{const k=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(img.src);
+    $('lab-photo-prev').src=photo;$('lab-photo-prev').hidden=false;$('lab-photo-ok-l').hidden=false};
+  img.src=URL.createObjectURL(file)});
+/* contacto: enviado à parte, sem as respostas */
+$('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-contact').value.trim();
+  if(!v){m.textContent='Escreve o teu email ou número de WhatsApp.';$('lab-contact').focus();return}
+  if(!$('lab-contact-ok').checked){m.textContent='Para guardar o contacto, marca a autorização.';$('lab-contact-ok').focus();return}
+  const interesse=[...document.querySelectorAll('.lab-int input:checked')].map(x=>x.value).join(', ');
+  m.textContent='A guardar…';
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
+    const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
+  catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
+$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
 }
 </script>
 </body>

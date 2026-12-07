@@ -57,6 +57,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <h1>Qual é a tua <i>carta de luz?</i></h1>
     <p>As 26 fotografias do <em>Dicionário de Luz</em> são as 26 cartas do <em>Tarot de Luz</em>: os 22 arcanos e os quatro naipes. Aparecem duas a duas, sem nome. Escolhe a que te prende o olhar, sem pensar muito. A última que ficar vira-se e mostra a tua carta.</p>
     <div class="row"><button class="solid" id="full" type="button">Tirar a minha carta</button></div>
+    <p style="color:var(--mute);font-size:14px;margin-top:14px">O jogo conta quantas vezes é jogado e que cartas saem, sem nenhum dado pessoal.</p>
   </div>
   <div class="fan" id="fan" aria-hidden="true"></div>
 </section>
@@ -255,6 +256,8 @@ const DECK=[
 const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
 /* ===== PAGAMENTOS E CONTACTO: preenche aqui. O que ficar vazio não aparece. =====
    mbway: número de telemóvel · revolut: o teu @ (sem @) · iban: PT50 ... · whatsapp: 351XXXXXXXXX */
+/* contagem anónima de jogos: a mesma folha do Laboratório Vivo de Luz */
+const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'351916950832',email:'castanheira.cine@gmail.com',instagram:''};
 /* Preços de cada fotografia em Dibond 40×40, por etapa do jogo. pair = 2 fotografias por 180 € (a 2.ª é oferta). */
 const PRICE={full:180,read:150,pod:120,pair:180};
@@ -314,6 +317,7 @@ function finish(p){
   /* pódio: 1.º a tua carta, 2.º a finalista, 3.º a última eliminada antes da final */
   const [second,third]=st.out.slice(-2).reverse();
   st.podium=[p,second,third];
+  try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'jogo',carta:p.L+' · '+nameOnly(p),podio:st.podium.filter(Boolean).map(o=>o.L).join(' '),modo:st.total+1+' cartas'})}).catch(()=>{})}catch(_){}
   const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
   $('steps').innerHTML=step(second,2,'quase')+step(p,1,'a tua carta')+step(third,3,'também te tocou');
   pick=[p.L];renderPrize();
