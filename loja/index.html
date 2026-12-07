@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dicionário de Luz</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Dicionário de Luz de Pedro Castanheira: as 26 fotografias em Dibond 40×40, assinadas e numeradas, e o jogo do Tarot de Luz.">
 <link rel="canonical" href="https://pedrocastanheira.eu/loja/">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/">
@@ -194,6 +194,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <div class="row" id="oPhotoRow"><span>Fotografia</span><span class="v chosen" id="oPhoto"></span></div>
         <label for="ship">Entrega</label>
         <select id="ship"></select>
+        <label for="payw">Como queres pagar?</label>
+        <select id="payw"><option>MB WAY</option><option>Revolut ou cartão</option><option>Transferência bancária</option></select>
         <label for="gift">É para oferecer?</label>
         <select id="gift"><option value="0">Não, é para mim</option><option value="1">Sim, com dedicatória para outra pessoa</option></select>
         <div class="total"><span>Total</span><b id="oTotal"></b></div>
@@ -303,7 +305,7 @@ function render(){
   `Entrega: ${s.name}`,
   isOM?"Total: a combinar":`Total: ${euro(tot)}${tbd?" + portes a combinar":""}`,
   gift?"É para oferecer: a dedicatória é para ______":null,"",
-  "Pago por: MB WAY / Revolut / transferência","Nome:","Contacto:",p.ship&&s.id!=="mao"?"Morada:":null
+  $("#payw").value==="MB WAY"?"Pagamento: MB WAY para o 916 950 832":`Pagamento: ${$("#payw").value}. Envia-me os dados, por favor.`,"Nome:","Contacto:",p.ship&&s.id!=="mao"?"Morada:":null
  ].filter(x=>x!==null).join("\n");
  $("#sendWa").href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent($("#msg").value);
  $("#sendMail").href="mailto:"+CFG.email+"?subject="+encodeURIComponent("Encomenda · Dicionário de Luz")+"&body="+encodeURIComponent($("#msg").value);
@@ -325,6 +327,7 @@ document.addEventListener("click",e=>{
 });
 shipSel.addEventListener("change",render);
 $("#gift").addEventListener("change",render);
+$("#payw").addEventListener("change",render);
 /* vindo do jogo: #n21 escolhe essa fotografia em Dibond */
 const hm=location.hash.match(/^#n(\d+)$/);
 if(hm){const n=+hm[1];if(n>=1&&n<=N){st.pack="foto";st.photo=n;st.dl=[n];setTimeout(()=>document.getElementById("fotos").scrollIntoView(),60)}}

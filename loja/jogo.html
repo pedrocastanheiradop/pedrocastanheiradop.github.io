@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarot de Luz — o jogo</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/loja/jogo.html">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/jogo.html">
 <meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
@@ -390,7 +390,7 @@ function renderOrder(){
   const lines=pick.map(L=>{const o=byL(L);return `· n.º ${o.n} (${L} · ${nameOnly(o)})${usePair?'':': '+priceOf(L)+' €'}`});
   const msg=[`Olá Pedro! Joguei o Tarot de Luz. A minha carta é ${p.L} · ${nameOnly(p)}, pódio ${pod.join(', ')}.`,
     'Quero em Dibond 40×40:',...lines,usePair?`Oferta 2 por 180 €: ${Math.floor(pick.length/2)} de oferta`:null,`Total: ${fmt(total)} €`,`Código: ${ref}`,
-    'Nome:','Email:','Entrega: em mão em Lisboa / morada para envio:'].filter(Boolean).join('\n');
+    'Pagamento: MB WAY (ou Revolut, cartão ou transferência: envia-me os dados)','Nome:','Email:','Entrega: em mão em Lisboa / morada para envio:'].filter(Boolean).join('\n');
   const hint=pick.length%2?'; junta mais uma e, com a oferta 2 por 180 €, ficam a 90 € cada':'';
   $('order').innerHTML=`<div class="chips">${shown.map(chip).join('')}<select id="oth" aria-label="Juntar outra fotografia"><option value="">+ outra fotografia</option>${rest.map(o=>`<option value="${o.L}">n.º ${o.n} · ${o.L} · ${esc(nameOnly(o))}</option>`).join('')}</select></div>`+
    (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €${usePair?'; aplica-se a oferta 2 por 180 €':''}${hint})</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
