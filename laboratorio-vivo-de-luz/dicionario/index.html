@@ -192,6 +192,9 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 
 /* aberto só a quem participou: o Laboratório e o fim do jogo guardam esta marca no browser */
 let open=false;try{open=!!localStorage.getItem('pc-dvl')}catch(_){}
+/* convite de Pedro: um link com ?convite=luz abre o dicionário a quem o recebe (e fica aberto nesse browser) */
+if(!open&&new URLSearchParams(location.search).get('convite')==='luz'){open=true;try{localStorage.setItem('pc-dvl','convite '+new Date().toISOString())}catch(_){}
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}}
 if(open){
 document.body.classList.remove('locked');
 build([]);
