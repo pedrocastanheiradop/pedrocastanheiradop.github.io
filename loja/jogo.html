@@ -263,10 +263,10 @@ const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',what
 const PRICE={full:180,read:150,pod:120,pair:180};
 /* Valores de apoio e o que cada um recebe. v:0 é "outro valor". */
 const TIERS=[
- {v:5,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório.'},
- {v:15,t:'Manter a luz acesa',d:'Agradecimento e as imagens novas do laboratório, primeiro para ti, por email.'},
- {v:30,t:'Um dia de luz',d:'Agradecimento, as imagens novas e uma delas em alta resolução, com o nome que lhe deres.'},
- {v:0,t:'Outro valor',d:'O que puderes. Tudo conta.'}];
+ {v:15,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório e as imagens novas, primeiro para ti, por email.'},
+ {v:30,t:'Manter a luz acesa',d:'Agradecimento, as imagens novas e uma delas em alta resolução, com o nome que lhe deres.'},
+ {v:50,t:'Um dia de luz',d:'Tudo isto e um convite para uma sessão no laboratório.'},
+ {v:0,t:'Outro valor',d:'A partir de 15 €. O que puderes.'}];
 
 /* leque da capa */
 const fanCards=['S','B','H','V','M'];
@@ -322,14 +322,14 @@ function finish(p){
   const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
   $('steps').innerHTML=step(second,2,'quase')+step(p,1,'a tua carta')+step(third,3,'também te tocou');
   pick=[p.L];renderPrize();
-  tier=1;custom='';renderSup();
+  tier=0;custom='';renderSup();
   show(2);
   const go=()=>{$('flip').classList.add('on');setTimeout(()=>$('s2').classList.add('shown'),700)};
   if($('cImg').complete)setTimeout(go,500);else{$('cImg').onload=()=>setTimeout(go,300)}
 }
 /* ---------- apoio ao laboratório ---------- */
-let tier=1,custom='';
-const amount=()=>TIERS[tier].v||Math.max(0,Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100);
+let tier=0,custom='';
+const amount=()=>{if(TIERS[tier].v)return TIERS[tier].v;const v=Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100;return v>=15?v:0};
 function renderSup(){
   if(!st||!st.result)return;
   $('tiers').innerHTML=TIERS.map((T,i)=>`<div class="tier" role="radio" tabindex="0" aria-checked="${i===tier}" data-t="${i}"><span class="v">${T.v?T.v+' €':'€ ?'}</span><b>${esc(T.t)}</b><span>${esc(T.d)}</span>${!T.v&&i===tier?`<input id="cv" inputmode="decimal" placeholder="Valor em €" value="${esc(custom)}" aria-label="Outro valor em euros">`:''}</div>`).join('');
@@ -356,7 +356,7 @@ function renderPay(){
   const msg=[`Olá Pedro! Joguei o Tarot de Luz e a minha carta é ${p.L} · ${nameOnly(p)}.`,
     a?`Contribuí com ${fmt(a)} € para o laboratório (${T.v?T.t:'valor livre'}).`:'Quero apoiar o laboratório.',
     `Referência: ${ref}`,'Nome para os agradecimentos:','Email:'].join('\n');
-  $('pay').innerHTML=`<div class="pay"><p class="sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar'} · referência <b>${ref}</b></p>`+payBlock(msg,'Apoio ao laboratório · '+ref,'p')+'</div>';
+  $('pay').innerHTML=`<div class="pay"><p class="sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar, a partir de 15 €'} · referência <b>${ref}</b></p>`+payBlock(msg,'Apoio ao laboratório · '+ref,'p')+'</div>';
 }
 /* ---------- prémios: preço por etapa e encomenda; o laboratório é um convite, sem preço ---------- */
 let pick=[];

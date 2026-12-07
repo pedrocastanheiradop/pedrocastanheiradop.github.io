@@ -225,12 +225,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAY={mbway:'916950832',whatsapp:'351916950832',email:'castanheira.cine@gmail.com'};
 const TIERS=[
- {v:5,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório.'},
- {v:15,t:'Manter a luz acesa',d:'Agradecimento e as imagens novas do laboratório, primeiro para ti, por email.'},
- {v:30,t:'Um dia de luz',d:'Agradecimento, as imagens novas e uma delas em alta resolução, com o nome que lhe deres.'},
- {v:0,t:'Outro valor',d:'O que puderes. Tudo conta.'}];
-let tier=1,custom='';
-const amount=()=>TIERS[tier].v||Math.max(0,Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100);
+ {v:15,t:'Acender uma luz',d:'O teu nome nos agradecimentos do laboratório e as imagens novas, primeiro para ti, por email.'},
+ {v:30,t:'Manter a luz acesa',d:'Agradecimento, as imagens novas e uma delas em alta resolução, com o nome que lhe deres.'},
+ {v:50,t:'Um dia de luz',d:'Tudo isto e um convite para uma sessão no laboratório.'},
+ {v:0,t:'Outro valor',d:'A partir de 15 €. O que puderes.'}];
+let tier=0,custom='';
+const amount=()=>{if(TIERS[tier].v)return TIERS[tier].v;const v=Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100;return v>=15?v:0};
 const fmt=v=>v.toLocaleString('pt-PT');
 function renderTiers(){
   $('tiers').innerHTML=TIERS.map((T,i)=>`<div class="sp-tier" role="radio" tabindex="0" aria-checked="${i===tier}" data-t="${i}"><span class="v">${T.v?T.v+' €':'€ ?'}</span><b>${esc(T.t)}</b><span>${esc(T.d)}</span>${!T.v&&i===tier?`<input id="cv" inputmode="decimal" placeholder="Valor em €" value="${esc(custom)}" aria-label="Outro valor em euros">`:''}</div>`).join('');
@@ -241,7 +241,7 @@ function renderPay(){
   const msg=[`Olá Pedro! Quero apoiar o laboratório de luz.`,
     a?`Contribuí com ${fmt(a)} € por MB WAY (${T.v?T.t:'valor livre'}).`:'Quero contribuir.',
     'Nome para os agradecimentos:','Email:',null].filter(Boolean).join('\n');
-  $('pay').innerHTML=`<p class="sp-sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar'}</p>`+
+  $('pay').innerHTML=`<p class="sp-sum">${a?`O teu contributo: <b>${fmt(a)} €</b>`:'Escreve o valor que queres dar, a partir de 15 €'}</p>`+
    `<div class="sp-row"><span class="l">MB WAY</span><span class="d">916 950 832</span><button type="button" class="badge" data-copy="${PAY.mbway}">Copiar</button></div>`+
    `<p style="color:var(--dim);font-size:14px;margin:6px 0 0">Revolut ou transferência bancária: pede-me os dados na mensagem.</p>`+
    `<p style="margin-top:18px">Depois de pagares, manda-me esta mensagem:</p><textarea id="pmsg" readonly>${esc(msg)}</textarea>`+
