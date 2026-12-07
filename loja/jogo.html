@@ -317,6 +317,7 @@ function finish(p){
   /* pódio: 1.º a tua carta, 2.º a finalista, 3.º a última eliminada antes da final */
   const [second,third]=st.out.slice(-2).reverse();
   st.podium=[p,second,third];
+  try{localStorage.setItem('pc-dvl','jogo '+new Date().toISOString())}catch(_){}
   try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'jogo',carta:p.L+' · '+nameOnly(p),podio:st.podium.filter(Boolean).map(o=>o.L).join(' '),modo:st.total+1+' cartas'})}).catch(()=>{})}catch(_){}
   const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
   $('steps').innerHTML=step(second,2,'quase')+step(p,1,'a tua carta')+step(third,3,'também te tocou');
@@ -378,7 +379,7 @@ function renderPrize(){
     <p>O <em>Dicionário de Luz</em> continua a ser escrito no laboratório vivo de luz do meu doutoramento, e podes fazer parte dele:</p>
     <ul style="color:var(--soft);margin:0 0 14px;padding-left:1.2em"><li>criar uma luz no laboratório, que entra no jogo e no Dicionário com o teu nome;</li><li>participar nos grupos de conversa sobre a luz;</li><li>ajudar a escolher as palavras das próximas letras.</li></ul>
     <p>É gratuito e não depende de nenhuma compra. A tua luz é tua: recebe-la em digital, nunca é vendida, e antes de começar recebes uma explicação e uma autorização simples.</p>
-    <div class="row">${links.join('')}</div></div>`;
+    <div class="row">${links.join('')}<a class="lk" href="/laboratorio-vivo-de-luz/dicionario/">Abrir o Dicionário Vivo de Luz</a></div><p style="color:var(--mute);font-size:14px;margin-top:10px">Chegaste ao fim: o Dicionário Vivo de Luz está agora aberto para ti.</p></div>`;
   renderOrder();
 }
 function renderOrder(){
