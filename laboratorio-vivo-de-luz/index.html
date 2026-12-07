@@ -62,7 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0d0c0b; --fg:#ece6dc; --dim:#9b938a; --line:#2a2724; --accent:#e0a458;
@@ -213,6 +213,11 @@
 .lab-int{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lab-int label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
 .lab-int input{accent-color:#e0a458}
+.lab-out{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;margin:26px 0 8px;max-width:820px}
+.lab-out canvas{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.lab-out h3{font-family:Fraunces,serif;font-weight:300;font-size:26px;margin-bottom:8px}
+.lab-out .lab-row{margin-top:14px}
+@media(max-width:700px){.lab-out{grid-template-columns:1fr}}
 .lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}
 </style>
@@ -264,6 +269,17 @@
 
       <div id="lab-done" hidden style="margin-top:34px">
         <p style="font-family:Fraunces,serif;font-weight:300;font-size:30px;margin-bottom:10px">Obrigado. A tua luz ficou no Laboratório.</p>
+        <div class="lab-out">
+          <canvas id="lab-card" width="1200" height="1200" role="img" aria-label="A tua carta de luz"></canvas>
+          <div>
+            <h3>A tua carta de luz</h3>
+            <p class="lab-small" style="font-size:15px">A luz que desenhaste, no mesmo desenho das cartas do Tarot de Luz, com a tua palavra. É tua: descarrega-a e partilha-a. Depois de revista, entra no <a href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">Dicionário Vivo de Luz</a>, sem o teu nome. · Your light card, yours to keep and share.</p>
+            <div class="lab-row">
+              <button type="button" class="badge lab-btn" id="lab-dl-card">Descarregar a carta · Card</button>
+              <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
+            </div>
+          </div>
+        </div>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
         <div class="lab-extra" id="lab-com">
           <h3>Queres fazer parte do laboratório?</h3>
@@ -360,7 +376,7 @@ $('lab-save').onclick=async()=>{
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
-    $('lab-save-box').hidden=true;$('lab-done').hidden=false;
+    $('lab-save-box').hidden=true;$('lab-done').hidden=false;makeCard();
     const t='Laboratório Vivo de Luz\n\nProcuraria: '+(cur.p||'—')+'\nAcrescentaria: '+(cur.a||'—')+'\nSem palavras: '+(cur.z||'—')+'\n\nA minha luz: '+cur.ppt;
     $('lab-wa').href='https://wa.me/351916950832?text='+encodeURIComponent(t);
   }catch(err){msg.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco. · Could not save, please try again.';}
@@ -371,6 +387,23 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
 
+/* a carta de luz: o mesmo desenho das cartas do Tarot (fundo escuro, letra em cima, título em itálico em baixo) */
+function cardWord(){const t=(cur.p||cur.a||'').trim()||'Luz';return t.length>28?t.slice(0,27)+'…':t}
+async function makeCard(){
+  const c=$('lab-card'),x=c.getContext('2d'),N=c.width,m=Math.round(N*.1),side=N-2*m,src=$('lab-c');
+  try{await document.fonts.load('300 60px Fraunces');await document.fonts.load('italic 300 60px Fraunces')}catch(_){}
+  x.fillStyle='#0c0b0a';x.fillRect(0,0,N,N);
+  const sw=Math.min(src.width,src.height);x.drawImage(src,(src.width-sw)/2,(src.height-sw)/2,sw,sw,m,m,side,side);
+  const w=cardWord(),gold='#c9a25a';x.fillStyle=gold;x.textAlign='center';x.textBaseline='middle';
+  x.font=`300 ${Math.round(N*.055)}px Fraunces, Georgia, serif`;x.fillText(norm(w).charAt(0).toUpperCase()||'L',N/2,m/2+2);
+  x.font=`italic 300 ${Math.round(N*.046)}px Fraunces, Georgia, serif`;x.fillText(w.charAt(0).toUpperCase()+w.slice(1),N/2,N-m/2-4);
+  x.fillStyle='rgba(201,162,90,.55)';x.font=`400 ${Math.round(N*.014)}px Inter, system-ui, sans-serif`;x.textAlign='right';
+  x.fillText('Laboratório Vivo de Luz · '+new Date().toLocaleDateString('pt-PT'),N-m,N-m*.22);
+}
+function saveCanvas(c,name,type){c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},type||'image/png',.92)}
+const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'luz';
+$('lab-dl-card').onclick=()=>saveCanvas($('lab-card'),'carta-de-luz-'+fileWord()+'.png');
+$('lab-dl-light').onclick=()=>saveCanvas($('lab-c'),'luz-'+fileWord()+'.jpg','image/jpeg');
 /* fotografia opcional: reduzida no telemóvel antes de enviar */
 let photo='';
 $('lab-photo').addEventListener('change',e=>{const file=e.target.files[0];photo='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;if(!file)return;
