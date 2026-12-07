@@ -480,7 +480,7 @@ function restartLab(){f.reset();photo='';$('lab-photo').value='';$('lab-photo-pr
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
 $('lab-restart').onclick=()=>{if(apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
-const AP={5:'<b>5 €</b> · Voltas a procurar luzes, sem limites, neste navegador.',
+const AP={5:'<b>5 €</b> · Procuras outras luzes, sem limites, e cada uma entra no Dicionário Vivo de Luz, onde podes consultar as tuas entradas.',
   15:'<b>15 €</b> · Voltas a procurar luzes sem limites, o teu nome fica nos agradecimentos do projeto e recebes por email as luzes novas do laboratório, antes de saírem.',
   30:'<b>30 € · mecenas</b> · Voltas a procurar luzes sem limites, recebes por email as luzes novas do laboratório, o teu nome fica nos créditos de mecenas (no site e nas exposições) e és convidado(a) para a comunidade do laboratório.'};
 function apUI(){$('lab-ap-info').innerHTML=AP[apV];const e=apV>=15;$('lab-ap-mail').hidden=!e;$('lab-ap-err').textContent='';
