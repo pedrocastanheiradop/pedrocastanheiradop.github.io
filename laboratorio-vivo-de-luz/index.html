@@ -287,14 +287,21 @@
           <div>
             <h3>A tua carta de luz</h3>
             <p class="lab-small" style="font-size:15px">A luz que desenhaste, no mesmo desenho das cartas do Tarot de Luz, com a tua palavra. É tua: descarrega-a e partilha-a. Depois de revista, entra no Dicionário Vivo de Luz, sem o teu nome. Agora que participaste, <a id="lab-dic" href="/laboratorio-vivo-de-luz/dicionario/" style="color:#e0a458">o dicionário está aberto para ti</a>. · Your light card, yours to keep and share.</p>
+            <div class="lab-mail">
+              <label for="lab-mail" class="lab-small" style="display:block;font-size:15px;color:var(--fg)">Queres receber a tua carta de luz por email? · Get your card by email</label>
+              <div class="lab-row" style="margin-top:8px"><input type="email" id="lab-mail" autocomplete="email" placeholder="o teu email" style="flex:1;min-width:200px;padding:12px 14px;font-size:17px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit"><button type="button" class="badge lab-btn" id="lab-mail-send">Enviar-me a carta</button></div>
+              <label class="lab-consent" style="margin-top:10px"><input type="checkbox" id="lab-mail-conv"><span>Quero também receber convites do laboratório: sessões, grupos de conversa, luzes novas. · Also send me invitations.</span></label>
+              <p class="lab-small" style="font-size:13px;margin-top:6px">O email fica guardado à parte das tuas respostas, que continuam anónimas. Podes pedir para o apagar a qualquer momento.</p>
+              <p class="lab-small" id="lab-mail-msg" role="status" style="font-size:14px;margin-top:6px"></p>
+            </div>
             <div class="lab-row">
-              <button type="button" class="badge lab-btn" id="lab-dl-card">Descarregar a carta · Card</button>
+              <button type="button" class="badge lab-btn ghost" id="lab-dl-card">Descarregar a carta · Card</button>
               <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
             </div>
           </div>
         </div>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
-        <div class="lab-extra" id="lab-com">
+        <div class="lab-extra" id="lab-com" hidden>
           <h3>Queres fazer parte do laboratório?</h3>
           <p class="lab-small" style="font-size:14px">Convites para criar uma luz no laboratório, para os grupos de conversa e para construir o Dicionário. Opcional e à parte: o contacto não fica ligado às tuas respostas. · Invitations to the lab, optional and kept apart from your answers.</p>
           <input type="text" id="lab-contact" placeholder="Email ou WhatsApp" autocomplete="email" aria-label="Email ou WhatsApp">
@@ -429,6 +436,15 @@ async function makeCard(){
 }
 function saveCanvas(c,name,type){c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},type||'image/png',.92)}
 const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'luz';
+/* a carta por email: o email vai à parte das respostas (aba Contactos) */
+$('lab-mail-send').onclick=async()=>{const m=$('lab-mail-msg'),v=$('lab-mail').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Escreve um email válido.';$('lab-mail').focus();return}
+  const btn=$('lab-mail-send');btn.disabled=true;m.textContent='A enviar…';
+  let card='';try{card=$('lab-card').toDataURL('image/jpeg',.9)}catch(_){}
+  const L=(norm(cur.p||'').replace(/[^a-z]/g,'')[0]||'').toUpperCase();
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'carta',email:v,convites:$('lab-mail-conv').checked,palavra:cardWord(),letra:L,card,hp:f.website.value})});
+    const j=await r.json();if(!j.ok)throw 0;m.textContent='Enviada. Vê a tua caixa de correio (e o spam, por via das dúvidas).'}
+  catch(_){m.textContent='Não foi possível enviar agora. Descarrega a carta aqui em baixo, ou tenta outra vez.';btn.disabled=false}};
 $('lab-dl-card').onclick=()=>saveCanvas($('lab-card'),'carta-de-luz-'+fileWord()+'.png');
 $('lab-dl-light').onclick=()=>saveCanvas($('lab-c'),'luz-'+fileWord()+'.jpg','image/jpeg');
 /* fotografia opcional: reduzida no telemóvel antes de enviar */
@@ -447,7 +463,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
 }
 </script>
 </body>
