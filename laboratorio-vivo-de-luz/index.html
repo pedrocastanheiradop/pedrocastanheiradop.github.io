@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? Qual acrescentarias? E como descreverias essa luz sem a nomear?">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: escreve a luz que queres ver. É esta? O que te faz lembrar?">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Laboratório Vivo de Luz — Pedro Castanheira">
-<meta property="og:description" content="Que palavra procurarias? Qual acrescentarias? Como descreverias essa luz sem a nomear?">
+<meta property="og:description" content="Escreve a luz que queres ver. É esta? O que te faz lembrar?">
 <meta property="og:url" content="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
 <meta property="og:image" content="https://pedrocastanheira.eu/img/dicionario-de-luz-pedro-castanheira-02.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -218,6 +218,8 @@
 .lab-out h3{font-family:Fraunces,serif;font-weight:300;font-size:26px;margin-bottom:8px}
 .lab-out .lab-row{margin-top:14px}
 @media(max-width:700px){.lab-out{grid-template-columns:1fr}}
+.lab-pick{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.lab-pick[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(224,164,88,.08)}
 .lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pc-qr{display:none}@media (min-width:900px) and (hover:hover){.pc-qr{display:flex}}
 </style>
@@ -226,17 +228,11 @@
     <p style="font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px">Laboratório Vivo de Luz</p>
 
     <form id="pc-lab" novalidate>
-      <label class="lab-q" for="procurarias">Que palavra procurarias num dicionário de luz?</label>
-      <p lang="en" class="lab-en">Which word would you look up in a dictionary of light?</p>
-      <input class="lab-in" id="procurarias" name="procurarias" autocomplete="off" maxlength="200">
-      <label class="lab-q" for="acrescentarias" style="margin-top:56px">E qual acrescentarias?</label>
-      <p lang="en" class="lab-en">And which one would you add?</p>
-      <input class="lab-in" id="acrescentarias" name="acrescentarias" autocomplete="off" maxlength="200">
-      <label class="lab-q" for="semnome" style="margin-top:56px" id="lab-q3">Agora descreve essa luz sem usar a palavra que escreveste.</label>
-      <p lang="en" class="lab-en" id="lab-q3-en">Now describe that light without using the word you wrote.</p>
-      <textarea class="lab-in" id="semnome" name="semnome" rows="3" maxlength="1000" style="resize:vertical"></textarea>
-      <p class="lab-small" style="font-size:14px;margin-top:10px">Como se a estivesses a ver: de onde vem? É quente ou fria, dura ou suave? O que ilumina e o que fica na sombra? Mexe-se? · Where does it come from, warm or cold, hard or soft, what does it touch, does it move?</p>
-      <p class="lab-small" style="font-size:14px;margin-top:6px;font-style:italic">Exemplo: «uma janela ao fim da tarde; a luz entra baixa e laranja e desenha a sombra da cadeira na parede».</p>
+      <label class="lab-q" for="escreve">Escreve a luz que queres ver.</label>
+      <p lang="en" class="lab-en">Write the light you want to see.</p>
+      <textarea class="lab-in" id="escreve" name="escreve" rows="2" maxlength="400" style="resize:vertical" autocomplete="off"></textarea>
+      <p class="lab-small" style="font-size:14px;margin-top:10px">Uma palavra ou uma frase. · One word or a sentence.</p>
+      <p class="lab-small" style="font-size:14px;margin-top:6px;font-style:italic">Por exemplo: «madrugada» · «uma janela ao fim da tarde, a luz baixa e laranja na parede».</p>
       <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
     </form>
@@ -253,6 +249,21 @@
       <p class="lab-small" style="margin-top:30px;letter-spacing:.1em;text-transform:uppercase">A tua luz em palavras · Your light in words</p>
       <div class="lab-prompt" id="lab-ppt"></div>
       <details style="margin-top:8px"><summary class="lab-small" style="cursor:pointer">English prompt</summary><div class="lab-prompt" id="lab-pen"></div></details>
+
+      <div class="lab-extra" id="lab-gap" style="border-color:#4a4239">
+        <h3>É esta?</h3>
+        <p lang="en" class="lab-small" style="font-size:14px">Is this it?</p>
+        <div class="lab-int" role="group" aria-label="É esta a luz?"><button type="button" class="lab-pick" data-esta="sim" aria-pressed="false">Sim</button><button type="button" class="lab-pick" data-esta="quase" aria-pressed="false">Quase</button><button type="button" class="lab-pick" data-esta="não" aria-pressed="false">Não</button></div>
+        <label for="lab-falta" class="lab-small" style="display:block;font-size:15px;margin-top:16px">O que falta? · What is missing?</label>
+        <textarea class="lab-in" id="lab-falta" rows="2" maxlength="600" style="resize:vertical;font-size:18px"></textarea>
+        <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-retry">Tentar outra vez com o que falta · Try again →</button></div>
+
+        <label for="lab-onde" style="display:block;font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-top:30px">O que te faz lembrar?</label>
+        <p lang="en" class="lab-small" style="font-size:14px">What does it remind you of?</p>
+        <textarea class="lab-in" id="lab-onde" rows="2" maxlength="400" style="resize:vertical;font-size:18px;margin-top:8px"></textarea>
+        <p class="lab-small" style="font-size:14px;margin-top:12px">E isso é… · And that is…</p>
+        <div class="lab-int" role="group" aria-label="E isso é"><button type="button" class="lab-pick" data-onde="um lugar real" aria-pressed="false">um lugar real</button><button type="button" class="lab-pick" data-onde="um filme, foto ou ecrã" aria-pressed="false">um filme, foto ou ecrã</button><button type="button" class="lab-pick" data-onde="nada que tenha visto" aria-pressed="false">nada que tenha visto</button></div>
+      </div>
 
       <div id="lab-save-box">
         <div class="lab-extra">
@@ -313,11 +324,13 @@
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const $=id=>document.getElementById(id);
 const f=$('pc-lab');
-let cur=null,variant=0,taught={};
+let cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
+const VERSAO='v2 · 7/12/2026 · escreve a luz / é esta? / o que te faz lembrar';
 
 try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
 
-function answers(){return{p:f.procurarias.value.trim(),a:f.acrescentarias.value.trim(),z:f.semnome.value.trim()}}
+/* v2: a pessoa escreve a luz (p); o que falta (a) afina a mesma luz */
+function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:''}}
 
 function render(){
   const {p,a,z}=answers();
@@ -355,11 +368,17 @@ $('lab-teach').addEventListener('click',e=>{const b=e.target.closest('button[dat
   t[b.dataset.k]=t[b.dataset.k]===b.dataset.v?'':b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t[b.dataset.k]));render()});
 
-f.addEventListener('submit',e=>{e.preventDefault();const {p,a,z}=answers();if(!p&&!a&&!z){f.procurarias.focus();return}
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
+  $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('.lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
   taught={};variant=0;const r=render();teachUI(r.unknown);
   $('lab-out').hidden=false;$('lab-save-box').hidden=false;$('lab-done').hidden=true;$('lab-msg').textContent='';
   $('lab-out').scrollIntoView({behavior:'smooth'})});
 $('lab-again').onclick=()=>{variant++;render()};
+$('lab-gap').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
+  const k=b.dataset.esta!=null?'esta':'onde';if(k==='esta')esta=b.dataset.esta;else onde=b.dataset.onde;
+  b.parentNode.querySelectorAll('.lab-pick').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('lab-retry').onclick=()=>{if(!$('lab-falta').value.trim()){$('lab-falta').focus();return}tentativas++;variant=0;const r=render();teachUI(r.unknown);
+  $('lab-c').scrollIntoView({behavior:'smooth',block:'center'})};
 
 $('lab-save').onclick=async()=>{
   const msg=$('lab-msg');
@@ -373,13 +392,17 @@ $('lab-save').onclick=async()=>{
   let luz='';try{luz=$('lab-c').toDataURL('image/jpeg',.88)}catch(_){}
   const photoOk=!!photo&&$('lab-photo-ok').checked;
   if(photo&&!photoOk){msg.textContent='Para enviar a fotografia, marca a autorização da fotografia (ou retira-a). · Tick the photo consent, or remove the photo.';$('lab-photo-ok').focus();btn.disabled=false;return}
-  const body=JSON.stringify({...cur,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
+  if(!esta){msg.textContent='Responde primeiro: é esta a luz? · First: is this the light?';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
+  if(!$('lab-onde').value.trim()){msg.textContent='Responde também: o que te faz lembrar? · Also: what does it remind you of?';$('lab-onde').focus();btn.disabled=false;return}
+  if(!onde){msg.textContent='Escolhe também: isso é um lugar real, um filme, foto ou ecrã, ou nada que tenhas visto? · Pick one option.';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
+  const v2={versao:VERSAO,escreve:cur.p,esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
+  const body=JSON.stringify({...cur,p:'',a:'',z:'',...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
     $('lab-save-box').hidden=true;$('lab-done').hidden=false;makeCard();
     try{localStorage.setItem('pc-dvl','lab '+new Date().toISOString())}catch(_){}
-    const t='Laboratório Vivo de Luz\n\nProcuraria: '+(cur.p||'—')+'\nAcrescentaria: '+(cur.a||'—')+'\nSem palavras: '+(cur.z||'—')+'\n\nA minha luz: '+cur.ppt;
+    const t='Laboratório Vivo de Luz\n\nA luz que escrevi: '+(cur.p||'—')+'\nÉ esta? '+esta+(cur.a?' · faltava: '+cur.a:'')+'\nFaz-me lembrar: '+$('lab-onde').value.trim()+' ('+onde+')'+'\n\nA minha luz: '+cur.ppt;
     $('lab-wa').href='https://wa.me/351916950832?text='+encodeURIComponent(t);
   }catch(err){msg.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco. · Could not save, please try again.';}
   btn.disabled=false};
@@ -389,11 +412,6 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
 
-/* a terceira pergunta cita a palavra que a pessoa escreveu */
-function q3(){const w=($('acrescentarias').value||$('procurarias').value||'').trim().slice(0,40);
-  $('lab-q3').textContent=w?`Agora descreve «${w}» sem usar essa palavra.`:'Agora descreve essa luz sem usar a palavra que escreveste.';
-  $('lab-q3-en').textContent=w?`Now describe «${w}» without using that word.`:'Now describe that light without using the word you wrote.'}
-['acrescentarias','procurarias'].forEach(id=>$(id).addEventListener('input',q3));
 /* a carta de luz: o mesmo desenho das cartas do Tarot (fundo escuro, letra em cima, título em itálico em baixo) */
 function cardWord(){const t=(cur.p||cur.a||'').trim()||'Luz';return t.length>28?t.slice(0,27)+'…':t}
 async function makeCard(){
@@ -427,7 +445,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-$('lab-restart').onclick=()=>{f.reset();q3();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
 }
 </script>
 </body>
