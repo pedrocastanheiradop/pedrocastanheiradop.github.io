@@ -311,6 +311,19 @@
           <button type="button" class="badge lab-btn ghost" id="lab-img">Guardar imagem · Save image</button>
           <button type="button" class="badge lab-btn ghost" id="lab-restart">↺ Procurar outra luz · Another light</button>
         </div>
+        <div class="lab-extra" id="lab-apoio" hidden>
+          <h3>Apoia o laboratório e volta a jogar</h3>
+          <p class="lab-small" style="font-size:15px">A primeira luz é oferta. Para procurares outra, deixa um apoio ao laboratório, a partir de 5&nbsp;€. · Support the lab and play again, from 5&nbsp;€.</p>
+          <div class="lab-row" role="group" aria-label="Valor do apoio" id="lab-ap-v">
+            <button type="button" class="lab-pick" data-v="5" aria-pressed="true">5 €</button>
+            <button type="button" class="lab-pick" data-v="15" aria-pressed="false">15 €</button>
+            <button type="button" class="lab-pick" data-v="30" aria-pressed="false">30 €</button>
+          </div>
+          <div class="lab-row" style="align-items:center;border:1px solid var(--line);padding:12px 14px;margin-top:12px;justify-content:space-between"><span class="lab-small" style="margin:0">MB WAY</span><b style="font-weight:500;font-size:20px;letter-spacing:.04em">916 950 832</b><button type="button" class="badge lab-btn ghost" id="lab-ap-cp" style="padding:6px 14px;font-size:14px">Copiar</button></div>
+          <input type="text" id="lab-ap-nome" maxlength="80" placeholder="O teu nome (opcional, para te agradecer)" aria-label="O teu nome" style="margin-top:12px">
+          <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-ap-ok">Já enviei o apoio · voltar a jogar →</button></div>
+          <p class="lab-small" style="font-size:13px;margin-top:8px">Confio em ti: o laboratório abre logo, neste navegador. O apoio não fica ligado às tuas respostas.</p>
+        </div>
       </div>
     </div>
 
@@ -373,7 +386,7 @@ $('lab-teach').addEventListener('click',e=>{const b=e.target.closest('button[dat
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t[b.dataset.k]));render()});
 
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
-  $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('.lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('#lab-gap .lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
   taught={};variant=0;const r=render();teachUI(r.unknown);
   $('lab-out').hidden=false;$('lab-save-box').hidden=false;$('lab-done').hidden=true;$('lab-msg').textContent='';
   $('lab-out').scrollIntoView({behavior:'smooth'})});
@@ -459,7 +472,16 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-$('lab-restart').onclick=()=>{f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});f.procurarias.focus()};
+function restartLab(){f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
+/* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
+const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
+let apV=5;
+$('lab-restart').onclick=()=>{if(apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
+$('lab-ap-v').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;apV=+b.dataset.v;$('lab-ap-v').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('lab-ap-cp').onclick=()=>{try{navigator.clipboard.writeText('916950832')}catch(_){}$('lab-ap-cp').textContent='Copiado'};
+$('lab-ap-ok').onclick=()=>{try{localStorage.setItem('pc-lvl-apoio',apV+' € · '+new Date().toISOString())}catch(_){}
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'apoio-lab',valor:apV,nome:$('lab-ap-nome').value.trim(),hp:f.website.value})}).catch(()=>{});
+  restartLab()};
 }
 </script>
 </body>
