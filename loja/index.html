@@ -152,7 +152,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   <div class="wrap">
     <h2>O Outro Mundo</h2>
     <p class="sub">Vinte e seis fotografias de outra série, em Dibond e assinadas. Toca nas que queres e escreve-me: o preço depende do tamanho e é feito por encomenda.</p>
-    <div class="spec"><span><b>Dibond</b> assinado, 40 cm no lado maior, na proporção original</span><span><b>Preço</b> a combinar</span><span><b>Entrega</b> 1 a 2 semanas</span></div>
+    <div class="spec"><span><b>Dibond</b> assinado, 40 cm no lado maior, na proporção original</span><span><b>Preço</b> 180 € cada</span><span><b>Entrega</b> 1 a 2 semanas</span></div>
     <div class="omgrid" id="omgrid"></div>
     <div class="cta" style="margin-top:20px"><a class="btn" href="#encomendar">Encomendar as escolhidas</a><span class="note" id="omSel"></span></div>
   </div>
@@ -258,7 +258,7 @@ const DIM={1:[3840,3840],2:[3840,2560],3:[8831,5674],5:[2369,3656],8:[5728,3222]
 const cm=(n,L)=>{const[w,h]=DIM[n];const s=L/Math.max(w,h);return `${Math.round(w*s)}×${Math.round(h*s)} cm`};
 const SIZES={p:{name:"20 cm",f:1},m:{name:"30 cm",f:2},g:{name:"40 cm",f:3}};
 const omPrice=(k,f)=>f*(Math.floor(k/3)*150+[0,60,110][k%3]);
-PACKS.push({id:"om",name:"O Outro Mundo",price:90,items:[],ship:true,hidden:true});
+PACKS.push({id:"om",name:"O Outro Mundo",price:180,items:[],ship:true,hidden:true});
 const st={pack:"foto",photo:1,oms:new Set(),dl:[1]};
 const $=s=>document.querySelector(s);
 const euro=v=>v+" €";
@@ -272,15 +272,15 @@ $("#omgrid").innerHTML=OM.map(n=>`<button class="omt" type="button" data-om="${n
 const shipSel=$("#ship");
 function render(){
  const p=PACKS.find(x=>x.id===st.pack);
- const isOM=p.id==="om"; const omList=[...st.oms].sort((a,b)=>a-b); if(isOM)p.price=0;
+ const isOM=p.id==="om"; const omList=[...st.oms].sort((a,b)=>a-b); if(isOM)p.price=omList.length*180;
  document.querySelectorAll(".omt").forEach(b=>b.setAttribute("aria-pressed",isOM&&st.oms.has(+b.dataset.om)));
- $("#omSel").textContent=isOM&&omList.length?`${omList.length} escolhida${omList.length>1?"s":""} · preço a combinar`:"";
+ $("#omSel").textContent=isOM&&omList.length?`${omList.length} escolhida${omList.length>1?"s":""} · ${euro(p.price)}`:"";
  document.querySelectorAll(".pk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.pack));
  const isMulti=!!p.multi; if(isMulti&&!p.fixed)p.price=dlPrice(st.dl.length);
  document.querySelectorAll(".tile").forEach(b=>{const n=+b.dataset.n;b.setAttribute("aria-pressed",isMulti?st.dl.includes(n):(!!p.photo&&n===st.photo))});
  $("#dlSel").textContent=isMulti&&st.dl.length?`${p.max?st.dl.length+" de "+p.max:st.dl.length} escolhida${st.dl.length>1?"s":""} · ${euro(p.price)}${st.dl.length>1&&st.dl.every(n=>LET[n])?" · palavra: "+st.dl.map(n=>LET[n]).join(""):""}${st.dl.length%2?" · escolhe mais uma: é oferta":""}`:"";
- $("#oPack").textContent=p.name+(isOM?` (${omList.length} em Dibond)`:"")+(isMulti?` (${p.max?st.dl.length+" de "+p.max:st.dl.length} em Dibond)`:"")+" · "+(isOM?"a combinar":euro(p.price));
- const isD=!!p.photo||isMulti;
+ $("#oPack").textContent=p.name+(isOM?` (${omList.length} em Dibond)`:"")+(isMulti?` (${p.max?st.dl.length+" de "+p.max:st.dl.length} em Dibond)`:"")+" · "+euro(p.price);
+ const isD=!!p.photo||isMulti||isOM;
  $("#oPhotoRow").style.display=(isD||isOM)?"":"none";
  if(p.photo)$("#oPhoto").innerHTML=`<img src="img/${nn(st.photo)}.jpg" alt=""><span>${lab(st.photo)}</span>`;
  if(isMulti&&!st.dl.length)$("#oPhoto").innerHTML="<span>Escolhe pelo menos uma fotografia</span>";
@@ -293,18 +293,18 @@ function render(){
  const s=opts.find(x=>x.id===shipSel.value);
  const tbd=s.fee===null||(isD&&s.noDibond);
  const tot=p.price+(tbd?0:s.fee);
- $("#oTotal").textContent=isOM?"a combinar":euro(tot)+(tbd?" + portes":"")+(isMulti&&st.dl.length>1?` (${st.dl.length} fotografias, ${Math.floor(st.dl.length/2)} de oferta)`:"");
+ $("#oTotal").textContent=euro(tot)+(tbd?" + portes":"")+(isMulti&&st.dl.length>1?` (${st.dl.length} fotografias, ${Math.floor(st.dl.length/2)} de oferta)`:"");
  const pays=[CFG.mbway&&`MB WAY ${CFG.mbway}`,CFG.revolut&&`Revolut ${CFG.revolut}`,CFG.iban&&`transferência para ${CFG.iban}`].filter(Boolean);
  $("#oPay").textContent=pays.length?"Pagamento: "+pays.join(" · "):"Pagamento por MB WAY, Revolut ou transferência bancária. Os dados seguem na resposta à tua mensagem.";
  const gift=$("#gift").value==="1";
  $("#msg").value=[
   "Olá! Quero encomendar do Dicionário de Luz 💛","",
-  isOM?"O Outro Mundo: preço a combinar":`${p.name}: ${euro(p.price)}${st.dl.length>1?` (${st.dl.length}, ${Math.floor(st.dl.length/2)} de oferta)`:""}`,
+  isOM?`O Outro Mundo: ${euro(p.price)} (${omList.length} × 180 €)`:`${p.name}: ${euro(p.price)}${st.dl.length>1?` (${st.dl.length}, ${Math.floor(st.dl.length/2)} de oferta)`:""}`,
   p.photo?`Fotografia em Dibond 40×40: ${lab(st.photo)}`:null,
   isMulti?`Fotografias em Dibond 40×40 (por esta ordem): ${st.dl.map(lab).join(", ")}`:null,
   isOM?`O Outro Mundo, Dibond: ${omList.map(n=>`OM ${n} (${cm(n,40)})`).join(", ")}`:null,
   `Entrega: ${s.name}`,
-  isOM?"Total: a combinar":`Total: ${euro(tot)}${tbd?" + portes a combinar":""}`,
+  `Total: ${euro(tot)}${tbd?" + portes a combinar":""}`,
   gift?"É para oferecer: a dedicatória é para ______":null,"",
   $("#payw").value==="MB WAY"?"Pagamento: MB WAY para o 916 950 832":`Pagamento: ${$("#payw").value}. Envia-me os dados, por favor.`,"Nome:","Contacto:",p.ship&&s.id!=="mao"?"Morada:":null
  ].filter(x=>x!==null).join("\n");
