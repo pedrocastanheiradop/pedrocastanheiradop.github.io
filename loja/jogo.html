@@ -204,7 +204,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div class="prize" id="prize">
     <h3>Os teus prémios</h3>
-    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 150 €. Jogar baixa o preço: o teu pódio a 50 € cada e, levando as 3, a tua carta é oferta.</p>
+    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 150 €. Jogar baixa o preço: o teu pódio a 100 € cada e, levando as 3, a tua carta é oferta.</p>
     <ol class="ladder" id="ladder"></ol>
     <h4>Escolhe as tuas fotografias</h4>
     <div id="order"></div>
@@ -259,8 +259,8 @@ const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
 /* contagem anónima de jogos: a mesma folha do Laboratório Vivo de Luz */
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'351916950832',email:'castanheira.cine@gmail.com',instagram:''};
-/* Preços de cada fotografia em Dibond 40×40: 150 € sem jogar; pódio 50 €; a carta do 1.º lugar é oferta na compra de outra; Tarot online sem limites: 100 €. */
-const PRICE={full:150,pod:50,ilim:100};
+/* Preços de cada fotografia em Dibond 40×40: 150 € sem jogar; pódio 100 € (mínimo); a carta do 1.º lugar é oferta na compra de 3; Tarot online sem limites: 100 €. */
+const PRICE={full:150,pod:100,ilim:100};
 /* quem apoiou o Tarot online (jogo sem limites) tem o preço prémio em qualquer fotografia */
 const ilim=()=>{try{return !!localStorage.getItem('pc-tdl-apoio')}catch(_){return false}};
 /* Valores de apoio e o que cada um recebe. v:0 é "outro valor". */
@@ -399,7 +399,7 @@ function renderOrder(){
   const hint=gift?'':pick.includes(f1)?`; junta mais ${3-pick.length} e a tua carta fica de oferta`:'; leva 3 com a tua carta, '+f1+', e ela fica de oferta';
   $('order').innerHTML=`<div class="chips">${shown.map(chip).join('')}<select id="oth" aria-label="Juntar outra fotografia"><option value="">+ outra fotografia</option>${rest.map(o=>`<option value="${o.L}">n.º ${o.n} · ${o.L} · ${esc(nameOnly(o))}</option>`).join('')}</select></div>`+
    (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €${gift?'; a tua carta é oferta':''}${hint})</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
-     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar. A tua carta é oferta na compra de 3 fotografias (por exemplo, o teu pódio: 3 por 100 €).</p></div>`
+     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar. A tua carta é oferta na compra de 3 fotografias (por exemplo, o teu pódio: 3 por 200 €).</p></div>`
     :`<p style="color:var(--mute)">Toca numa fotografia para a escolher.</p>`);
 }
 $('prize').addEventListener('click',e=>{
