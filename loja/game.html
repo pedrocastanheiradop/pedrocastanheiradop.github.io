@@ -111,6 +111,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .read .txt{font-size:20px;color:var(--soft);margin:0 0 22px;max-width:44ch}
 .also{display:flex;gap:10px;margin:0 0 24px;align-items:center;color:var(--mute);font-size:16px;flex-wrap:wrap}
 .also img{width:52px;height:52px;object-fit:cover;border:1px solid var(--line)}
+.mailc{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.mailc p{margin:0 0 10px;color:var(--soft)}.mailc input[type=email]{font:20px "EB Garamond",serif;flex:1;min-width:200px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;min-height:46px}.mailc label{display:flex;gap:8px;align-items:flex-start;color:var(--soft);font-size:16px;margin-top:10px;cursor:pointer}.mailc .nt{color:var(--mute);font-size:14px;margin-top:8px}
 .cta{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
 .cta p{margin:0 0 12px;color:var(--soft);max-width:46ch}
 .cta .mail{color:var(--mute);font-size:15px;margin-top:10px}
@@ -195,6 +196,13 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <h2 id="cTitle"></h2>
     <p class="txt" id="cText"></p>
     <div class="row"><button class="solid" id="share" type="button">Copy my result</button><button id="again" type="button">Play again</button><span id="copied" role="status"></span></div>
+    <div class="mailc" id="mailc">
+      <p>Would you like your card in high resolution, by email?</p>
+      <div class="row"><input type="email" id="mEm" autocomplete="email" placeholder="your email" aria-label="your email"><button class="solid" id="mSend" type="button">Send me the card</button></div>
+      <label><input type="checkbox" id="mConv"><span>I would also like news of the Tarot de Luz and invitations from the lab.</span></label>
+      <p class="ok" id="mMsg" role="status" style="margin-top:8px"></p>
+      <p class="nt">Your email is kept apart and used only for this. If you leave none, you stay anonymous.</p>
+    </div>
     <div class="cta">
       <p>This card was born from an artistic research project on light. If it spoke to you, you can give it back a little light.</p>
       <div class="row"><a class="lk solid" href="#prize">See your prizes</a><a class="lk" href="tarot-online-en.html">Do a reading</a><a class="lk" href="index.html#tarot">Reserve the Tarot de Luz deck</a><a class="lk" href="#sup">Support the lab</a></div>
@@ -325,12 +333,25 @@ function finish(p){
   try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'jogo',carta:p.L+' · '+nameOnly(p),podio:st.podium.filter(Boolean).map(o=>o.L).join(' '),modo:st.total+1+' cartas'})}).catch(()=>{})}catch(_){}
   const step=(o,k,lab)=>o?`<div class="st p${k}"><img src="${o.photo}" alt=""><span class="nm">${esc(o.L)} · ${esc(nameOnly(o))}<br><small>${lab}</small></span><div class="blk">${k}</div></div>`:'<div></div>';
   $('steps').innerHTML=step(second,2,'almost')+step(p,1,'your card')+step(third,3,'also touched you');
+  $('mMsg').textContent='';$('mSend').disabled=false;
   pick=[p.L];renderPrize();
   tier=0;custom='';renderSup();
   show(2);
   const go=()=>{$('flip').classList.add('on');setTimeout(()=>$('s2').classList.add('shown'),700)};
   if($('cImg').complete)setTimeout(go,500);else{$('cImg').onload=()=>setTimeout(go,300)}
 }
+/* ---------- a carta em alta resolução, por email (opcional; o email vai à parte, aba Contactos) ---------- */
+$('mSend').addEventListener('click',async()=>{
+  const p=st&&st.result,m=$('mMsg'),em=$('mEm').value.trim();if(!p)return;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please type a valid email.';$('mEm').focus();return}
+  $('mSend').disabled=true;m.textContent='Sending…';
+  try{
+    const blob=await fetch('tarot/hd/'+p.L+'.jpg').then(r=>{if(!r.ok)throw 0;return r.blob()});
+    const card=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'carta-jogo',lang:'en',email:em,convites:$('mConv').checked,letra:p.L,nome:p.name,texto:p.text,podio:(st.podium||[]).filter(Boolean).map(o=>o.L).join(' '),card})});
+    const j=await r.json();if(!j.ok)throw 0;m.textContent='Sent! Check your inbox (and spam, just in case).';
+  }catch(_){m.textContent='It could not be sent right now. Please try again in a moment.';$('mSend').disabled=false}
+});
 /* ---------- apoio ao laboratório ---------- */
 let tier=0,custom='';
 const amount=()=>{if(TIERS[tier].v)return TIERS[tier].v;const v=Math.round((parseFloat(String(custom).replace(',','.'))||0)*100)/100;return v>=15?v:0};
