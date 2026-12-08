@@ -281,6 +281,8 @@
       <p class="lab-small" style="margin-top:30px;letter-spacing:.1em;text-transform:uppercase">A tua luz em palavras · Your light in words</p>
       <div class="lab-prompt" id="lab-ppt"></div>
       <details style="margin-top:8px"><summary class="lab-small" style="cursor:pointer">English prompt</summary><div class="lab-prompt" id="lab-pen"></div></details>
+      <p class="lab-small" style="font-size:14px;margin-top:10px">Este é o prompt da tua luz. Copia-o e reproduz a tua luz num gerador de imagens à tua escolha (o inglês costuma funcionar melhor). · This is your light's prompt: copy it to recreate your light in any image generator.</p>
+      <div class="lab-row" style="margin-top:6px"><button type="button" class="badge lab-btn ghost" id="lab-cp-pt">Copiar o prompt</button><button type="button" class="badge lab-btn ghost" id="lab-cp-en">Copy the English prompt</button><span class="lab-small" id="lab-cp-msg" role="status" style="font-size:14px"></span></div>
 
       <div id="lab-save-box">
         <!-- fotografia opcional: desligada por agora (fica pronta para usar mais tarde: tirar o "hidden") -->
@@ -469,6 +471,8 @@ async function makeCard(){
 }
 function saveCanvas(c,name,type){c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},type||'image/png',.92)}
 const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'luz';
+/* copiar o prompt da luz, para a pessoa a reproduzir noutro sítio */
+[['lab-cp-pt','lab-ppt','Copiado.'],['lab-cp-en','lab-pen','Copied.']].forEach(([b,src,ok])=>{$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(src).textContent);$('lab-cp-msg').textContent=ok}catch(_){$('lab-cp-msg').textContent='Seleciona o texto e copia.'}}});
 /* consultar o dicionário de luz (a pergunta da 1.ª versão: «que palavra procurarias num dicionário de luz?») */
 {const AC={'manha':'manhã','meio-dia':'meio-dia','crepusculo':'crepúsculo','relampago':'relâmpago','neon':'néon','ecra':'ecrã','agua':'água','tremula':'trémula','grao':'grão','fluorescente':'fluorescente'};
  const head=e=>AC[e.k[0]]||e.k[0],list=L.map(e=>({w:head(e),e})).sort((a,b)=>a.w.localeCompare(b.w,'pt'));
