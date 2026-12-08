@@ -199,7 +199,6 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <div class="mailc" id="mailc">
       <p>Would you like your card in high resolution, by email?</p>
       <div class="row"><input type="email" id="mEm" autocomplete="email" placeholder="your email" aria-label="your email"><button class="solid" id="mSend" type="button">Send me the card</button></div>
-      <label><input type="checkbox" id="mConv"><span>I would also like news of the Tarot de Luz and invitations from the lab.</span></label>
       <p class="ok" id="mMsg" role="status" style="margin-top:8px"></p>
       <p class="nt">Your email is kept apart and used only for this. If you leave none, you stay anonymous.</p>
     </div>
@@ -348,7 +347,7 @@ $('mSend').addEventListener('click',async()=>{
   try{
     const blob=await fetch('tarot/hd/'+p.L+'.jpg').then(r=>{if(!r.ok)throw 0;return r.blob()});
     const card=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'carta-jogo',lang:'en',email:em,convites:$('mConv').checked,letra:p.L,nome:p.name,texto:p.text,podio:(st.podium||[]).filter(Boolean).map(o=>o.L).join(' '),card})});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'carta-jogo',lang:'en',email:em,convites:false,letra:p.L,nome:p.name,texto:p.text,podio:(st.podium||[]).filter(Boolean).map(o=>o.L).join(' '),card})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Sent! Check your inbox (and spam, just in case).';
   }catch(_){m.textContent='It could not be sent right now. Please try again in a moment.';$('mSend').disabled=false}
 });
