@@ -190,6 +190,18 @@
 .lab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .lab-chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
 .lab-chips span.new{color:var(--dim);border-style:dashed}
+.lab-dic{margin-top:18px}
+.lab-dic-open{all:unset;cursor:pointer;display:block;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:20px;color:var(--fg)}
+.lab-dic-open span{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:var(--accent);margin-top:4px}
+.lab-dic-open:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#lab-dic-box{margin-top:12px;border:1px solid var(--line);background:#151311;padding:14px 16px}
+#lab-dic-q{width:100%;padding:10px 12px;font:16px Inter,sans-serif;background:#1a1816;border:1px solid var(--line);color:var(--fg)}
+.lab-dic-list{list-style:none;margin:10px 0;padding:0;max-height:320px;overflow:auto}
+.lab-dic-list li{border-top:1px solid var(--line)}
+.lab-dic-list button{all:unset;cursor:pointer;display:block;width:100%;padding:9px 2px}
+.lab-dic-list button:hover b,.lab-dic-list button:focus-visible b{color:var(--accent)}
+.lab-dic-list b{font-family:Fraunces,serif;font-weight:400;font-size:18px}
+.lab-dic-list i{display:block;font-size:14px;color:var(--dim);margin-top:2px}
 .lab-teach{margin-top:28px;padding:20px 22px;border:1px dashed #4a4239;background:#151311}
 .lab-teach h3{font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-bottom:4px}
 .lab-teach .g{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
@@ -229,6 +241,15 @@
       <textarea class="lab-in" id="escreve" name="escreve" rows="2" maxlength="400" style="resize:vertical" autocomplete="off"></textarea>
       <p class="lab-small" style="font-size:14px;margin-top:10px">Uma palavra ou uma frase. · One word or a sentence.</p>
       <p class="lab-small" style="font-size:14px;margin-top:6px;font-style:italic">Por exemplo: «madrugada» · «uma janela ao fim da tarde, a luz baixa e laranja na parede».</p>
+      <div class="lab-dic">
+        <button type="button" class="lab-dic-open" id="lab-dic-open" aria-expanded="false" aria-controls="lab-dic-box">Que palavra procurarias num dicionário de luz? <span>Consultar o dicionário · Look it up →</span></button>
+        <div id="lab-dic-box" hidden>
+          <input type="search" id="lab-dic-q" placeholder="Procura uma palavra: nevoeiro, vela, néon… · Search a word" aria-label="Procurar no dicionário de luz" autocomplete="off">
+          <p class="lab-small" id="lab-dic-n" style="font-size:13px;margin:8px 0 0"></p>
+          <ol class="lab-dic-list" id="lab-dic-list"></ol>
+          <p class="lab-small" style="font-size:13px">Toca numa entrada para a escrever acima. Se a tua palavra não estiver aqui, escreve-a na mesma: o laboratório aprende-a contigo. · Tap an entry to use it. If your word is missing, write it anyway.</p>
+        </div>
+      </div>
       <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
     </form>
@@ -448,6 +469,16 @@ async function makeCard(){
 }
 function saveCanvas(c,name,type){c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},type||'image/png',.92)}
 const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'luz';
+/* consultar o dicionário de luz (a pergunta da 1.ª versão: «que palavra procurarias num dicionário de luz?») */
+{const AC={'manha':'manhã','meio-dia':'meio-dia','crepusculo':'crepúsculo','relampago':'relâmpago','neon':'néon','ecra':'ecrã','agua':'água','tremula':'trémula','grao':'grão','fluorescente':'fluorescente'};
+ const head=e=>AC[e.k[0]]||e.k[0],list=L.map(e=>({w:head(e),e})).sort((a,b)=>a.w.localeCompare(b.w,'pt'));
+ const show=q=>{const n=norm(q.trim());const r=n?list.filter(o=>o.e.k.some(k=>norm(k).includes(n))||norm(o.e.pt).includes(n)):list;
+   $('lab-dic-n').textContent=n?(r.length?r.length+' entrada'+(r.length>1?'s':''):'Ainda não está no dicionário: escreve-a na mesma.'):list.length+' entradas, de A a Z.';
+   $('lab-dic-list').innerHTML=r.map(o=>'<li><button type="button" data-w="'+esc(o.w)+'"><b>'+esc(o.w)+'</b><i>'+esc(o.e.pt)+' · '+esc(o.e.en)+'</i></button></li>').join('')};
+ $('lab-dic-open').onclick=()=>{const b=$('lab-dic-box'),o=b.hidden;b.hidden=!o;$('lab-dic-open').setAttribute('aria-expanded',String(o));if(o){show($('lab-dic-q').value);$('lab-dic-q').focus()}};
+ $('lab-dic-q').addEventListener('input',e=>show(e.target.value));
+ $('lab-dic-list').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;const t=f.escreve;t.value=t.value.trim()?t.value.trim()+', '+b.dataset.w:b.dataset.w;t.focus();t.scrollIntoView({behavior:'smooth',block:'center'})});
+}
 /* a carta por email: o email vai à parte das respostas (aba Contactos) */
 $('lab-mail-send').onclick=async()=>{const m=$('lab-mail-msg'),v=$('lab-mail').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Escreve um email válido.';$('lab-mail').focus();return}
