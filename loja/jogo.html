@@ -158,7 +158,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .reveal.shown .prize{opacity:1}
 .prize h3{font-weight:400;font-size:clamp(32px,4vw,44px);margin:0 0 10px}
 .prize h4{font-weight:400;font-style:italic;font-size:24px;margin:26px 0 10px}
-.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ladder li{border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:6px}
 .ladder .v{font-size:34px;line-height:1;color:var(--mute)}
 .ladder b{font-weight:500;font-size:18px}
@@ -204,7 +204,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div class="prize" id="prize">
     <h3>Os teus prémios</h3>
-    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 150 €. Jogar baixa o preço: o teu pódio a 100 € cada e, levando as 3, a tua carta é oferta.</p>
+    <p class="lead2">Cada fotografia do <em>Dicionário de Luz</em> em Dibond 40×40, assinada e numerada, vale 150 €. Jogar baixa o preço: as fotografias do teu pódio a 100 € cada.</p>
     <ol class="ladder" id="ladder"></ol>
     <h4>Escolhe as tuas fotografias</h4>
     <div id="order"></div>
@@ -259,7 +259,7 @@ const nameOnly=p=>p.name.replace(/^[IVXL]+ · /,'');
 /* contagem anónima de jogos: a mesma folha do Laboratório Vivo de Luz */
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const PAY={mbway:'916950832',revolut:'',iban:'',titular:'Pedro Castanheira',whatsapp:'351916950832',email:'castanheira.cine@gmail.com',instagram:''};
-/* Preços de cada fotografia em Dibond 40×40: 150 € sem jogar; pódio 100 € (mínimo); a carta do 1.º lugar é oferta na compra de 3; Tarot online sem limites: 100 €. */
+/* Preços de cada fotografia em Dibond 40×40: 150 € sem jogar; pódio 100 € (mínimo); Tarot online sem limites: 100 €. */
 const PRICE={full:150,pod:100,ilim:100};
 /* quem apoiou o Tarot online (jogo sem limites) tem o preço prémio em qualquer fotografia */
 const ilim=()=>{try{return !!localStorage.getItem('pc-tdl-apoio')}catch(_){return false}};
@@ -369,8 +369,7 @@ const byL=L=>DECK.find(o=>o.L===L);
 function renderPrize(){
   const steps=[['Sem jogar',PRICE.full,'qualquer fotografia'],
     ['Jogo sem limites',PRICE.ilim,ilim()?'qualquer fotografia: apoiaste o Tarot online':'qualquer fotografia, para quem <a href="tarot-online.html">joga o Tarot online sem limites</a> (a partir de 15 €, com o livreto)'],
-    ['O teu pódio',PRICE.pod,'cada uma das 3 fotografias do teu pódio'],
-    ['A tua carta','oferta','a fotografia do 1.º lugar, na compra de 3']];
+    ['O teu pódio',PRICE.pod,'cada uma das 3 fotografias do teu pódio']];
   const on=ilim(),cls=i=>i===0?'done was':i===1?(on?'done cur':''):'done cur';
   $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${cls(i)}"><span class="v">${typeof v==='number'?v+' €':v}</span><b>${t}</b><span>${d}</span></li>`).join('');
   const p=st.result;
@@ -390,16 +389,16 @@ function renderOrder(){
   const p=st.result,pod=podL(),shown=[...pod,...pick.filter(L=>!pod.includes(L))];
   const chip=L=>{const o=byL(L);return `<button type="button" class="ch" data-l="${L}" aria-pressed="${pick.includes(L)}"><img src="${o.photo}" alt=""><span>n.º ${o.n} · ${L}<small>${priceOf(L)} €${pod.includes(L)?' · pódio':''}</small></span></button>`};
   const rest=DECK.filter(o=>!shown.includes(o.L)).sort((a,b)=>a.n-b.n);
-  const f1=firstL(),gift=pick.length>=3&&pick.includes(f1),total=pick.reduce((t,L)=>t+(gift&&L===f1?0:priceOf(L)),0);
+  const total=pick.reduce((t,L)=>t+priceOf(L),0);
   const ref=`LUZ-${pod.join('')}-JOGO`;
-  const lines=pick.map(L=>{const o=byL(L);return `· n.º ${o.n} (${L} · ${nameOnly(o)})${': '+(gift&&L===f1?'oferta (a tua carta)':priceOf(L)+' €')}`});
+  const lines=pick.map(L=>{const o=byL(L);return `· n.º ${o.n} (${L} · ${nameOnly(o)})${': '+priceOf(L)+' €'}`});
   const msg=[`Olá Pedro! Joguei o Tarot de Luz. A minha carta é ${p.L} · ${nameOnly(p)}, pódio ${pod.join(', ')}.`,
     'Quero em Dibond 40×40:',...lines,`Total: ${fmt(total)} €`,`Código: ${ref}`,
     'Pagamento: MB WAY (ou Revolut, cartão ou transferência: envia-me os dados)','Nome:','Email:','Entrega: em mão em Lisboa / morada para envio:'].filter(Boolean).join('\n');
-  const hint=gift?'':pick.includes(f1)?`; junta mais ${3-pick.length} e a tua carta fica de oferta`:'; leva 3 com a tua carta, '+f1+', e ela fica de oferta';
+  const hint='';
   $('order').innerHTML=`<div class="chips">${shown.map(chip).join('')}<select id="oth" aria-label="Juntar outra fotografia"><option value="">+ outra fotografia</option>${rest.map(o=>`<option value="${o.L}">n.º ${o.n} · ${o.L} · ${esc(nameOnly(o))}</option>`).join('')}</select></div>`+
-   (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €${gift?'; a tua carta é oferta':''}${hint})</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
-     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar. A tua carta é oferta na compra de 3 fotografias (por exemplo, o teu pódio: 3 por 200 €).</p></div>`
+   (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'fotografias':'fotografia'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(em vez de ${fmt(pick.length*PRICE.full)} €${hint})</span> · código <b>${ref}</b></p>`+payBlock(msg,'Encomenda Dibond · '+ref,'o')+
+     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Entrega em mão em Lisboa; para o resto do país, por transportadora, com portes a combinar.</p></div>`
     :`<p style="color:var(--mute)">Toca numa fotografia para a escolher.</p>`);
 }
 $('prize').addEventListener('click',e=>{
