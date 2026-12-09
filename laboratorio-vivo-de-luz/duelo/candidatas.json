@@ -1,0 +1,187 @@
+{
+ "nota": "Candidatas aos duelos do Tarot de Luz. origem: autor | publico | leitor | coescritor | curador | mecenas. 'carta' = letra que a imagem ocupa hoje (vazio se ainda nenhuma). Para juntar uma desafiante a uma letra, acrescentar 'letras':['S',...]; sem 'letras' a imagem pode disputar qualquer letra.",
+ "candidatas": [
+  {
+   "id": "ddl-A",
+   "src": "/loja/tarot/f/A.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "A"
+  },
+  {
+   "id": "ddl-B",
+   "src": "/loja/tarot/f/B.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "B"
+  },
+  {
+   "id": "ddl-C",
+   "src": "/loja/tarot/f/C.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "C"
+  },
+  {
+   "id": "ddl-D",
+   "src": "/loja/tarot/f/D.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "D"
+  },
+  {
+   "id": "ddl-E",
+   "src": "/loja/tarot/f/E.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "E"
+  },
+  {
+   "id": "ddl-F",
+   "src": "/loja/tarot/f/F.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "F"
+  },
+  {
+   "id": "ddl-G",
+   "src": "/loja/tarot/f/G.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "G"
+  },
+  {
+   "id": "ddl-H",
+   "src": "/loja/tarot/f/H.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "H"
+  },
+  {
+   "id": "ddl-I",
+   "src": "/loja/tarot/f/I.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "I"
+  },
+  {
+   "id": "ddl-J",
+   "src": "/loja/tarot/f/J.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "J"
+  },
+  {
+   "id": "ddl-K",
+   "src": "/loja/tarot/f/K.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "K"
+  },
+  {
+   "id": "ddl-L",
+   "src": "/loja/tarot/f/L.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "L"
+  },
+  {
+   "id": "ddl-M",
+   "src": "/loja/tarot/f/M.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "M"
+  },
+  {
+   "id": "ddl-N",
+   "src": "/loja/tarot/f/N.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "N"
+  },
+  {
+   "id": "ddl-O",
+   "src": "/loja/tarot/f/O.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "O"
+  },
+  {
+   "id": "ddl-P",
+   "src": "/loja/tarot/f/P.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "P"
+  },
+  {
+   "id": "ddl-Q",
+   "src": "/loja/tarot/f/Q.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "Q"
+  },
+  {
+   "id": "ddl-R",
+   "src": "/loja/tarot/f/R.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "R"
+  },
+  {
+   "id": "ddl-S",
+   "src": "/loja/tarot/f/S.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "S"
+  },
+  {
+   "id": "ddl-T",
+   "src": "/loja/tarot/f/T.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "T"
+  },
+  {
+   "id": "ddl-U",
+   "src": "/loja/tarot/f/U.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "U"
+  },
+  {
+   "id": "ddl-V",
+   "src": "/loja/tarot/f/V.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "V"
+  },
+  {
+   "id": "ddl-W",
+   "src": "/loja/tarot/f/W.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "W"
+  },
+  {
+   "id": "ddl-X",
+   "src": "/loja/tarot/f/X.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "X"
+  },
+  {
+   "id": "ddl-Y",
+   "src": "/loja/tarot/f/Y.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "Y"
+  },
+  {
+   "id": "ddl-Z",
+   "src": "/loja/tarot/f/Z.jpg",
+   "autor": "Pedro Castanheira",
+   "origem": "autor",
+   "carta": "Z"
+  }
+ ]
+}

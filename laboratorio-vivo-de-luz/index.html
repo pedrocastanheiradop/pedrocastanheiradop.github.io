@@ -206,6 +206,12 @@
 .lab-small{font-size:13px;color:var(--dim)}
 .lab-consent{display:flex;gap:12px;align-items:flex-start;margin-top:34px;font-size:15px;line-height:1.5;cursor:pointer;max-width:640px}
 .lab-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#e0a458}
+.lab-du-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.lab-du-c{padding:0;border:1px solid var(--line);background:#000;cursor:pointer;aspect-ratio:1;overflow:hidden;transition:transform .2s,opacity .3s,border-color .2s}
+.lab-du-c{display:block;width:100%;position:relative}.lab-du-c img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;display:block}
+.lab-du-c:hover,.lab-du-c:focus-visible{border-color:var(--accent);transform:scale(1.01)}
+.lab-du-c.win{border-color:var(--accent);outline:2px solid var(--accent)}.lab-du-c.lose{opacity:.3}
+.lab-du-c:disabled{cursor:default}
 .lab-extra{margin-top:34px;padding:20px 22px;border:1px solid var(--line);background:#151311;max-width:680px}
 .lab-extra h3{font-family:Fraunces,serif;font-weight:300;font-size:24px;margin-bottom:4px}
 .lab-extra input[type=file]{margin-top:12px;color:var(--dim);font:inherit;font-size:14px;max-width:100%}
@@ -317,6 +323,15 @@
               <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
             </div>
           </div>
+        </div>
+        <div class="lab-extra lab-duelo" id="lab-duelo" hidden>
+          <p class="lab-small" style="letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-size:12px">Tarot de Luz · duelo</p>
+          <h3 id="lab-du-q">Qual destas é a luz do <b>S</b>?</h3>
+          <p class="lab-small" id="lab-du-sub" style="font-size:14px">O baralho do Tarot de Luz está a ser escolhido por quem passa no laboratório. Toca na fotografia que, para ti, é esta letra. · Tap the photograph that, for you, is this letter.</p>
+          <div class="lab-du-pair"><button type="button" class="lab-du-c" id="lab-du-a"><img alt=""></button><button type="button" class="lab-du-c" id="lab-du-b"><img alt=""></button></div>
+          <p class="lab-small" id="lab-du-msg" role="status" style="font-size:14px;margin-top:10px"></p>
+          <div class="lab-row" id="lab-du-more" style="display:none"><button type="button" class="badge lab-btn ghost" id="lab-du-next">Outro duelo · Another duel</button></div>
+          <p class="lab-small" style="font-size:12px;margin-top:14px;opacity:.75">O teu voto é anónimo e ajuda a escolher; não cria direitos sobre as obras. Tarot de Luz © Pedro Castanheira. · Your vote is anonymous and helps choose; it creates no rights over the works.</p>
         </div>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
         <p class="lab-small" style="font-size:15px;margin-top:18px">Gostaste? Podes tornar-te <a href="/support/#fazer-parte">colaborador(a) ou mecenas do laboratório</a>.</p>
@@ -451,10 +466,10 @@ $('lab-save').onclick=async()=>{
   if(!$('lab-consent').checked){msg.textContent='Para guardar, marca a caixa de consentimento. · Please tick the consent box.';$('lab-consent').focus();return}
   const btn=$('lab-save');btn.disabled=true;msg.textContent='A guardar… · Saving…';
   const teach=Object.values(taught).filter(w=>w.temp||w.qual||w.dir||w.mov);
-  const S=state||{},c=S.col||[0,0,0],moving=S.f||(S.modes||[]).some(m=>['rain','dust','shimmer'].includes(m));
+  const S=state||{},c=S.col||[0,0,0],moving=S.anim||S.f||(S.comp?S.comp.modes:S.modes||[]).some(m=>['rain','dust','shimmer','caustic','candles'].includes(m));
   const ficha={temp:c[0]-c[2]>40?'quente':c[2]-c[0]>10?'fria':'neutra',qual:S.h<.45?'suave':'dura',
     dir:{top:'de cima',side:'de lado',low:'de baixo',back:'de trás',front:'de frente'}[S.dir]||'',mov:moving?'em movimento':'parada',
-    modes:(S.modes||[]).join(', '),rgb:c.map(v=>Math.round(v)).join(','),seed:String(S.seed||'')};
+    modes:(S.comp?S.comp.modes:S.modes||[]).join(', '),sobre:S.sobre||'',animada:!!S.anim,rgb:c.map(v=>Math.round(v)).join(','),seed:String(S.seed||'')};
   let luz='';try{luz=$('lab-c').toDataURL('image/jpeg',.88)}catch(_){}
   const photoOk=!!photo&&$('lab-photo-ok').checked;
   if(photo&&!photoOk){msg.textContent='Para enviar a fotografia, marca a autorização da fotografia (ou retira-a). · Tick the photo consent, or remove the photo.';$('lab-photo-ok').focus();btn.disabled=false;return}
@@ -466,7 +481,7 @@ $('lab-save').onclick=async()=>{
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
-    $('lab-save-box').hidden=true;$('lab-done').hidden=false;makeCard();
+    $('lab-save-box').hidden=true;$('lab-done').hidden=false;makeCard();duelStart();
     try{localStorage.setItem('pc-dvl','lab '+new Date().toISOString())}catch(_){}
     {const L=(norm(cur.p||'').replace(/[^a-z]/g,'')[0]||'').toUpperCase();if(L)$('lab-dic').href='/laboratorio-vivo-de-luz/dicionario/#l-'+L}
     const t='Laboratório Vivo de Luz\n\nA luz que escrevi: '+(cur.p||'—')+'\nÉ esta? '+esta+(cur.a?' · faltava: '+cur.a:'')+'\nFaz-me lembrar: '+$('lab-onde').value.trim()+' ('+onde+')'+'\n\nA minha luz: '+cur.ppt;
@@ -478,6 +493,30 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
   const file=new File([b],name,{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'A minha luz'});return}}catch(_){return}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png');
+
+/* duelos do Tarot de Luz: as obras disputam as letras do baralho.
+ Normalmente a carta atual da letra defende o lugar contra uma desafiante; às vezes duas desafiantes entre si.
+ Mais tarde entram imagens do público, leitores, coescritores, curadores e mecenas (candidatas.json, campo origem). */
+let DU=null,duN=0,duPair=null,duL='';
+const duVoted=()=>{try{return JSON.parse(localStorage.getItem('pc-duelos')||'{}')}catch(_){return{}}};
+const DUELOS_ON=false;// liga-se quando o Apps Script já souber guardar kind:'duelo'
+async function duelStart(){if(!DUELOS_ON)return;try{if(!DU)DU=(await (await fetch('/laboratorio-vivo-de-luz/duelo/candidatas.json',{cache:'no-cache'})).json()).candidatas;
+  duL=(norm(cur.p||'').replace(/[^a-z]/g,'')[0]||'').toUpperCase();duelNext(duL)}catch(_){}}
+function duelNext(L){const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if(!L||!AZ.includes(L))L=AZ[Math.floor(Math.random()*26)];
+  const v=duVoted(),pool=DU.filter(c=>!c.letras||c.letras.includes(L)),hold=pool.find(c=>c.carta===L);
+  let pair=null;for(let k=0;k<40&&!pair;k++){const ch=pool.filter(c=>c!==hold);const x=ch[Math.floor(Math.random()*ch.length)];
+   const y=hold&&Math.random()<.7?hold:ch.filter(c=>c!==x)[Math.floor(Math.random()*(ch.length-1))];if(!x||!y)break;const key=L+':'+[x.id,y.id].sort().join('|');if(!v[key])pair=Math.random()<.5?[x,y]:[y,x]}
+  if(!pair){$('lab-duelo').hidden=true;return}
+  duPair=pair;duL=L;$('lab-du-q').innerHTML='Qual destas é a luz do <b>'+L+'</b>?';
+  [['a',0],['b',1]].forEach(([s,i])=>{const b=$('lab-du-'+s);b.disabled=false;b.className='lab-du-c';const im=b.querySelector('img');im.src=pair[i].src;im.alt='Fotografia '+(i+1)+' candidata à letra '+L});
+  $('lab-du-msg').textContent='';$('lab-du-more').style.display='none';$('lab-duelo').hidden=false}
+function duelVote(i){if(!duPair)return;const w=duPair[i],l=duPair[1-i],L=duL;duN++;
+  $('lab-du-a').disabled=$('lab-du-b').disabled=true;$('lab-du-'+(i?'b':'a')).classList.add('win');$('lab-du-'+(i?'a':'b')).classList.add('lose');
+  const v=duVoted();v[L+':'+[w.id,l.id].sort().join('|')]=1;try{localStorage.setItem('pc-duelos',JSON.stringify(v))}catch(_){}
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,body:JSON.stringify({kind:'duelo',letra:L,palavra:(cur&&cur.p)||'',vencedora:w.id,perdedora:l.id,origemV:w.origem,origemP:l.origem,ordem:i?'direita':'esquerda',n:duN,hp:f.website.value})}).catch(()=>{});
+  $('lab-du-msg').textContent='Obrigado: o teu voto entrou na escolha do '+L+'.';duPair=null;$('lab-du-more').style.display=duN>=3?'none':'';if(duN>=3)$('lab-du-msg').textContent+=' Três duelos feitos, obrigado.'}
+$('lab-du-a').onclick=()=>duelVote(0);$('lab-du-b').onclick=()=>duelVote(1);
+$('lab-du-next').onclick=()=>duelNext('');
 
 /* a carta de luz: o mesmo desenho das cartas do Tarot (fundo escuro, letra em cima, título em itálico em baixo) */
 function cardWord(){const t=(cur.p||cur.a||'').trim()||'Luz';return t.length>28?t.slice(0,27)+'…':t}
@@ -523,7 +562,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-function restartLab(){f.reset();sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
+function restartLab(){f.reset();duN=0;$('lab-duelo').hidden=true;sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
 /* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
