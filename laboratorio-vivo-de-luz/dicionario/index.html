@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dicionário Vivo de Luz — Laboratório Vivo de Luz | Pedro Castanheira</title>
-<meta name="description" content="O Dicionário de Luz que continua a ser escrito: as 26 fotografias da primeira edição e as palavras e luzes deixadas no Laboratório Vivo de Luz.">
+<meta name="description" content="Um dicionário de luz que continua a ser escrito: as palavras e as luzes deixadas no Laboratório Vivo de Luz.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,14 +83,14 @@ body:not(.locked) .gate{display:none}
 <section class="gate" aria-labelledby="gate-h"><div>
   <h1 id="gate-h">Dicionário Vivo de Luz</h1>
   <p class="entry"><i>luz</i>, s.f. — um dicionário que se abre a quem o escreve.</p>
-  <p>Este dicionário é feito pelas pessoas que participam. Para o abrir, deixa a tua luz no Laboratório Vivo de Luz, ou joga o Tarot de Luz até ao fim. Depois volta aqui, no mesmo browser.</p>
-  <div class="row"><a class="btn solid" href="/laboratorio-vivo-de-luz/">Deixar a minha luz</a><a class="btn" href="/loja/jogo.html">Jogar o Tarot de Luz</a></div>
+  <p>Este dicionário é feito pelas pessoas que participam. Para o abrir, deixa a tua luz no Laboratório Vivo de Luz. Depois volta aqui, no mesmo browser.</p>
+  <div class="row"><a class="btn solid" href="/laboratorio-vivo-de-luz/">Deixar a minha luz</a></div>
 </div></section>
 <div class="open-only">
 <header><div class="wrap">
   <h1>Dicionário Vivo de Luz</h1>
   <p class="entry"><i>luz</i>, s.f. — um dicionário que continua a ser escrito por quem o lê.</p>
-  <p class="lead">A primeira edição do <a href="/dicionario-de-luz/">Dicionário de Luz</a> são 26 fotografias, uma por letra. Cada letra recebe depois as palavras e as luzes deixadas no <a href="/laboratorio-vivo-de-luz/">Laboratório Vivo de Luz</a>: a palavra, a luz que ela desenha e a sua ficha (cor, qualidade, direção, movimento), para que se possam ler e comparar umas com as outras.</p>
+  <p class="lead">Cada letra recebe as palavras e as luzes deixadas no <a href="/laboratorio-vivo-de-luz/">Laboratório Vivo de Luz</a>: a palavra, a luz que ela desenha e a sua ficha (cor, qualidade, direção, movimento), para que se possam ler e comparar umas com as outras.</p>
   <div class="stats" id="stats"></div>
 </div></header>
 
@@ -157,15 +157,15 @@ function build(pub,photos){
 function visible(x){return Object.entries(filter).every(([k,v])=>x.f[k]===v)}
 function render(){
   const vis=entries.filter(visible);
-  $('stats').innerHTML=`<span><b>26</b>fotografias da primeira edição</span><span><b>${entries.filter(x=>x.origin==='lab').length}</b>palavras do laboratório</span><span><b>${entries.filter(x=>x.origin==='pub').length}</b>palavras do público</span>`;
+  $('stats').innerHTML=`<span><b>${entries.filter(x=>x.origin==='lab').length}</b>palavras do laboratório</span><span><b>${entries.filter(x=>x.origin==='pub').length}</b>palavras do público</span>`;
   $('abc').innerHTML=ABC.map(l=>`<a href="#l-${l}" class="${vis.some(x=>x.L===l)?'has':''}">${l}</a>`).join('');
   $('filters').innerHTML='<span>Ficha:</span>'+CATS.map(([k,lab,opts])=>opts.map(o=>`<button type="button" data-k="${k}" data-v="${o}" aria-pressed="${filter[k]===o}" title="${lab}">${o}</button>`).join('')).join('<span aria-hidden="true">·</span>')+(Object.keys(filter).length?' <button type="button" data-clear="1">limpar</button>':'');
   const filtering=Object.keys(filter).length>0;
   $('dict').innerHTML=ABC.map(l=>{
     const ws=vis.filter(x=>x.L===l),n=PHOTO[l];
     const cls=filtering&&!ws.length?'letter empty':'letter';
-    return `<section class="${cls}" id="l-${l}"><div class="lhead"><div class="L">${l}</div>${n?`<figure><img src="/loja/img/${String(n).padStart(2,'0')}.jpg" alt="Dicionário de Luz, n.º ${n}, letra ${l}" loading="lazy"><figcaption><b>1.</b> fotografia n.º ${n}, Dicionário de Luz, 2026</figcaption></figure>`:''}</div>`+
-      (ws.length?`<div class="words">${ws.map((x,i)=>`<article class="w">${x.img?`<img class="ph" src="${esc(x.img)}" alt="Fotografia de «${esc(x.hw)}»" loading="lazy" referrerpolicy="no-referrer">`:`<canvas width="300" height="200" data-i="${entries.indexOf(x)}" role="img" aria-label="Luz de «${esc(x.hw)}»"></canvas>`}<div class="tx"><h3>${i+2}. ${esc(x.hw)}</h3><div class="who${x.origin!=='lab'?' pub':''}">${x.origin==='pub'?'acrescentada no laboratório':x.origin==='foto'?'fotografia do laboratório':'dicionário do laboratório'}</div><p>${esc(x.def)}</p><div class="ch">${Object.values(x.f).filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div>${x.img?`<a class="dl" href="${esc(x.img)}" target="_blank" rel="noopener">Abrir imagem</a>`:`<button type="button" class="dl" data-dl="${entries.indexOf(x)}">Descarregar imagem</button>`}</div></article>`).join('')}</div>`
+    return `<section class="${cls}" id="l-${l}"><div class="lhead"><div class="L">${l}</div></div>`+
+      (ws.length?`<div class="words">${ws.map((x,i)=>`<article class="w">${x.img?`<img class="ph" src="${esc(x.img)}" alt="Fotografia de «${esc(x.hw)}»" loading="lazy" referrerpolicy="no-referrer">`:`<canvas width="300" height="200" data-i="${entries.indexOf(x)}" role="img" aria-label="Luz de «${esc(x.hw)}»"></canvas>`}<div class="tx"><h3>${i+1}. ${esc(x.hw)}</h3><div class="who${x.origin!=='lab'?' pub':''}">${x.origin==='pub'?'acrescentada no laboratório':x.origin==='foto'?'fotografia do laboratório':'dicionário do laboratório'}</div><p>${esc(x.def)}</p><div class="ch">${Object.values(x.f).filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}</div>${x.img?`<a class="dl" href="${esc(x.img)}" target="_blank" rel="noopener">Abrir imagem</a>`:`<button type="button" class="dl" data-dl="${entries.indexOf(x)}">Descarregar imagem</button>`}</div></article>`).join('')}</div>`
        :`<p class="nowords">Ainda sem palavras nesta letra.</p>`)+`</section>`}).join('');
   paint();
 }
