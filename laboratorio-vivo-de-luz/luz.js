@@ -9,13 +9,13 @@
 const L=[
  // hora do dia
  {k:['madrugada','aurora','amanhecer','alvorada','dawn'],pt:'luz de madrugada, rosada e fria',en:'pre-dawn light, cool with a pink edge',col:[226,170,170],K:7000,i:.35,h:.15,dir:'low',m:['wash','veil']},
- {k:['manha','morning'],pt:'luz de manhã, limpa e baixa',en:'clean low morning light',K:4800,i:.65,h:.5,dir:'low',m:['wash','window']},
+ {k:['manha','morning'],pt:'luz de manhã, limpa e baixa',en:'clean low morning light',K:4800,i:.65,h:.5,dir:'low',m:['wash','open']},
  {k:['meio-dia','meio dia','meiodia','zenite','noon'],pt:'sol a pique, duro e vertical',en:'harsh overhead noon sun, hard vertical shadows',K:5800,i:1,h:.95,dir:'top',m:['wash']},
  {k:['fim de tarde','entardecer','por do sol','pordosol','poente','ocaso','sunset','golden','hora dourada'],pt:'luz rasante de fim de tarde, sombras longas',en:'raking golden-hour light, long shadows',K:2900,i:.8,h:.75,dir:'low',m:['wash','beam']},
- {k:['tarde','afternoon'],pt:'luz de tarde, quente e lateral',en:'warm side light of afternoon',K:4200,i:.75,h:.6,dir:'side',m:['wash','window']},
+ {k:['tarde','afternoon'],pt:'luz de tarde, quente e lateral',en:'warm side light of afternoon',K:4200,i:.75,h:.6,dir:'side',m:['wash','open']},
  {k:['crepusculo','hora azul','lusco','blue hour','anoitecer'],pt:'hora azul, luz residual e fria',en:'blue hour, residual cool skylight',K:11000,i:.3,h:.05,dir:'low',m:['wash','veil']},
  {k:['noite','night','escuridao'],pt:'noite, luz escassa',en:'night, scarce light',K:9000,i:.15,h:.3,dir:'top',m:['wash']},
- {k:['lua','luar','moon'],pt:'luar prateado, suave',en:'silver moonlight, soft',K:8500,i:.3,h:.4,dir:'side',m:['wash','window'],s:.4},
+ {k:['lua','luar','moon'],pt:'luar prateado, suave',en:'silver moonlight, soft',K:8500,i:.3,h:.4,dir:'side',m:['wash','open'],s:.4},
  // meteorologia
  {k:['nevoeiro','neblina','bruma','nevoa','fog','mist','cacimba'],pt:'nevoeiro, luz difusa sem sombras',en:'fog, shadowless diffuse light',K:6200,i:.55,h:0,dir:'front',m:['veil'],s:.3},
  {k:['nublado','nuvem','nuvens','encoberto','cloud','overcast'],pt:'céu encoberto, luz suave e envolvente',en:'overcast sky, soft wraparound light',K:6500,i:.55,h:.05,dir:'top',m:['wash'],s:.5},
@@ -46,9 +46,9 @@ const L=[
  {k:['poeira','po','particulas','dust'],pt:'poeira suspensa no feixe',en:'dust suspended in the beam',K:4200,i:.6,h:.6,dir:'side',m:['beam','dust']},
  {k:['fumo','fumaca','smoke','haze'],pt:'fumo, a luz ganha volume',en:'smoke, light gains volume',K:4800,i:.6,h:.5,dir:'back',m:['beam','veil']},
  {k:['agua','mar','rio','lago','piscina','onda','oceano','water','sea'],pt:'luz refletida na água, cáustica',en:'light reflected off water, caustics',K:6000,i:.7,h:.5,dir:'low',m:['shimmer'],s:.8},
- {k:['espelho','reflexo','mirror','reflection'],pt:'reflexo, luz rebatida',en:'mirror reflection, bounced light',K:5500,i:.7,h:.8,dir:'side',m:['window','shimmer']},
+ {k:['espelho','reflexo','mirror','reflection'],pt:'reflexo, luz rebatida',en:'mirror reflection, bounced light',K:5500,i:.7,h:.8,dir:'side',m:['open','shimmer']},
  {k:['floresta','arvore','arvores','folhas','bosque','mata','tree','forest','leaves'],pt:'luz coada pelas folhas',en:'dappled light through leaves',col:[200,230,140],i:.7,h:.55,dir:'top',m:['dapple'],s:.8},
- {k:['cozinha','casa','avo','sala','quarto','home','kitchen'],pt:'interior doméstico',en:'domestic interior',K:3200,i:.55,h:.4,dir:'side',m:['window']},
+ {k:['cozinha','casa','avo','sala','quarto','home','kitchen'],pt:'interior doméstico',en:'domestic interior',K:3200,i:.55,h:.4,dir:'side',m:['open']},
  {k:['sombra','sombras','shadow'],pt:'sombras marcadas',en:'deep defined shadows',i:.4,h:.9,m:[]},
  {k:['penumbra','escuro','escura','dim','obscuro'],pt:'penumbra, quase escuro',en:'near-darkness, low key',i:.2,h:.3,m:[]},
  // qualidades
@@ -119,7 +119,7 @@ function params(hits,seedText){
  const avg=(base[0]+base[1]+base[2])/3;base=base.map(v=>avg+(v-avg)*Math.max(.25,P.s)*1.15).map(v=>Math.max(0,Math.min(255,v)));
  const dir=Object.entries(P.dir).sort((a,b)=>b[1]-a[1])[0]?.[0]||['side','top','low'][Math.floor(R()*3)];
  let modes=Object.entries(P.m).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
- if(!modes.length)modes=[['window','beam','point','wash'][Math.floor(R()*4)]];
+ if(!modes.length)modes=[['beam','point','wash','dapple','veil','slit'][Math.floor(R()*6)]];
  modes.sort((a,b)=>(a==='dust')-(b==='dust'));
  return {col:base,col2:P.col2,i:P.iw?P.i/P.iw:.55+R()*.2,h:P.hw?P.h/P.hw:.3+R()*.4,dir,modes:modes.slice(0,3),g:P.g,f:P.f,R,seed:hash(seedText)}
 }
@@ -145,9 +145,11 @@ function draw(t=0){
  const fl=S.f?1-S.f*.18*(Math.sin(t*.011)*.5+Math.sin(t*.031+1)*.3+Math.sin(t*.073)*.2):1;
  ctx.globalCompositeOperation='source-over';ctx.filter='none';
  ctx.fillStyle=rgba(col.map(v=>v*.05+6),1);ctx.fillRect(0,0,W,H);
+ const OPEN=['window','blinds','dapple','slit','beam','wash','veil'];
+ const modesD=[...new Set(modes.map(m=>m==='open'?OPEN[Math.floor(R()*OPEN.length)]:m))];
  const A=anchor(dir,R);let beamPoly=null;const blur=Math.round((1-h)*60);
  ctx.globalCompositeOperation='lighter';
- for(const m of modes){const k=m===modes[0]?1:.55;const I=i*k*fl;
+ for(const m of modesD){const k=m===modesD[0]?1:.55;const I=i*k*fl;
   ctx.save();
   if(m==='wash'){const x2=dir==='top'?A.x:W-A.x,y2=dir==='top'?H*1.2:A.y;
    const g=ctx.createLinearGradient(A.x,A.y,x2,y2);g.addColorStop(0,rgba(col,.85*I));g.addColorStop(.15+h*.35,rgba(col,.35*I));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -169,11 +171,16 @@ function draw(t=0){
    if(m==='back'){ctx.filter='blur(30px)';const gg=ctx.createRadialGradient(W/2,H*.4,0,W/2,H*.4,W*.35);gg.addColorStop(0,rgba(col,.9*I));gg.addColorStop(1,rgba(col,0));ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='source-over';ctx.filter='blur(3px)';ctx.fillStyle='rgba(6,5,4,.92)';ctx.beginPath();ctx.ellipse(W/2,H*.95,W*.09,H*.45,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(W/2,H*.47,W*.045,0,7);ctx.fill();ctx.globalCompositeOperation='lighter'}}
   if(m==='window'||m==='stained'){ctx.filter=`blur(${blur}px)`;
-   const left=dir!=='side'||R()<.5;const bx=W*(left?.18:.48)+R()*W*.1,by=H*(.18+R()*.15),bw=W*(.28+R()*.08),bh=H*(.55+R()*.1),sk=(left?1:-1)*W*(.12+R()*.1);
+   // cada janela é diferente: quantos vidros, proporção, onde cai, para que lado se inclina, se sai do quadro
+   const left=R()<.5;const nc=1+Math.floor(R()*3),nr=1+Math.floor(R()*3);
+   const bw=W*(.16+R()*.3),bh=H*(.3+R()*.5),bx=W*(.05+R()*.75)-bw*.2,by=H*(R()*.45)-H*.05,sk=(left?1:-1)*W*(.04+R()*.25),gap=.006+R()*.014;
    const cols=m==='stained'?[col,S.col2||col,[240,200,60],[60,200,120]]:[col];
-   for(let r=0;r<2;r++)for(let c=0;c<2;c++){const cc=cols[(r*2+c)%cols.length];const px=bx+c*bw/2,py=by+r*bh/2,pw=bw/2-W*.012,ph=bh/2-H*.018;
-    ctx.fillStyle=rgba(cc,.75*I);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+pw,py);ctx.lineTo(px+pw+sk*.5,py+ph);ctx.lineTo(px+sk*.5,py+ph);ctx.closePath();ctx.fill()}
+   for(let r=0;r<nr;r++)for(let c=0;c<nc;c++){const cc=cols[(r*nc+c)%cols.length];const px=bx+c*bw/nc,py=by+r*bh/nr,pw=bw/nc-W*gap,ph=bh/nr-H*gap*1.5,o=sk*(r/nr),o2=sk*((r+1)/nr);
+    ctx.fillStyle=rgba(cc,.75*I);ctx.beginPath();ctx.moveTo(px+o,py);ctx.lineTo(px+pw+o,py);ctx.lineTo(px+pw+o2,py+ph);ctx.lineTo(px+o2,py+ph);ctx.closePath();ctx.fill()}
    ctx.filter='blur(50px)';const g=ctx.createRadialGradient(bx+bw/2,by+bh/2,0,bx+bw/2,by+bh/2,W*.55);g.addColorStop(0,rgba(col,.22*I));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  if(m==='blinds'){ctx.filter=`blur(${Math.max(2,blur/2)}px)`;
+   const n=8+Math.floor(R()*10),x0=W*(R()*.5),w=W*(.35+R()*.45),y0=H*(.05+R()*.3),hh=H*(.4+R()*.45),sk=(R()<.5?1:-1)*W*(.05+R()*.2),dy=hh/n;
+   for(let q=0;q<n;q++){const y=y0+q*dy,o=sk*q/n;ctx.fillStyle=rgba(col,(.55+R()*.25)*I);ctx.beginPath();ctx.moveTo(x0+o,y);ctx.lineTo(x0+w+o,y);ctx.lineTo(x0+w+o+sk/n,y+dy*.55);ctx.lineTo(x0+o+sk/n,y+dy*.55);ctx.closePath();ctx.fill()}}
   if(m==='tube'){ctx.filter='blur(14px)';for(let q=0;q<3;q++){ctx.fillStyle=rgba(col,.8*I);ctx.fillRect(W*(.15+q*.27),H*.08,W*.17,H*.025)}
    ctx.filter='blur(40px)';ctx.fillStyle=rgba(col,.2*I);ctx.fillRect(0,0,W,H*.5)}
   if(m==='dapple'){ctx.filter=`blur(${8+blur/2}px)`;for(let n=0;n<70;n++){const x=R()*W,y=R()*H,r=W*(.01+R()*.045);ctx.fillStyle=rgba(col,(.25+R()*.5)*I);ctx.beginPath();ctx.ellipse(x,y,r,r*(.6+R()*.5),R()*3,0,7);ctx.fill()}}
@@ -207,7 +214,7 @@ function prompts(hits,unknown,p,a,z){
 /* ---------- palavras ensinadas pelo público ---------- */
 const TEACH={temp:{quente:{K:2800},neutra:{K:4600},fria:{K:8200}},
  qual:{suave:{h:.08,m:['veil']},dura:{h:.95,m:['beam']}},
- dir:{'de cima':{dir:'top',m:['beam']},'de lado':{dir:'side',m:['window']},'de baixo':{dir:'low',m:['wash']},'de trás':{dir:'back',m:['back']},'de frente':{dir:'front',m:['point']}},
+ dir:{'de cima':{dir:'top',m:['beam']},'de lado':{dir:'side',m:['open']},'de baixo':{dir:'low',m:['wash']},'de trás':{dir:'back',m:['back']},'de frente':{dir:'front',m:['point']}},
  mov:{parada:{},'a tremer':{f:1}}};
 function teachEntry(w){const shown=w.display||w.word;const e={k:[norm(w.word)],pt:shown+' (definida pelo público)',en:shown+' (as defined by a visitor)',m:[]};
  for(const key of ['temp','qual','dir','mov']){const t=TEACH[key][w[key]];if(!t)continue;for(const [p,v] of Object.entries(t)){if(p==='m')e.m.push(...v);else e[p]=v}}
