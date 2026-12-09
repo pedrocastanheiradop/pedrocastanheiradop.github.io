@@ -83,7 +83,10 @@ function read(p,a,z){
  const hits=[],seen=new Set();
  // expressões de várias palavras primeiro (ex. "fim de tarde" antes de "tarde")
  const order=L.map((e,i)=>[e,i]).sort((x,y)=>Math.max(...y[0].k.map(k=>k.length))-Math.max(...x[0].k.map(k=>k.length)));
- for(const [txt,w] of parts){let t=txt;
+ // negações: «sem sombras», «não é quente», «nada de dura» — a palavra negada não conta; algumas viram o contrário
+ const OPP={sombra:'suave',sombras:'suave',shadow:'suave',shadows:'suave',dura:'suave',duro:'suave',hard:'suave',suave:'dura',soft:'dura',quente:'fria',warm:'fria',fria:'quente',frio:'quente',cold:'quente',parada:'tremula',parado:'tremula'};
+ const unneg=t=>t.replace(/\b(sem|nao|nunca|nenhum|nenhuma|nada de|without|not|never)\s+((?:(?:e|a|o|as|os|um|uma|muito|muita|nada|de|is|it|very)\s+)*)([a-z\-]+)/g,(m,neg,mid,wd)=>' '+(OPP[wd]||'')+' ');
+ for(const [txt0,w] of parts){let t=unneg(txt0);
   for(const [e,i] of order){for(const k of e.k){if(has(t,k)){if(!seen.has(i)){seen.add(i);hits.push({e,w})}t=t.replace(new RegExp(k.replace(/[-]/g,'[- ]?'),'g'),' ');break}}}}
  // palavras que o dicionário não conhece (só das duas primeiras respostas)
  const stop=new Set('a o as os um uma de do da dos das e em no na nos nas que com por para sem se como mais muito the of and luz light'.split(' '));
