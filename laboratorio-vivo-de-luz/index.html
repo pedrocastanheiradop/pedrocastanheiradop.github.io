@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: escreve a luz que queres ver. É esta? O que te faz lembrar?">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? E qual acrescentarias? Descreve essa luz sem a palavra.">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
@@ -181,6 +181,12 @@
 <style>
 .lab-q{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5.4vw,52px);line-height:1.12;margin-bottom:8px}
 .lab-en{color:var(--dim);font-size:17px;margin-bottom:22px}
+.lab-q2{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(22px,3.4vw,32px);line-height:1.2;margin:26px 0 4px}
+.lab-dicres{border:1px solid var(--line);background:#151311;padding:16px 18px}
+.lab-dicres b{font-family:Fraunces,serif;font-weight:400;font-size:24px}
+.lab-dicres .def{display:block;color:var(--dim);font-style:italic;margin-top:4px}
+.lab-dicres .nb{margin-top:12px;font-size:14px;color:var(--dim)}
+.lab-dicres .nb span{color:var(--fg)}
 .lab-in{width:100%;padding:16px 18px;font-size:22px;background:#1a1816;border:1px solid var(--line);color:var(--fg);font-family:inherit}
 .lab-btn{margin-top:28px;font-size:17px;padding:10px 24px;background:none;cursor:pointer}
 .lab-btn.ghost{border-color:var(--line);color:var(--dim)}
@@ -224,13 +230,26 @@
     <p style="font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px">Laboratório Vivo de Luz</p>
 
     <form id="pc-lab" novalidate>
-      <label class="lab-q" for="escreve">Escreve a luz que queres ver.</label>
-      <p lang="en" class="lab-en">Write the light you want to see.</p>
-      <textarea class="lab-in" id="escreve" name="escreve" rows="2" maxlength="400" style="resize:vertical" autocomplete="off"></textarea>
-      <p class="lab-small" style="font-size:14px;margin-top:10px">Uma palavra ou uma frase. · One word or a sentence.</p>
-      <p class="lab-small" style="font-size:14px;margin-top:6px;font-style:italic">Por exemplo: «madrugada» · «uma janela ao fim da tarde, a luz baixa e laranja na parede».</p>
-      <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
+      <label class="lab-q" for="escreve">Que palavra procurarias num dicionário de luz?</label>
+      <p lang="en" class="lab-en">Which word would you look up in a dictionary of light?</p>
+      <input class="lab-in" id="escreve" name="escreve" maxlength="80" autocomplete="off" placeholder="uma palavra · one word">
+      <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-look">Procurar · Look it up →</button></div>
+
+      <div id="lab-step2" hidden style="margin-top:34px">
+        <div class="lab-dicres" id="lab-dicres" aria-live="polite"></div>
+
+        <label class="lab-q2" for="acrescenta">E que palavra acrescentarias?</label>
+        <p lang="en" class="lab-small" style="font-size:14px">And which word would you add? <span style="opacity:.7">(opcional · optional)</span></p>
+        <input class="lab-in" id="acrescenta" name="acrescenta" maxlength="80" autocomplete="off" style="font-size:19px">
+
+        <label class="lab-q2" for="descreve" style="margin-top:30px">Agora tenta descrever essa luz sem usar a palavra que escreveste.</label>
+        <p lang="en" class="lab-small" style="font-size:14px">Now try to describe that light without using the word you wrote. <span style="opacity:.7">(opcional · optional)</span></p>
+        <textarea class="lab-in" id="descreve" name="descreve" rows="3" maxlength="600" style="resize:vertical;font-size:19px"></textarea>
+        <p class="lab-small" style="font-size:14px;margin-top:8px">Como se a estivesses a ver: de onde vem? É quente ou fria, dura ou suave? O que ilumina e o que fica na sombra? Mexe-se?</p>
+        <p class="lab-small" style="font-size:14px;margin-top:4px;font-style:italic">Por exemplo: «entra baixa e laranja pela janela e desenha a sombra da cadeira na parede».</p>
+        <div class="lab-hp" aria-hidden="true"><label>Não preencher <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="badge lab-btn">Ver a minha luz · See my light →</button>
+      </div>
     </form>
 
     <div id="lab-out" hidden style="margin-top:72px;padding-top:44px;border-top:1px solid var(--line)">
@@ -347,12 +366,12 @@ const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aP
 const $=id=>document.getElementById(id);
 const f=$('pc-lab');
 let cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
-const VERSAO='v2 piloto · 7/12/2026 · escreve a luz / é esta? / o que te faz lembrar';
+const VERSAO='v3 piloto · 9/12/2026 · procurarias / acrescentarias / descreve sem a palavra / é esta? / o que te faz lembrar';
 
 try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
 
 /* v2: a pessoa escreve a luz (p); o que falta (a) afina a mesma luz */
-function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:''}}
+function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:[f.descreve.value.trim(),f.acrescenta.value.trim()].filter(Boolean).join('. ')}}
 
 function render(){
   const {p,a,z}=answers();
@@ -390,6 +409,21 @@ $('lab-teach').addEventListener('click',e=>{const b=e.target.closest('button[dat
   t[b.dataset.k]=t[b.dataset.k]===b.dataset.v?'':b.dataset.v;
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===t[b.dataset.k]));render()});
 
+/* v3: 1) que palavra procurarias? → o dicionário abre nessa palavra e nas vizinhas → 2) qual acrescentarias? → 3) descreve sem a palavra */
+const AC={'manha':'manhã','crepusculo':'crepúsculo','relampago':'relâmpago','neon':'néon','ecra':'ecrã','agua':'água','tremula':'trémula','grao':'grão'};
+const headOf=e=>(AC[e.k[0]]||e.k[0]).replace(/-/g,' ');
+function lookUp(){const w=f.escreve.value.trim();if(!w){f.escreve.focus();return}
+  const n=norm(w).replace(/[^a-z ]/g,'').trim(),first=n[0]||'';
+  const hit=L.find(e=>e.k.some(k=>{const kk=norm(k);return kk===n||(n.length>3&&(kk.startsWith(n)||n.startsWith(kk)))}));
+  const nb=L.filter(e=>e!==hit&&norm(e.k[0])[0]===first).map(headOf).sort((a,b)=>a.localeCompare(b,'pt'));
+  const all=L.map(headOf).sort((a,b)=>a.localeCompare(b,'pt'));
+  let near=nb.length?nb:all.filter(h=>norm(h)[0]>first).slice(0,6);if(!near.length)near=all.slice(-6);
+  $('lab-dicres').innerHTML=(hit?'<b>'+esc(headOf(hit))+'</b><span class="def">'+esc(hit.pt)+' · '+esc(hit.en)+'</span>'
+    :'<b>'+esc(w)+'</b><span class="def">ainda não está no dicionário de luz · not in the dictionary of light yet</span>')
+    +'<p class="nb">'+(nb.length?'Na mesma letra, o dicionário tem: ':'Perto, no dicionário: ')+near.slice(0,10).map(h=>'<span>'+esc(h)+'</span>').join(' · ')+'</p>';
+  $('lab-step2').hidden=false;f.acrescenta.focus();$('lab-step2').scrollIntoView({behavior:'smooth',block:'start'})}
+$('lab-look').onclick=lookUp;
+f.escreve.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookUp()}});
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
   $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('#lab-gap .lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
   taught={};variant=0;const r=render();teachUI(r.unknown);
@@ -417,8 +451,8 @@ $('lab-save').onclick=async()=>{
   if(!esta){msg.textContent='Responde primeiro: é esta a luz? · First: is this the light?';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
   if(!$('lab-onde').value.trim()){msg.textContent='Responde também: o que te faz lembrar? · Also: what does it remind you of?';$('lab-onde').focus();btn.disabled=false;return}
   if(!onde){msg.textContent='Escolhe também: isso é um lugar real, um filme, foto ou ecrã, ou nada que tenhas visto? · Pick one option.';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
-  const v2={versao:VERSAO,escreve:cur.p,esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
-  const body=JSON.stringify({...cur,p:'',a:'',z:'',...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
+  const v2={versao:VERSAO,escreve:cur.p,acrescenta:f.acrescenta.value.trim(),descreve:f.descreve.value.trim(),esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
+  const body=JSON.stringify({...cur,p:f.escreve.value.trim(),a:f.acrescenta.value.trim(),z:f.descreve.value.trim(),...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
@@ -479,7 +513,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-function restartLab(){f.reset();photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
+function restartLab(){f.reset();$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
 /* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
