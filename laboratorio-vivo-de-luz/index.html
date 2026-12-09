@@ -333,7 +333,7 @@
           <div class="lab-row" id="lab-du-more" style="display:none"><button type="button" class="badge lab-btn ghost" id="lab-du-next">Outro duelo · Another duel</button></div>
           <p class="lab-small" style="font-size:12px;margin-top:14px;opacity:.75">O teu voto é anónimo e ajuda a escolher; não cria direitos sobre as obras. Tarot de Luz © Pedro Castanheira. · Your vote is anonymous and helps choose; it creates no rights over the works.</p>
         </div>
-        <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres também mandar-me fotos, um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send photos or a voice note too? Via WhatsApp it is no longer anonymous.</p>
+        <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres mandar-me um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send a voice note or talk? Via WhatsApp it is no longer anonymous.</p>
         <p class="lab-small" style="font-size:15px;margin-top:18px">Gostaste? Podes tornar-te <a href="/support/#fazer-parte">colaborador(a) ou mecenas do laboratório</a>.</p>
             <div class="lab-extra" id="lab-com" hidden>
           <h3>Queres fazer parte do laboratório?</h3>
@@ -496,7 +496,7 @@ $('lab-img').onclick=()=>$('lab-c').toBlob(async b=>{const name='luz-'+(cur.p||c
 
 /* duelos do Tarot de Luz: as obras disputam as letras do baralho.
  Normalmente a carta atual da letra defende o lugar contra uma desafiante; às vezes duas desafiantes entre si.
- Mais tarde entram imagens do público, leitores, coescritores, curadores e mecenas (candidatas.json, campo origem). */
+ Só obras do autor; as luzes criadas ficam no Dicionário Vivo de Luz. */
 let DU=null,duN=0,duPair=null,duL='';
 const duVoted=()=>{try{return JSON.parse(localStorage.getItem('pc-duelos')||'{}')}catch(_){return{}}};
 const DUELOS_ON=false;// liga-se quando o Apps Script já souber guardar kind:'duelo'

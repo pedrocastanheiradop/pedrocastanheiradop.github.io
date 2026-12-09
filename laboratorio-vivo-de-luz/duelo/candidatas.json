@@ -1,5 +1,5 @@
 {
- "nota": "Candidatas aos duelos do Tarot de Luz. origem: autor | publico | leitor | coescritor | curador | mecenas. 'carta' = letra que a imagem ocupa hoje (vazio se ainda nenhuma). Para juntar uma desafiante a uma letra, acrescentar 'letras':['S',...]; sem 'letras' a imagem pode disputar qualquer letra.",
+ "nota": "Candidatas aos duelos do Tarot de Luz: só obras de Pedro Castanheira (origem: autor). Ninguém sobe fotografias por agora; as luzes criadas no laboratório ficam no Dicionário Vivo de Luz e não entram nos duelos. 'carta' = letra que a obra ocupa hoje. Para juntar uma desafiante só a certas letras: 'letras':['S',...]; sem 'letras' disputa qualquer letra.",
  "candidatas": [
   {
    "id": "ddl-A",
