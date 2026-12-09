@@ -220,6 +220,7 @@
 .lab-out h3{font-family:Fraunces,serif;font-weight:300;font-size:26px;margin-bottom:8px}
 .lab-out .lab-row{margin-top:14px}
 @media(max-width:700px){.lab-out{grid-template-columns:1fr}}
+.lab-sobre{margin-top:18px}.lab-sobre-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lab-sobre-row .lab-pick{font-size:14px;padding:6px 13px;min-height:34px}
 .lab-pick{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
 .lab-pick[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(224,164,88,.08)}
 .lab-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -257,7 +258,8 @@
       <p id="lab-ttl" style="font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px"></p>
       <canvas id="lab-c" width="1500" height="1000" role="img" aria-label="Imagem da luz descrita · Image of the described light"></canvas>
       <div class="lab-chips" id="lab-chips"></div>
-      <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button></div>
+      <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button><button type="button" class="badge lab-btn ghost" id="lab-anim" aria-pressed="false">▶ Animar a luz · Animate</button></div>
+      <div class="lab-sobre"><p class="lab-small">A luz cai sobre… · The light falls on…</p><div id="lab-sobre" class="lab-sobre-row"></div></div>
 
       <div class="lab-extra" id="lab-gap" style="border-color:#4a4239">
         <h3>É esta?</h3>
@@ -359,13 +361,13 @@
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
-<script src="/laboratorio-vivo-de-luz/luz.js?v=4"></script>
+<script src="/laboratorio-vivo-de-luz/luz.js?v=5"></script>
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aPnnVdqBvtAClmnEb5S8XTINtVs_Mo2NOUPcKPyb3g/exec';
 const $=id=>document.getElementById(id);
 const f=$('pc-lab');
-let cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
+let sobre=null,animar=false,cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
 const VERSAO='v3 piloto · 9/12/2026 · procurarias / acrescentarias / descreve sem a palavra / é esta? / o que te faz lembrar';
 
 try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
@@ -373,20 +375,24 @@ try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}cat
 /* v2: a pessoa escreve a luz (p); o que falta (a) afina a mesma luz */
 function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:[f.descreve.value.trim(),f.acrescenta.value.trim()].filter(Boolean).join('. ')}}
 
-function render(){
+function render(keep){
   const {p,a,z}=answers();
   const extra=Object.values(taught).filter(w=>w.temp||w.qual||w.dir||w.mov).map(teachEntry);
   L.push(...extra);
   const r=read(p,a,z);
   L.splice(L.length-extra.length,extra.length);
   const P=params(r.hits,p+'|'+a+'|'+z);
-  state={...P,variant};grainCanvas=makeGrain(P.g,P.seed+variant);
+  const sob=sobre||subjectFromText([p,a,z].join(' '))||'nada';
+  document.querySelectorAll('#lab-sobre .lab-pick').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===sob)));
+  const prev=keep&&state&&state.comp;state={...P,variant,fresh:true,sobre:sob,anim:animar};if(prev)state.comp=prev;grainCanvas=makeGrain(P.g,P.seed+variant);
   cancelAnimationFrame(anim);
-  const moving=P.f||P.modes.some(m=>['rain','dust','shimmer'].includes(m));
-  if(moving&&!matchMedia('(prefers-reduced-motion: reduce)').matches)anim=requestAnimationFrame(loop);else draw(0);
+  const moving=animar||(P.f||P.modes.some(m=>['rain','dust','shimmer','caustic','candles'].includes(m)))&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(moving)anim=requestAnimationFrame(loop);else draw(0);
   const unknown=r.unknown.filter(u=>!taught[u]||!(taught[u].temp||taught[u].qual||taught[u].dir||taught[u].mov));
   const pr=prompts(r.hits,unknown,p,a,z);
-  cur={p,a,z,known:r.hits.map(h=>h.e.pt).join('; '),unknown:r.unknown.join(', '),ppt:pr.pt,pen:pr.en};
+  if(sob!=='nada'){pr.pt=pr.pt.replace(' Composição',' A luz cai sobre '+SUBJ[sob][0]+'.'+' Composição');pr.en=pr.en.replace(' Restrained',' The light falls on '+SUBJ[sob][1]+'.'+' Restrained')}
+  if(animar){pr.pt=pr.pt.replace(' Composição',' Plano de vídeo: a luz move-se devagar, quase parada. Composição');pr.en=pr.en.replace(' Restrained',' Video shot: the light moves slowly, almost still. Restrained')}
+  cur={p,a,z,sobre:sob,animada:animar,known:r.hits.map(h=>h.e.pt).join('; '),unknown:r.unknown.join(', '),ppt:pr.pt,pen:pr.en};
   $('lab-ttl').textContent=p||a||'A tua luz';
   $('lab-chips').innerHTML=r.hits.map(h=>'<span>'+esc(h.e.pt)+'</span>').join('')+unknown.map(u=>'<span class="new" title="Ainda não está no dicionário">'+esc(u)+'</span>').join('');
   $('lab-ppt').textContent=pr.pt;$('lab-pen').textContent=pr.en;
@@ -426,10 +432,14 @@ $('lab-look').onclick=lookUp;
 f.escreve.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookUp()}});
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
   $('lab-falta').value='';esta='';onde='';tentativas=1;$('lab-onde').value='';document.querySelectorAll('#lab-gap .lab-pick').forEach(b=>b.setAttribute('aria-pressed','false'));
-  taught={};variant=0;const r=render();teachUI(r.unknown);
+  taught={};variant=0;sobre=null;const r=render();teachUI(r.unknown);
   $('lab-out').hidden=false;$('lab-save-box').hidden=false;$('lab-done').hidden=true;$('lab-msg').textContent='';
   $('lab-out').scrollIntoView({behavior:'smooth'})});
 $('lab-again').onclick=()=>{variant++;render()};
+$('lab-sobre').innerHTML=Object.entries(SUBJ).map(([k,v])=>'<button type="button" class="lab-pick" aria-pressed="false" data-s="'+k+'">'+v[0].replace(/^(um|uma|umas) /,'')+'</button>').join('')+'<button type="button" class="lab-pick" data-s="?">↻ ao acaso</button>';
+$('lab-sobre').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
+  if(b.dataset.s==='?'){const ks=Object.keys(SUBJ).filter(k=>k!=='nada'&&k!==state.sobre);sobre=ks[Math.floor(Math.random()*ks.length)]}else sobre=b.dataset.s;render(true)});
+$('lab-anim').onclick=()=>{animar=!animar;const b=$('lab-anim');b.setAttribute('aria-pressed',String(animar));b.textContent=animar?'❚❚ Parar · Stop':'▶ Animar a luz · Animate';render(true)};
 $('lab-gap').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
   const k=b.dataset.esta!=null?'esta':'onde';if(k==='esta')esta=b.dataset.esta;else onde=b.dataset.onde;
   b.parentNode.querySelectorAll('.lab-pick').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
@@ -513,7 +523,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-function restartLab(){f.reset();$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
+function restartLab(){f.reset();sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
 /* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
