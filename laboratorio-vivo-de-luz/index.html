@@ -334,7 +334,7 @@
           <p class="lab-small" style="font-size:12px;margin-top:14px;opacity:.75">O teu voto é anónimo e ajuda a escolher; não cria direitos sobre as obras. Tarot de Luz © Pedro Castanheira. · Your vote is anonymous and helps choose; it creates no rights over the works.</p>
         </div>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres mandar-me um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send a voice note or talk? Via WhatsApp it is no longer anonymous.</p>
-        <p class="lab-small" style="font-size:15px;margin-top:18px">Gostaste? Podes tornar-te <a href="/support/#fazer-parte">colaborador(a) ou mecenas do laboratório</a>.</p>
+        <p class="lab-small" style="font-size:15px;margin-top:18px">Gostaste? Podes <a href="#lab-com" id="lab-fp">fazer parte do laboratório</a>: convites para sessões, grupos de conversa e para construir o Dicionário. · Want to take part?</p>
             <div class="lab-extra" id="lab-com" hidden>
           <h3>Queres fazer parte do laboratório?</h3>
           <p class="lab-small" style="font-size:14px">Convites para criar uma luz no laboratório, para os grupos de conversa e para construir o Dicionário. Opcional e à parte: o contacto não fica ligado às tuas respostas. · Invitations to the lab, optional and kept apart from your answers.</p>
@@ -562,11 +562,14 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-function restartLab(){f.reset();duN=0;$('lab-duelo').hidden=true;sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;f.escreve.focus()}
+function restartLab(){f.reset();duN=0;$('lab-duelo').hidden=true;sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;$('lab-com').hidden=true;f.escreve.focus()}
 /* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
-$('lab-restart').onclick=()=>{if(apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
+/* parte económica do laboratório desligada por agora (para voltar: LAB_APOIO=true) */
+const LAB_APOIO=false;
+$('lab-fp').onclick=e=>{e.preventDefault();$('lab-com').hidden=false;$('lab-com').scrollIntoView({behavior:'smooth',block:'center'})};
+$('lab-restart').onclick=()=>{if(!LAB_APOIO||apoiou())return restartLab();$('lab-apoio').hidden=false;$('lab-apoio').scrollIntoView({behavior:'smooth',block:'center'})};
 const AP={5:'<b>5 €</b> · Procuras outras luzes, sem limites, e cada uma entra no Dicionário Vivo de Luz, onde podes consultar as tuas entradas.',
   15:'<b>15 €</b> · Voltas a procurar luzes sem limites, o teu nome fica nos agradecimentos do projeto e recebes por email as luzes novas do laboratório, antes de saírem.',
   30:'<b>30 € · mecenas</b> · Voltas a procurar luzes sem limites, recebes por email as luzes novas do laboratório, o teu nome fica nos créditos de mecenas (no site e nas exposições) e és convidado(a) para a comunidade do laboratório.'};
