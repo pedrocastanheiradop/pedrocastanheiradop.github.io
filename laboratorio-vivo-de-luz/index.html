@@ -521,8 +521,8 @@ const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,
 /* consultar o dicionário de luz (a pergunta da 1.ª versão: «que palavra procurarias num dicionário de luz?») */
 {const AC={'manha':'manhã','meio-dia':'meio-dia','crepusculo':'crepúsculo','relampago':'relâmpago','neon':'néon','ecra':'ecrã','agua':'água','tremula':'trémula','grao':'grão','fluorescente':'fluorescente'};
  const head=e=>AC[e.k[0]]||e.k[0],list=L.map(e=>({w:head(e),e})).sort((a,b)=>a.w.localeCompare(b.w,'pt'));
- const show=q=>{const n=norm(q.trim());const r=n?list.filter(o=>o.e.k.some(k=>norm(k).includes(n))||norm(o.e.pt).includes(n)):list;
-   $('lab-dic-n').textContent=n?(r.length?r.length+' entrada'+(r.length>1?'s':''):'Ainda não está no dicionário: escreve-a na mesma.'):list.length+' entradas, de A a Z.';
+ const show=q=>{const n=norm(q.trim());const r=n?list.filter(o=>o.e.k.some(k=>norm(k).includes(n))||norm(o.e.pt).includes(n)):[];
+   $('lab-dic-n').textContent=n?(r.length?r.length+' entrada'+(r.length>1?'s':''):'Ainda não está no dicionário: escreve-a na mesma.'):'Escreve a palavra que procurarias. · Type the word you would look up.';
    $('lab-dic-list').innerHTML=r.map(o=>'<li><button type="button" data-w="'+esc(o.w)+'"><b>'+esc(o.w)+'</b><i>'+esc(o.e.pt)+' · '+esc(o.e.en)+'</i></button></li>').join('')};
  $('lab-dic-open').onclick=()=>{const b=$('lab-dic-box'),o=b.hidden;b.hidden=!o;$('lab-dic-open').setAttribute('aria-expanded',String(o));if(o){show($('lab-dic-q').value);$('lab-dic-q').focus()}};
  $('lab-dic-q').addEventListener('input',e=>show(e.target.value));
