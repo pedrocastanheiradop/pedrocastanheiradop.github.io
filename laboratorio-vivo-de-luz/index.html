@@ -283,6 +283,15 @@
       <details style="margin-top:8px"><summary class="lab-small" style="cursor:pointer">English prompt</summary><div class="lab-prompt" id="lab-pen"></div></details>
       <p class="lab-small" style="font-size:14px;margin-top:10px">Este é o prompt da tua luz. Copia-o e reproduz a tua luz num gerador de imagens à tua escolha (o inglês costuma funcionar melhor). · This is your light's prompt: copy it to recreate your light in any image generator.</p>
       <div class="lab-row" style="margin-top:6px"><button type="button" class="badge lab-btn ghost" id="lab-cp-pt">Copiar o prompt</button><button type="button" class="badge lab-btn ghost" id="lab-cp-en">Copy the English prompt</button><span class="lab-small" id="lab-cp-msg" role="status" style="font-size:14px"></span></div>
+      <div class="lab-extra" id="lab-try" style="margin-top:26px">
+        <h3>Experimenta a tua luz numa fotografia tua</h3>
+        <p class="lab-small" style="font-size:14px">Escolhe uma fotografia e vê como ficava com a tua luz. A fotografia fica só no teu aparelho: não é enviada nem guardada. · Try your light on one of your photos. It never leaves your device.</p>
+        <label class="badge lab-btn ghost" style="display:inline-block;cursor:pointer;margin-top:6px">Escolher fotografia · Choose a photo<input type="file" id="lab-try-f" accept="image/*" hidden></label>
+        <div id="lab-try-out" hidden style="margin-top:14px">
+          <canvas id="lab-try-c" style="width:100%;height:auto;display:block;background:#000" role="img" aria-label="A tua fotografia com a tua luz · Your photo with your light"></canvas>
+          <div class="lab-row" style="margin-top:10px;align-items:center"><label class="lab-small" for="lab-try-s" style="margin:0;font-size:14px">Força da luz · Strength</label><input type="range" id="lab-try-s" min="0" max="100" value="70" style="flex:1;min-width:140px;accent-color:var(--accent)"><button type="button" class="badge lab-btn ghost" id="lab-try-cmp">Ver original</button><button type="button" class="badge lab-btn ghost" id="lab-try-dl">Descarregar · Download</button></div>
+        </div>
+      </div>
 
       <div id="lab-save-box">
         <!-- fotografia opcional: desligada por agora (fica pronta para usar mais tarde: tirar o "hidden") -->
@@ -392,6 +401,7 @@ function render(){
   $('lab-ttl').textContent=p||a||'A tua luz';
   $('lab-chips').innerHTML=r.hits.map(h=>'<span>'+esc(h.e.pt)+'</span>').join('')+unknown.map(u=>'<span class="new" title="Ainda não está no dicionário">'+esc(u)+'</span>').join('');
   $('lab-ppt').textContent=pr.pt;$('lab-pen').textContent=pr.en;
+  if(window.labRelight)setTimeout(window.labRelight,60);
   return r;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,6 +483,41 @@ function saveCanvas(c,name,type){c.toBlob(b=>{const u=URL.createObjectURL(b),a=d
 const fileWord=()=>norm(cardWord()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'luz';
 /* copiar o prompt da luz, para a pessoa a reproduzir noutro sítio */
 [['lab-cp-pt','lab-ppt','Copiado.'],['lab-cp-en','lab-pen','Copied.']].forEach(([b,src,ok])=>{$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(src).textContent);$('lab-cp-msg').textContent=ok}catch(_){$('lab-cp-msg').textContent='Seleciona o texto e copia.'}}});
+/* experimentar a luz numa fotografia da pessoa: tudo no navegador, nada é enviado */
+{let photo=null,orig=false;
+ const rgb=c=>c||[255,255,255];
+ function relight(){
+  if(!photo||!state)return;const c=$('lab-try-c'),W=Math.min(1800,photo.naturalWidth),H=Math.round(W*photo.naturalHeight/photo.naturalWidth);
+  c.width=W;c.height=H;const x=c.getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(photo,0,0,W,H);
+  if(orig)return;
+  const k=$('lab-try-s').value/100,[r,g,b]=rgb(state.col),I=state.i??.6,Hh=state.h??.5,d=state.dir;
+  // 1. a cor da luz
+  x.globalCompositeOperation='multiply';x.globalAlpha=.55*k;x.fillStyle=`rgb(${(r+255)/2|0},${(g+255)/2|0},${(b+255)/2|0})`;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='soft-light';x.globalAlpha=.6*k;x.fillStyle=`rgb(${r},${g},${b})`;x.fillRect(0,0,W,H);
+  // 2. de onde vem a luz: o lado iluminado e a queda para a sombra (mais dura = mais contraste)
+  const dark=`rgba(0,0,0,${(.25+.55*Hh)*k})`;let gr;
+  if(d==='top')gr=x.createLinearGradient(0,0,0,H);
+  else if(d==='low')gr=x.createLinearGradient(0,H,0,0);
+  else if(d==='side')gr=x.createLinearGradient(0,0,W,0);
+  else gr=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.1,W/2,H/2,Math.max(W,H)*.75);
+  if(d==='back'){gr.addColorStop(0,dark);gr.addColorStop(1,'rgba(0,0,0,0)')}else{gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.45+.3*(1-Hh),'rgba(0,0,0,0)');gr.addColorStop(1,dark)}
+  x.globalCompositeOperation='multiply';x.globalAlpha=1;x.fillStyle=gr;x.fillRect(0,0,W,H);
+  // 3. a própria luz desenhada pelo laboratório, por cima
+  x.globalCompositeOperation='screen';x.globalAlpha=(.2+.35*I)*k;x.drawImage($('lab-c'),0,0,W,H);
+  x.globalCompositeOperation='soft-light';x.globalAlpha=.45*k;x.drawImage($('lab-c'),0,0,W,H);
+  // 4. pouca luz escurece; muita luz abre
+  if(I<.45){x.globalCompositeOperation='multiply';x.globalAlpha=1;x.fillStyle=`rgba(0,0,0,${(.45-I)*1.3*k})`;x.fillRect(0,0,W,H)}
+  // 5. o grão da luz
+  if(grainCanvas){x.globalCompositeOperation='overlay';x.globalAlpha=Math.min(.6,(state.g||.3))*k;const pat=x.createPattern(grainCanvas,'repeat');x.fillStyle=pat;x.fillRect(0,0,W,H)}
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ }
+ $('lab-try-f').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const im=new Image();im.onload=()=>{photo=im;$('lab-try-out').hidden=false;relight();$('lab-try-out').scrollIntoView({behavior:'smooth',block:'center'})};im.src=URL.createObjectURL(file)});
+ $('lab-try-s').addEventListener('input',relight);
+ $('lab-try-cmp').addEventListener('pointerdown',()=>{orig=true;relight()});['pointerup','pointerleave'].forEach(t=>$('lab-try-cmp').addEventListener(t,()=>{if(orig){orig=false;relight()}}));
+ $('lab-try-cmp').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){orig=!orig;relight()}});
+ $('lab-try-dl').onclick=()=>saveCanvas($('lab-try-c'),'a-minha-luz-'+fileWord()+'.jpg','image/jpeg');
+ window.labRelight=relight;
+}
 /* consultar o dicionário de luz (a pergunta da 1.ª versão: «que palavra procurarias num dicionário de luz?») */
 {const AC={'manha':'manhã','meio-dia':'meio-dia','crepusculo':'crepúsculo','relampago':'relâmpago','neon':'néon','ecra':'ecrã','agua':'água','tremula':'trémula','grao':'grão','fluorescente':'fluorescente'};
  const head=e=>AC[e.k[0]]||e.k[0],list=L.map(e=>({w:head(e),e})).sort((a,b)=>a.w.localeCompare(b.w,'pt'));
