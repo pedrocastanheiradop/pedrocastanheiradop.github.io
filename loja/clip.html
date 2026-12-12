@@ -3,45 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarot de Luz — o teu clip (protótipo)</title>
+<title>Tarot de Luz — a tua carta em movimento (protótipo)</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f0d0b;--ink:#ece4d6;--mute:#a69c8c;--gold:#c9a36b;--line:#2d2822}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif}
-main{max-width:980px;margin:0 auto;padding:28px 18px 60px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:36px;align-items:start}
-@media(max-width:760px){main{grid-template-columns:1fr}}
-canvas{width:100%;aspect-ratio:9/16;background:#000;border:1px solid var(--line);display:block}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px;display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+canvas{width:100%;aspect-ratio:1;background:#000;display:block}
 h1{font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 10px}
 p{color:var(--mute);margin:0 0 18px}
 label{display:block;margin:14px 0 6px;color:var(--mute)}
-select,input{width:100%;font:inherit;font-size:17px;padding:10px 12px;background:#17140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:46px}
-button{font:inherit;font-size:18px;padding:12px 20px;min-height:48px;border-radius:6px;cursor:pointer;border:1px solid var(--gold)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.solid{background:var(--gold);color:#1a1410}.ghost{background:none;color:var(--gold)}
+select{width:100%;font:inherit;font-size:17px;padding:10px 12px;background:#17140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:46px}
+button{font:inherit;font-size:18px;padding:12px 20px;min-height:48px;border-radius:6px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1a1410;margin-top:20px}
 button:disabled{opacity:.5;cursor:default}
-#st{margin-top:14px;color:var(--gold);min-height:1.5em}
-#dl{color:var(--gold)}
+#st{margin-top:14px;color:var(--gold);min-height:1.5em}#st a{color:var(--gold)}
 small{display:block;margin-top:22px;color:var(--mute);font-size:14px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-  <canvas id="cv" width="720" height="1280" aria-label="Pré-visualização do clip animado da carta"></canvas>
+  <canvas id="cv" width="1080" height="1080" aria-label="A fotografia da carta, em movimento"></canvas>
   <div>
-    <h1>O teu clip de luz</h1>
-    <p>No fim do jogo, a carta que escolheste ganha movimento: a luz respira, a câmara aproxima-se e a mensagem aparece. Recebes um clip vertical de 8 segundos, pronto para stories e reels.</p>
+    <h1>A tua carta em movimento</h1>
+    <p>Só a fotografia, viva: a água corre, as gotas brilham. Um clip de 8 segundos em loop.</p>
     <label for="card">Carta</label>
     <select id="card"></select>
-    <label for="who">O teu nome (opcional)</label>
-    <input id="who" maxlength="28" placeholder="por exemplo, Maria">
-    <div class="row">
-      <button class="ghost" id="play" type="button">Ver outra vez</button>
-      <button class="solid" id="rec" type="button">Receber o meu clip</button>
-    </div>
+    <button id="rec" type="button">Receber o meu clip</button>
     <div id="st" role="status"></div>
     <small>Protótipo. Tudo acontece no teu browser: não há conta, nem envio de dados.</small>
   </div>
@@ -49,60 +39,59 @@ small{display:block;margin-top:22px;color:var(--mute);font-size:14px}
 <script>
 {
 const DECK=[{"L": "A", "n": "O Louco", "t": "Energia pura, sem número."}, {"L": "B", "n": "I · O Mago", "t": "Tudo começa."}, {"L": "C", "n": "II · A Papisa", "t": "Acumulação e gestação."}, {"L": "D", "n": "III · A Imperatriz", "t": "Explosão criativa."}, {"L": "E", "n": "IV · O Imperador", "t": "Estabilidade e domínio da matéria."}, {"L": "F", "n": "V · O Papa", "t": "A ponte entre o que és e o teu ideal."}, {"L": "G", "n": "VI · O Namorado", "t": "As primeiras escolhas do coração: o prazer, a relação, fazer o que se ama."}, {"L": "H", "n": "VII · O Carro", "t": "Ação no mundo."}, {"L": "I", "n": "VIII · A Justiça", "t": "Equilíbrio e perfeição."}, {"L": "J", "n": "IX · O Eremita", "t": "Crise e passagem."}, {"L": "K", "n": "X · A Roda da Fortuna", "t": "Fim de um ciclo."}, {"L": "L", "n": "XI · A Força", "t": "Um novo começo, agora a partir de dentro."}, {"L": "M", "n": "XII · O Pendurado", "t": "Pausa e entrega."}, {"L": "N", "n": "XIII · Arcano sem nome", "t": "Transformação profunda."}, {"L": "O", "n": "XIV · Temperança", "t": "Circulação e cura."}, {"L": "P", "n": "XV · O Diabo", "t": "As forças das profundezas: desejo, paixão, dinheiro, a criatividade escura."}, {"L": "Q", "n": "XVI · A Casa de Deus", "t": "Abertura."}, {"L": "R", "n": "XVII · A Estrela", "t": "Encontraste o teu lugar no mundo."}, {"L": "S", "n": "XVIII · A Lua", "t": "Receptividade máxima."}, {"L": "T", "n": "XIX · O Sol", "t": "Uma nova construção, à luz do dia."}, {"L": "U", "n": "XX · O Julgamento", "t": "Um chamamento irresistível."}, {"L": "V", "n": "XXI · O Mundo", "t": "Realização total."}, {"L": "W", "n": "Copas · água", "t": "O centro emocional: o amor, os afetos, o que o coração pede e o que oferece."}, {"L": "X", "n": "Espadas · ar", "t": "O centro intelectual: o pensamento, a palavra, a decisão."}, {"L": "Y", "n": "Paus · fogo", "t": "O centro sexual e criativo: o desejo, a energia, o impulso de fazer."}, {"L": "Z", "n": "Ouros · terra", "t": "O centro material: o corpo, a saúde, a casa, o dinheiro, o trabalho."}];
-const cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height,D=8;
-const sel=document.getElementById('card'),who=document.getElementById('who'),st=document.getElementById('st');
+const D=8;
+const cv=document.getElementById('cv'),sel=document.getElementById('card'),st=document.getElementById('st');
 sel.innerHTML=DECK.map((c,i)=>`<option value="${i}">${c.L} · ${c.n}</option>`).join('');
-const q=new URLSearchParams(location.search);const qi=DECK.findIndex(c=>c.L===(q.get('c')||'').toUpperCase());sel.value=qi>=0?qi:21;
-if(q.get('n'))who.value=q.get('n');
-let img=null,t0=0,raf=0;
-const dust=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.01+Math.random()*.03,p:Math.random()*6.28}));
-function load(){const c=DECK[sel.value];const im=new Image();im.onload=()=>{img=im;restart()};im.src='tarot/hd/'+c.L+'.jpg'}
-const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
-const fade=(t,a,b,c,d)=>t<a||t>d?0:t<b?ease((t-a)/(b-a)):t<c?1:1-ease((t-c)/(d-c));
-function wrap(s,maxW){const w=s.split(' ');const out=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(cx.measureText(tt).width>maxW&&l){out.push(l);l=x}else l=tt}if(l)out.push(l);return out}
-function draw(t){
-  const c=DECK[sel.value];cx.globalCompositeOperation='source-over';cx.fillStyle='#000';cx.fillRect(0,0,W,H);
-  if(img){
-    const z=1.06+.12*ease(t/D),srcS=1600/z,sx=200+(1600-srcS)/2+40*Math.sin(t*.25),sy=200+(1600-srcS)/2;
-    const cw=srcS*W/H;cx.globalAlpha=fade(t,0,1.2,D-.8,D+1);
-    cx.drawImage(img,sx+(srcS-cw)/2,sy,cw,srcS,0,0,W,H);cx.globalAlpha=1;
-    cx.globalCompositeOperation='screen';
-    const br=.18+.12*Math.sin(t*1.6);const g=cx.createRadialGradient(W*.55,H*.38,10,W*.55,H*.38,H*.7);
-    g.addColorStop(0,`rgba(255,214,150,${br})`);g.addColorStop(1,'rgba(255,214,150,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-    const sw=((t/D)*1.6-.3)*W;const g2=cx.createLinearGradient(sw-200,0,sw+200,H*.3);g2.addColorStop(0,'rgba(255,240,210,0)');g2.addColorStop(.5,'rgba(255,240,210,.10)');g2.addColorStop(1,'rgba(255,240,210,0)');cx.fillStyle=g2;cx.fillRect(0,0,W,H);
-    for(const d of dust){const y=((d.y-t*d.s)%1+1)%1,a=.25+.5*Math.abs(Math.sin(t*1.3+d.p));cx.fillStyle=`rgba(255,236,200,${a*.6})`;cx.beginPath();cx.arc(d.x*W+8*Math.sin(t+d.p),y*H,d.r,0,6.28);cx.fill()}
-    cx.globalCompositeOperation='source-over';
-    const v=cx.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(0,0,0,.55)');v.addColorStop(.28,'rgba(0,0,0,0)');v.addColorStop(.62,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.75)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
-  }
-  cx.textAlign='center';cx.textBaseline='alphabetic';
-  let a=fade(t,1.6,2.6,D-.9,D-.2);cx.globalAlpha=a;cx.fillStyle='#d9b97f';cx.font='400 190px "EB Garamond",Georgia,serif';cx.fillText(c.L,W/2,250);
-  cx.fillStyle='#efe6d6';cx.font='italic 400 46px "EB Garamond",Georgia,serif';cx.fillText(c.n,W/2,322);
-  a=fade(t,3.4,4.4,D-.9,D-.2);cx.globalAlpha=a;cx.fillStyle='#f4ecdf';cx.font='italic 400 50px "EB Garamond",Georgia,serif';
-  const lines=wrap('«'+c.t+'»',W-140);lines.forEach((l,i)=>cx.fillText(l,W/2,H-330+i*62-((lines.length-1)*31)));
-  const nm=who.value.trim();if(nm){a=fade(t,4.6,5.4,D-.9,D-.2);cx.globalAlpha=a;cx.fillStyle='#d9b97f';cx.font='400 38px "EB Garamond",Georgia,serif';cx.fillText('a carta de luz de '+nm,W/2,H-190)}
-  a=fade(t,5.8,6.6,D+1,D+2);cx.globalAlpha=a;cx.fillStyle='#cdbfa9';cx.font='400 32px "EB Garamond",Georgia,serif';cx.fillText('Tarot de Luz · @pepi.tus',W/2,H-110);cx.font='400 26px "EB Garamond",Georgia,serif';cx.fillStyle='#a69c8c';cx.fillText('pedrocastanheira.eu',W/2,H-70);
-  cx.globalAlpha=1;
-}
-function loop(now){const t=(now-t0)/1000;draw(Math.min(t,D));if(t<D)raf=requestAnimationFrame(loop);else if(!recording){setTimeout(()=>restart(),1200)}}
-let recording=false;
-function restart(){cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(loop)}
+const q=new URLSearchParams(location.search);const qi=DECK.findIndex(c=>c.L===(q.get('c')||'D').toUpperCase());sel.value=qi>=0?qi:3;
+const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;uniform sampler2D img;uniform float t;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){
+ float a=6.2831853*t/${D}.0;vec2 o1=vec2(cos(a),sin(a)),o2=vec2(sin(a),cos(a));
+ vec2 uv=v,d=vec2(0.);
+ d.x+=sin(uv.y*42.+uv.x*10.-a*3.)*.0018;
+ d.y+=sin(uv.x*33.-uv.y*16.-a*2.)*.0015;
+ d+=(vec2(n(uv*12.+o1*.9),n(uv*12.+3.7-o2*.9))-.5)*.006;
+ vec3 c=texture2D(img,.1+.8*clamp(uv+d,0.,1.)).rgb;
+ float ca=n(uv*20.+o1*1.6)*n(uv*15.-o2*1.3);
+ c*=.95+.13*ca;
+ float L=dot(c,vec3(.299,.587,.114));
+ float hi=smoothstep(.70,.95,L);
+ vec2 cell=floor(uv*160.);
+ float tw=pow(.5+.5*sin(a*4.+h(cell)*6.2831853),3.);
+ c+=hi*tw*.6*vec3(1.,.97,.9);
+ gl_FragColor=vec4(c,1.);
+}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+const tl=gl.getUniformLocation(pr,'t');const tex=gl.createTexture();let ready=false;
+function load(){ready=false;const c=DECK[sel.value];const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true};im.src='tarot/hd/'+c.L+'.jpg'}
+function draw(t){if(!ready)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(tl,t%D);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+window.__draw=draw;
+let t0=performance.now();(function loop(now){draw((now-t0)/1000);requestAnimationFrame(loop)})(t0);
+sel.addEventListener('change',load);
 function pickType(){const ts=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];return ts.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||''}
-document.getElementById('play').addEventListener('click',restart);
-sel.addEventListener('change',load);who.addEventListener('change',restart);
-document.getElementById('rec').addEventListener('click',async()=>{
+let recording=false;
+document.getElementById('rec').addEventListener('click',()=>{
   const b=document.getElementById('rec');if(recording)return;
   if(!cv.captureStream||!window.MediaRecorder){st.textContent='Este browser não consegue gravar vídeo. Experimenta no Chrome ou no Safari recente.';return}
-  const type=pickType();const ext=type.includes('mp4')?'mp4':'webm';
-  recording=true;b.disabled=true;st.textContent='A gravar o teu clip… (8 segundos)';
-  const rec=new MediaRecorder(cv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:6e6}:undefined);const parts=[];
+  const type=pickType(),ext=type.includes('mp4')?'mp4':'webm';
+  recording=true;b.disabled=true;st.textContent='A gravar… (8 segundos)';
+  const rec=new MediaRecorder(cv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:8e6}:undefined),parts=[];
   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
   rec.onstop=async()=>{recording=false;b.disabled=false;
-    const blob=new Blob(parts,{type:type||'video/webm'});const c=DECK[sel.value];const name='tarot-de-luz-'+c.L+'.'+ext;const file=new File([blob],name,{type:blob.type});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'A minha carta do Tarot de Luz · @pepi.tus'});st.textContent='Pronto.';return}catch(e){}}
-    const u=URL.createObjectURL(blob);st.innerHTML='';const a=document.createElement('a');a.id='dl';a.href=u;a.download=name;a.textContent='Descarregar o clip ('+ext.toUpperCase()+')';st.append(a);a.click()};
-  rec.start();restart();setTimeout(()=>rec.stop(),D*1000+300);
+    const blob=new Blob(parts,{type:type||'video/webm'}),c=DECK[sel.value],name='tarot-de-luz-'+c.L+'.'+ext,file=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});st.textContent='Pronto.';return}catch(e){}}
+    const u=URL.createObjectURL(blob);st.innerHTML='';const a=document.createElement('a');a.href=u;a.download=name;a.textContent='Descarregar o clip ('+ext.toUpperCase()+')';st.append(a);a.click()};
+  t0=performance.now();rec.start();setTimeout(()=>rec.stop(),D*1000+150);
 });
-document.fonts.load('400 40px "EB Garamond"').then(load,load);
+load();
 }
 </script>
 </body>
