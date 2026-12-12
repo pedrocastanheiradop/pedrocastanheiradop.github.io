@@ -195,7 +195,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <p class="k" id="cK"></p>
     <h2 id="cTitle"></h2>
     <p class="txt" id="cText"></p>
-    <div class="row"><button class="solid" id="share" type="button">Copiar o meu resultado</button><button id="again" type="button">Jogar outra vez</button><span id="copied" role="status"></span></div>
+    <div class="row"><button class="solid" id="share" type="button">Partilhar a minha carta</button><button id="again" type="button">Jogar outra vez</button><span id="copied" role="status"></span></div>
     <div class="mailc" id="mailc">
       <p>Queres receber a tua carta em alta resolução, por email?</p>
       <div class="row"><input type="email" id="mEm" autocomplete="email" placeholder="o teu email" aria-label="o teu email"><button class="solid" id="mSend" type="button">Enviar-me a carta</button></div>
@@ -446,13 +446,18 @@ $('pB').addEventListener('click',()=>choose(1));
 $('undo').addEventListener('click',()=>{if(busy||!hist.length)return;st=hist.pop();render()});
 const home=()=>{st=null;$('step').textContent='';$('copied').textContent='';show(0)};
 $('quit').addEventListener('click',home);
-$('again').addEventListener('click',home);
-$('share').addEventListener('click',async()=>{
+$('again').addEventListener('click',home);$('share').addEventListener('click',async()=>{
   const p=st&&st.result;if(!p)return;
   const [,s2,s3]=st.podium;
-  const t=`A minha carta do Tarot de Luz é ${p.L} · ${nameOnly(p)}. «${p.text.split('. ')[0]}.»`+(s2?` Pódio: 1.º ${p.L}, 2.º ${s2.L}${s3?', 3.º '+s3.L:''}.`:'')+` — Dicionário de Luz, Pedro Castanheira`;
-  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiado.'}catch(e){$('copied').textContent=t}
-});
+  const msg=`A minha carta do Tarot de Luz é ${p.L} · ${nameOnly(p)}. «${p.text.split('. ')[0]}.»`+(s2?` Pódio: 1.º ${p.L}, 2.º ${s2.L}${s3?', 3.º '+s3.L:''}.`:'')+` — Dicionário de Luz, Pedro Castanheira · @pepi.tus`;const url='https://pedrocastanheira.eu/loja/jogo.html';const full=msg+' '+url;
+  const out=$('copied');out.textContent='';
+  if(navigator.share){try{await navigator.share({text:msg,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let done=false;
+  try{const ta=document.createElement('textarea');ta.value=full;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(e){}
+  if(!done){try{await Promise.race([navigator.clipboard.writeText(full),new Promise((_,r)=>setTimeout(r,1500))]);done=true}catch(e){}}
+  if(done){out.textContent='Copiado ✓ Cola onde quiseres.';return}
+  out.innerHTML='';const lab=document.createElement('div');lab.textContent='Seleciona e copia:';const box=document.createElement('textarea');box.value=full;box.rows=4;box.style.cssText='width:100%;margin-top:8px;font:15px/1.4 inherit;background:transparent;color:inherit;border:1px solid currentColor;padding:8px';out.append(lab,box);box.focus();box.select();
+});;
 document.addEventListener('keydown',e=>{
   if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}

@@ -195,7 +195,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
     <p class="k" id="cK"></p>
     <h2 id="cTitle"></h2>
     <p class="txt" id="cText"></p>
-    <div class="row"><button class="solid" id="share" type="button">Copy my result</button><button id="again" type="button">Play again</button><span id="copied" role="status"></span></div>
+    <div class="row"><button class="solid" id="share" type="button">Share my card</button><button id="again" type="button">Play again</button><span id="copied" role="status"></span></div>
     <div class="mailc" id="mailc">
       <p>Would you like your card in high resolution, by email?</p>
       <div class="row"><input type="email" id="mEm" autocomplete="email" placeholder="your email" aria-label="your email"><button class="solid" id="mSend" type="button">Send me the card</button></div>
@@ -447,13 +447,18 @@ $('undo').addEventListener('click',()=>{if(busy||!hist.length)return;st=hist.pop
 const home=()=>{st=null;$('step').textContent='';$('copied').textContent='';show(0)};
 $('quit').addEventListener('click',home);
 $('again').addEventListener('click',home);
-$('share').addEventListener('click',async()=>{
+$$('share').addEventListener('click',async()=>{
   const p=st&&st.result;if(!p)return;
   const [,s2,s3]=st.podium;
-  const t=`My Tarot de Luz card is ${p.L} · ${nameOnly(p)}. “${p.text.split('. ')[0]}.”`+(s2?` Podium: 1st ${p.L}, 2nd ${s2.L}${s3?', 3rd '+s3.L:''}.`:'')+` — Dicionário de Luz, Pedro Castanheira · pedrocastanheira.eu/loja/game.html`;
-  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=t}
-});
-document.addEventListener('keydown',e=>{
+  const msg=`My Tarot de Luz card is ${p.L} · ${nameOnly(p)}. “${p.text.split('. ')[0]}.”`+(s2?` Podium: 1st ${p.L}, 2nd ${s2.L}${s3?', 3rd '+s3.L:''}.`:'')+` — Dicionário de Luz, Pedro Castanheira · @pepi.tus`;const url='https://pedrocastanheira.eu/loja/game.html';const full=msg+' '+url;
+  const out=$('copied');out.textContent='';
+  if(navigator.share){try{await navigator.share({text:msg,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  let done=false;
+  try{const ta=document.createElement('textarea');ta.value=full;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(e){}
+  if(!done){try{await Promise.race([navigator.clipboard.writeText(full),new Promise((_,r)=>setTimeout(r,1500))]);done=true}catch(e){}}
+  if(done){out.textContent='Copied ✓ Paste it anywhere.';return}
+  out.innerHTML='';const lab=document.createElement('div');lab.textContent='Select and copy:';const box=document.createElement('textarea');box.value=full;box.rows=4;box.style.cssText='width:100%;margin-top:8px;font:15px/1.4 inherit;background:transparent;color:inherit;border:1px solid currentColor;padding:8px';out.append(lab,box);box.focus();box.select();
+});document.addEventListener('keydown',e=>{
   if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}
   else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}
