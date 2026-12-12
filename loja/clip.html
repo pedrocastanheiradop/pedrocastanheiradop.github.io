@@ -48,20 +48,28 @@ const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5
 const FS=`precision highp float;uniform sampler2D img;uniform float t;varying vec2 v;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){
- float a=6.2831853*t/${D}.0;vec2 o1=vec2(cos(a),sin(a)),o2=vec2(sin(a),cos(a));
- vec2 uv=v,d=vec2(0.);
- d.x+=sin(uv.y*42.+uv.x*10.-a*3.)*.0018;
- d.y+=sin(uv.x*33.-uv.y*16.-a*2.)*.0015;
- d+=(vec2(n(uv*12.+o1*.9),n(uv*12.+3.7-o2*.9))-.5)*.006;
+float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+5.)+.15*n(p*4.3+9.);}
+vec2 grad(vec2 p){float e=.04;return vec2(fb(p+vec2(e,0))-fb(p-vec2(e,0)),fb(p+vec2(0,e))-fb(p-vec2(0,e)))/(2.*e);}
+vec3 layer(vec2 uv,float ph){
+ vec2 F=vec2(-.12,1.)*.45;           // sentido da corrente
+ vec2 q=(uv-F*ph)*vec2(9.,6.);
+ vec2 g=grad(q);
+ vec2 d=g*.011;
  vec3 c=texture2D(img,.1+.8*clamp(uv+d,0.,1.)).rgb;
- float ca=n(uv*20.+o1*1.6)*n(uv*15.-o2*1.3);
- c*=.95+.13*ca;
- float L=dot(c,vec3(.299,.587,.114));
- float hi=smoothstep(.70,.95,L);
- vec2 cell=floor(uv*160.);
- float tw=pow(.5+.5*sin(a*4.+h(cell)*6.2831853),3.);
- c+=hi*tw*.6*vec3(1.,.97,.9);
+ float k=abs(fb(q*1.6+g*.4)-.5);       // cáusticas
+ float cau=1.-smoothstep(.0,.07,k);
+ c*=.93+.22*cau;
+ vec3 s=texture2D(img,.1+.8*clamp(uv-F*ph*.35+d*2.,0.,1.)).rgb;
+ float hi=smoothstep(.66,.92,dot(s,vec3(.299,.587,.114)));
+ return c+hi*vec3(1.,.97,.9)*.55;
+}
+void main(){
+ float P=2.0,p0=fract(t/P),p1=fract(t/P+.5),w=abs(1.-2.*p0);
+ vec3 c=mix(layer(v,p0),layer(v,p1+3.),1.-w);
+ float a=6.2831853*t/${D}.0;
+ float tw=pow(.5+.5*sin(a*16.+h(floor(v*170.))*6.2831853),4.);
+ float L=dot(texture2D(img,.1+.8*v).rgb,vec3(.299,.587,.114));
+ c+=smoothstep(.62,.9,L)*tw*.7;
  gl_FragColor=vec4(c,1.);
 }`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
