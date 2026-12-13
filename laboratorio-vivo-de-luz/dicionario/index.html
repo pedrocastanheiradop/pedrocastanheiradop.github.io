@@ -82,14 +82,14 @@ body:not(.locked) .gate{display:none}
 
 <section class="gate" aria-labelledby="gate-h"><div>
   <h1 id="gate-h">Dicionário Vivo de Luz</h1>
-  <p class="entry"><i>luz</i>, s.f. — um dicionário que se abre a quem o escreve.</p>
+  <p class="entry"><i data-en="light" data-pt="luz">luz</i>, s.f. — um dicionário que se abre a quem o escreve.</p>
   <p>Este dicionário é feito pelas pessoas que participam. Para o abrir, deixa a tua luz no Laboratório Vivo de Luz. Depois volta aqui, no mesmo browser.</p>
   <div class="row"><a class="btn solid" href="/laboratorio-vivo-de-luz/">Deixar a minha luz</a></div>
 </div></section>
 <div class="open-only">
 <header><div class="wrap">
   <h1>Dicionário Vivo de Luz</h1>
-  <p class="entry"><i>luz</i>, s.f. — um dicionário que continua a ser escrito por quem o lê.</p>
+  <p class="entry"><i data-en="light" data-pt="luz">luz</i>, s.f. — um dicionário que continua a ser escrito por quem o lê.</p>
   <p class="lead">Cada letra recebe as palavras e as luzes deixadas no <a href="/laboratorio-vivo-de-luz/">Laboratório Vivo de Luz</a>: a palavra, a luz que ela desenha e a sua ficha (cor, qualidade, direção, movimento), para que se possam ler e comparar umas com as outras.</p>
   <div class="stats" id="stats"></div>
 </div></header>
@@ -202,5 +202,6 @@ try{fetch(API).then(r=>r.json()).then(j=>build(j.words,j.photos)).catch(()=>{})}
 }
 }
 </script>
+<script src="/assets/i18n-pten.js" defer></script>
 </body>
 </html>

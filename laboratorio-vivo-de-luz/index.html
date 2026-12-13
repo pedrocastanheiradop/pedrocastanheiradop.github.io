@@ -552,5 +552,8 @@ $('lab-ap-ok').onclick=()=>{const mail=$('lab-ap-mail').value.trim();
 }
 </script>
 <script src="/assets/site.js" defer></script>
+<style>html:not([data-lang="pt"]) #lab-ppt,html:not([data-lang="pt"]) #lab-cp-pt{display:none}</style>
+<script>(function(){function u(){var en=document.documentElement.getAttribute('data-lang')!=='pt',d=document.getElementById('lab-pen');if(d&&d.parentElement.tagName==='DETAILS')d.parentElement.open=en;}document.addEventListener('DOMContentLoaded',function(){u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});});})();</script>
+<script src="/assets/i18n-pten.js" defer></script>
 </body>
 </html>
