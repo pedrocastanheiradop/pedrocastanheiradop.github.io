@@ -26,6 +26,13 @@ h1{font:400 40px/1.05 "Instrument Serif",Georgia,serif;margin:0}
 .play img{width:88px;height:88px;border-radius:8px;object-fit:cover;flex:none}
 .play b{display:block;font:400 28px/1.05 "Instrument Serif",Georgia,serif}
 .play span{display:block;color:var(--gold);font-size:14px;margin-top:6px}
+.pick{text-align:center;color:var(--gold);margin:28px 0 12px;font-size:15px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doors a{display:block;padding:10px 10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.doors img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.doors b{display:block;font:400 24px/1.1 "Instrument Serif",Georgia,serif;margin-top:10px}
+.doors span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.doors a:hover{border-color:var(--gold)}
 ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
 ul a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 18px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
 ul a small{display:block;color:var(--mute);font-weight:400;font-size:13px}
@@ -45,10 +52,13 @@ footer a{color:var(--mute)}
     <p class="who">Diretor de fotografia · Lisboa</p>
   </header>
 
-  <a class="play" href="/loja/jogo.html">
-    <img src="/loja/tarot/f/A.jpg" alt="Carta A, O Louco, do Tarot de Luz">
-    <div><b>Joga grátis o Tarot de Luz</b><span>Qual é a tua carta de luz? A primeira é grátis.</span></div>
-  </a>
+  <p class="pick">Escolhe a tua porta. É tudo grátis.</p>
+  <nav class="doors" aria-label="Jogos e laboratório">
+    <a href="/loja/jogo.html"><img src="/loja/tarot/f/B.jpg" alt=""><b>Duelo de luz</b><span>Escolhe entre fotografias até à tua carta</span></a>
+    <a href="/loja/tarot-online.html"><img src="/loja/tarot/verso.jpg" alt=""><b>Tarot de Luz</b><span>Faz uma pergunta e tira as cartas</span></a>
+    <a href="/laboratorio-vivo-de-luz/"><img src="/laboratorio-vivo-de-luz/og-luz.jpg" alt=""><b>Laboratório de Luz</b><span>Descreve uma luz e vê-a nascer</span></a>
+    <a href="/laboratorio-vivo-de-luz/dicionario/"><img src="/loja/tarot/f/D.jpg" alt=""><b>Dicionário Vivo</b><span>As luzes deixadas por quem passou</span></a>
+  </nav>
 
   <ul>
     <li><a href="/dicionario-de-luz/"><span>Dicionário de Luz<small>26 letras, 26 fotografias</small></span></a></li>
