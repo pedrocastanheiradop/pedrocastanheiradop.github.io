@@ -143,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   <div class="wrap">
     <h2>Oferecer a escolha</h2>
     <p class="sub">Queres oferecer uma fotografia a alguém e não sabes qual? Oferece um <b>vale-oferta</b>: quem o recebe joga o <a href="jogo.html">Tarot de Luz</a> e escolhe a sua fotografia do Dicionário de Luz.</p>
-    <div class="spec"><span><b>150 €</b> uma fotografia em Dibond 40×40</span><span><b>Assinada e numerada</b> no verso</span><span><b>Entregue em mão pelo autor</b>; o vale segue por email, com a tua dedicatória</span></div>
+    <div class="spec"><span><b>100 €</b> uma fotografia em Dibond 40×40</span><span><b>Assinada e numerada</b> no verso</span><span><b>Entregue em mão pelo autor</b>; o vale segue por email, com a tua dedicatória</span></div>
     <p class="note" style="margin-top:16px">Paga por MB WAY para o <b id="vMb"></b> e manda-me a mensagem com o nome de quem recebe e a dedicatória.</p>
     <div class="cta" style="margin-top:18px"><a class="btn" id="vWa" href="#">Oferecer por WhatsApp</a><a class="btn ghost" id="vEm" href="#">Oferecer por email</a></div>
   </div>
@@ -269,7 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 // Preenche aqui os teus dados de pagamento; enquanto estiverem vazios, a página diz que os envias por mensagem.
 const CFG={mbway:"916950832",revolut:"",iban:"",whatsapp:"351916950832",email:"castanheira.cine@gmail.com"};
 
-{const m=['Olá Pedro! Quero oferecer um vale-oferta do Dicionário de Luz (150 €): quem o recebe joga o Tarot de Luz e escolhe uma fotografia em Dibond 40×40, assinada e numerada.','Para quem é (nome):','Dedicatória:','O meu nome:','O meu email (para receber o vale):'].join('\n');
+{const m=['Olá Pedro! Quero oferecer um vale-oferta do Dicionário de Luz (100 €): quem o recebe joga o Tarot de Luz e escolhe uma fotografia em Dibond 40×40, assinada e numerada.','Para quem é (nome):','Dedicatória:','O meu nome:','O meu email (para receber o vale):'].join('\n');
  document.getElementById('vMb').textContent=CFG.mbway;
  document.getElementById('vWa').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(m);
  document.getElementById('vEm').href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Vale-oferta · Dicionário de Luz')+'&body='+encodeURIComponent(m);}
