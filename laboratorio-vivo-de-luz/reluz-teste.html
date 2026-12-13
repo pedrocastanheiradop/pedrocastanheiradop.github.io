@@ -21,6 +21,7 @@ label{color:#a69c8c;font-size:14px}
 <body>
 <main>
 <div id="st">A carregar o modelo de profundidade… (só na primeira vez, ~30 MB)</div>
+<div class="bar"><label for="up" style="font-size:16px;color:#c9a36b;cursor:pointer;border:1px solid #c9a36b;border-radius:6px;padding:8px 12px">Carregar a minha fotografia</label><input type="file" id="up" accept="image/*" style="display:none"></div>
 <div class="bar" id="photos"></div>
 <div class="bar" id="lights"></div>
 <div class="bar" id="dirs"></div>
@@ -35,6 +36,7 @@ const PHOTOS={retrato:'/img/pedro-castanheira-retrato-01.jpg',forca:'/loja/tarot
 const LIGHTS={fimdetarde:{n:'Fim de tarde',K:2900,i:.85,h:.75,dir:'low'},meiodia:{n:'Meio-dia',K:5800,i:1,h:.95,dir:'top'},horaazul:{n:'Hora azul',K:11000,i:.45,h:.05,dir:'side'},vela:{n:'Vela',K:1850,i:.7,h:.35,dir:'front'},janela:{n:'Janela',K:5200,i:.8,h:.55,dir:'side'},contraluz:{n:'Contraluz',K:4500,i:.9,h:.8,dir:'back'}};
 const DIRS={side:'Lado',low:'Rasante',top:'Cima',front:'Frente',back:'Contraluz',left:'Lado esq.'};
 const S={photo:'retrato',light:'fimdetarde',dir:'low'};
+const q=new URLSearchParams(location.search);if(q.get('K')){LIGHTS.minha={n:q.get('nome')||'A minha luz',K:+q.get('K'),i:+(q.get('i')||.7),h:+(q.get('h')||.5),dir:q.get('dir')||'side'};S.light='minha';S.dir=LIGHTS.minha.dir}
 function kelvin(K){K/=100;let r,g,b;if(K<=66){r=255;g=99.47*Math.log(K)-161.12;b=K<=19?0:138.52*Math.log(K-10)-305.04}else{r=329.7*Math.pow(K-60,-.1332);g=288.12*Math.pow(K-60,-.0755);b=255}const c=v=>Math.max(0,Math.min(255,v))/255;let a=[c(r),c(g),c(b)];const m=Math.max(...a);return a.map(v=>v/m)}
 function chips(el,map,key,cb){$(el).innerHTML=Object.entries(map).map(([k,v])=>`<button data-k="${k}">${typeof v==='string'?v:(v.n||k)}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.k;if(key==='light')S.dir=LIGHTS[S.light].dir;cb()};}
 function mark(){for(const [el,key] of [['photos','photo'],['lights','light'],['dirs','dir']])document.querySelectorAll('#'+el+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[key]))}
@@ -84,6 +86,7 @@ function render(P){
   const dv=$('dv');dv.width=W;dv.height=H;const dx=dv.getContext('2d'),od=dx.createImageData(W,H);for(let k=0;k<W*H;k++){const v=D[k]*255;od.data[k*4]=od.data[k*4+1]=od.data[k*4+2]=v;od.data[k*4+3]=255}dx.putImageData(od,0,0);
 }
 async function go(){mark();$('st').textContent='A preparar…';const P=await prep(S.photo);render(P);$('st').textContent='Pronto: à esquerda o original, à direita a fotografia com a nova luz.'}
+$('up').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const k='up'+Date.now();PHOTOS[k]=r.result;S.photo=k;go()};r.readAsDataURL(f)};
 chips('photos',{retrato:'Retrato',camara:'Câmara',forca:'A Força',pendurado:'O Pendurado',outro:'O Outro Mundo'},'photo',go);
 chips('lights',LIGHTS,'light',go);chips('dirs',DIRS,'dir',go);
 window.__S=S;window.__go=go;
