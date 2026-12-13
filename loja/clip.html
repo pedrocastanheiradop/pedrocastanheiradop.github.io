@@ -28,7 +28,7 @@ small{display:block;margin-top:22px;color:var(--mute);font-size:14px}
   <canvas id="cv" width="1080" height="1080" aria-label="A fotografia da carta, em movimento"></canvas>
   <div>
     <h1>A tua carta em movimento</h1>
-    <p>Só a fotografia, viva: a água corre, as gotas brilham. Nunca se repete: o clip que recebes é só teu.</p>
+    <p>Só a fotografia, viva: o que está nela ganha movimento. Nunca se repete: o clip que recebes é só teu.</p>
     <label for="card">Carta</label>
     <select id="card"></select>
     <button id="rec" type="button">Receber o meu clip</button>
@@ -45,10 +45,14 @@ sel.innerHTML=DECK.map((c,i)=>`<option value="${i}">${c.L} · ${c.n}</option>`).
 const q=new URLSearchParams(location.search);const qi=DECK.findIndex(c=>c.L===(q.get('c')||'D').toUpperCase());sel.value=qi>=0?qi:3;
 const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
 const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;uniform sampler2D img;uniform float t;varying vec2 v;
+const HEAD=`precision highp float;uniform sampler2D img;uniform float t;varying vec2 v;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+5.)+.15*n(p*4.3+9.);}
+vec3 tx(vec2 u){return texture2D(img,.1+.8*clamp(u,0.,1.)).rgb;}
+float box(vec2 u,vec4 r,float e){return smoothstep(r.x-e,r.x+e,u.x)*(1.-smoothstep(r.z-e,r.z+e,u.x))*smoothstep(r.y-e,r.y+e,u.y)*(1.-smoothstep(r.w-e,r.w+e,u.y));}
+`;
+const SH={
+D:`float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+5.)+.15*n(p*4.3+9.);}
 vec2 grad(vec2 p){float e=.04;return vec2(fb(p+vec2(e,0))-fb(p-vec2(e,0)),fb(p+vec2(0,e))-fb(p-vec2(0,e)))/(2.*e);}
 vec3 layer(vec2 uv,float ph,float id){
  vec2 F=vec2(-.12,1.)*.45;           // sentido da corrente
@@ -71,13 +75,44 @@ void main(){
  float L=dot(texture2D(img,.1+.8*v).rgb,vec3(.299,.587,.114));
  c+=smoothstep(.62,.9,L)*tw*.7;
  gl_FragColor=vec4(c,1.);
-}`;
+}`,
+L:`void main(){
+ vec2 uv=v,d=vec2(0.);
+ float sea=box(uv,vec4(-.1,.385,.222,.53),.006);
+ float wx=n(vec2(uv.x*26.-t*1.1,uv.y*150.))-.5, wy=n(vec2(uv.x*34.+t*.7,uv.y*190.+7.))-.5;
+ d+=sea*vec2(wx*.010,wy*.004);
+ float tarp=box(uv,vec4(-.1,.512,.205,.66),.012);
+ float fr=1.-clamp(uv.x/.2,0.,1.)*.8;
+ float wv=.6*sin(uv.x*17.-t*3.6)+.4*sin(uv.x*29.+uv.y*12.-t*5.9);
+ d.y+=tarp*wv*.0075*fr; float wire=box(uv,vec4(.19,-.1,.255,.2),.012);
+ d.x+=wire*sin(t*2.3)*.006*clamp(uv.y/.2,0.,1.);
+ vec3 c=tx(uv+d);
+ float L=dot(c,vec3(.299,.587,.114));
+ vec2 gq=(uv+vec2(t*.004,0.))*vec2(150.,420.);vec2 cell=floor(gq),fc=fract(gq)-.5;
+ float on=step(.82,h(cell));
+ float tw=pow(max(0.,sin(t*(2.5+4.*h(cell+3.))+h(cell+9.)*6.2831)),8.);
+ float dot1=1.-smoothstep(.0,.45,length(fc*vec2(1.,1.6)));
+ c+=sea*on*tw*dot1*smoothstep(.35,.6,L)*vec3(1.,.95,.85)*.9;
+ float sky=box(uv,vec4(-.1,-.1,.255,.375),.01);
+ c*=1.+sky*.06*sin(t*.7+uv.y*3.);
+ c*=.94+.12*n(vec2(uv.x*1.6-t*.09,uv.y*1.2+t*.03));
+ for(int i=0;i<36;i++){float fi=float(i);
+  float sp=.025+.06*h(vec2(fi,1.));
+  vec2 pp=vec2(fract(h(vec2(fi,2.))+t*sp),.74+.25*h(vec2(fi,3.))+.008*sin(t*2.+fi));
+  float r=.0012+.0025*h(vec2(fi,4.));
+  c+=vec3(1.,.9,.75)*.35*(1.-smoothstep(0.,r,length((uv-pp)*vec2(1.,1.))));
+ }
+ gl_FragColor=vec4(c,1.);
+}`,
+_:`void main(){vec2 uv=v;vec3 c=tx(uv+vec2(n(uv*6.+t*.3)-.5,n(uv*6.-t*.3+4.)-.5)*.003);c*=.94+.12*n(vec2(uv.x*1.6-t*.09,uv.y*1.2));gl_FragColor=vec4(c,1.);}`
+};
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
-const tl=gl.getUniformLocation(pr,'t');const tex=gl.createTexture();let ready=false;
-function load(){ready=false;const c=DECK[sel.value];const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+const progs={};let tl=null;
+function use(L){const k=SH[L]?L:'_';if(!progs[k]){const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,HEAD+SH[k]));gl.linkProgram(pr);progs[k]=pr}
+ const pr=progs[k];gl.useProgram(pr);const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);tl=gl.getUniformLocation(pr,'t');gl.uniform1i(gl.getUniformLocation(pr,'img'),0)}
+const tex=gl.createTexture();let ready=false;
+function load(){ready=false;const c=DECK[sel.value];const im=new Image();im.onload=()=>{use(c.L);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true};im.src='tarot/hd/'+c.L+'.jpg'}
 function draw(t){if(!ready)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(tl,t%3600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
