@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://pedrocastanheira.eu/loja/tarot-online-en.html">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/tarot-online-en.html">
 <meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
-<meta name="description" content="Readings with the cards of the Tarot de Luz (Tarot of Light), online and without limits, with the booklet of the 10 extra cards, from 15 €. Dicionário de Luz, Pedro Castanheira.">
+<meta name="description" content="Draw cards from the Tarot de Luz online, for free. Dicionário de Luz, Pedro Castanheira.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ input:focus{outline:1px solid var(--gold)}
     <p class="status" id="status"></p>
   </div>
 
-  <aside class="apoio" id="apoio">
+  <aside class="apoio" id="apoio" hidden>
     <h2 id="aT">Unlimited game + booklet</h2>
     <p id="aP">The first reading is free. Unlock the game without limits and receive the <b>game booklet</b> by email: the 10 extra cards of the Tarot de Luz. Choose how much you give: it helps the light lab. And in the <a href="game.html">game</a>, any Dibond photograph drops to 100 €.</p>
     <div id="aForm">
@@ -173,15 +173,11 @@ const POS={1:['Today\'s light'],3:['Where you come from','Where you are','Where 
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 let n=1,drawn=[],order=[],amount='15';
-const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>open()||used()<1;
+const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>true;
 
 function status(){
-  const s=$('#status');
-  if(open()){s.innerHTML='<b>Tarot open.</b> Thank you for your support. Draw as many cards as you like.';$('#aForm').classList.add('hide');$('#aDone').classList.remove('hide');
-    $('#aDone').textContent='Thank you. The game is open without limits in this browser, and the booklet with the 10 extra cards will reach your email as soon as I confirm the payment.';$('#aT').textContent='Tarot open';$('#aP').classList.add('hide')}
-  else if(used()<1)s.textContent='The first reading is free.';
-  else{s.innerHTML='You have had your free reading. <b>To continue, unlock the game and get the booklet, from 15 €.</b>'}
-  $('#go').disabled=!canPlay();
+  $('#status').textContent='';
+  $('#go').disabled=false;
 }
 document.querySelectorAll('.spreads button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('.spreads button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{amount=b.dataset.v;document.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});

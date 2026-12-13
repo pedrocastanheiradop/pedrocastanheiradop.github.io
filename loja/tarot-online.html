@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://pedrocastanheira.eu/loja/tarot-online-en.html">
 <meta property="og:url" content="https://pedrocastanheira.eu/loja/tarot-online.html">
 <meta property="og:image" content="https://pedrocastanheira.eu/loja/img/tarot.jpg">
-<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e sem limites, com o livreto das 10 cartas extra do Tarot, a partir de 15 €. Dicionário de Luz, Pedro Castanheira.">
+<meta name="description" content="Faz tiragens com as cartas do Tarot de Luz, online e grátis. Dicionário de Luz, Pedro Castanheira.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ input:focus{outline:1px solid var(--gold)}
     <p class="status" id="status"></p>
   </div>
 
-  <aside class="apoio" id="apoio">
+  <aside class="apoio" id="apoio" hidden>
     <h2 id="aT">Jogo sem limites + livreto</h2>
     <p id="aP">A primeira tiragem é oferta. Desbloqueia o jogo sem limites e recebe por email o <b>livreto do jogo</b>: as 10 cartas extra do Tarot de Luz. Escolhe quanto dás: ajuda o laboratório de luz. E no <a href="jogo.html">jogo</a>, qualquer fotografia em Dibond passa a 100 €.</p>
     <div id="aForm">
@@ -173,15 +173,11 @@ const POS={1:['A luz de hoje'],3:['De onde vens','Onde estás','Para onde vais']
 const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 let n=1,drawn=[],order=[],amount='15';
-const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>open()||used()<1;
+const used=()=>+get('pc-tdl-n',0), open=()=>!!get('pc-tdl-apoio',''), canPlay=()=>true;
 
 function status(){
-  const s=$('#status');
-  if(open()){s.innerHTML='<b>Tarot aberto.</b> Obrigado pelo apoio. Tira as cartas que quiseres.';$('#aForm').classList.add('hide');$('#aDone').classList.remove('hide');
-    $('#aDone').textContent='Obrigado. O jogo está aberto sem limites neste navegador, e o livreto com as 10 cartas extra chega ao teu email assim que eu confirmar o MB WAY.';$('#aT').textContent='Tarot aberto';$('#aP').classList.add('hide')}
-  else if(used()<1)s.textContent='A primeira tiragem é oferta.';
-  else{s.innerHTML='Já fizeste a tiragem de oferta. <b>Para continuar, desbloqueia o jogo e recebe o livreto, a partir de 15 €.</b>'}
-  $('#go').disabled=!canPlay();
+  $('#status').textContent='';
+  $('#go').disabled=false;
 }
 document.querySelectorAll('.spreads button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('.spreads button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 document.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{amount=b.dataset.v;document.querySelectorAll('.amt button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});

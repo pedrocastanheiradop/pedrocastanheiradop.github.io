@@ -162,7 +162,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .reveal.shown .prize{opacity:1}
 .prize h3{font-weight:400;font-size:clamp(32px,4vw,44px);margin:0 0 10px}
 .prize h4{font-weight:400;font-style:italic;font-size:24px;margin:26px 0 10px}
-.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:10px}
 .ladder li{border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:6px}
 .ladder .v{font-size:34px;line-height:1;color:var(--mute)}
 .ladder b{font-weight:500;font-size:18px}
@@ -394,9 +394,8 @@ const firstL=()=>st.result&&st.result.L;
 const byL=L=>DECK.find(o=>o.L===L);
 function renderPrize(){
   const steps=[['Sem jogar',PRICE.full,'qualquer fotografia'],
-    ['Jogo sem limites',PRICE.ilim,ilim()?'qualquer fotografia: apoiaste o Tarot online':'qualquer fotografia, para quem <a href="tarot-online.html">joga o Tarot online sem limites</a> (a partir de 15 €, com o livreto)'],
     ['O teu pódio',PRICE.pod,'cada uma das 3 fotografias do teu pódio']];
-  const on=ilim(),cls=i=>i===0?'done was':i===1?(on?'done cur':''):'done cur';
+  const cls=i=>i===0?'done was':'done cur';
   $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${cls(i)}"><span class="v">${typeof v==='number'?v+' €':v}</span><b>${t}</b><span>${d}</span></li>`).join('');
   const p=st.result;
   const msg=[`Olá Pedro! Joguei o Tarot de Luz (a minha carta é ${p.L} · ${nameOnly(p)}) e quero fazer parte do laboratório vivo de luz.`,

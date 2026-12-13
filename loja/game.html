@@ -162,7 +162,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .reveal.shown .prize{opacity:1}
 .prize h3{font-weight:400;font-size:clamp(32px,4vw,44px);margin:0 0 10px}
 .prize h4{font-weight:400;font-style:italic;font-size:24px;margin:26px 0 10px}
-.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:10px}
 .ladder li{border:1px solid var(--line);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:6px}
 .ladder .v{font-size:34px;line-height:1;color:var(--mute)}
 .ladder b{font-weight:500;font-size:18px}
@@ -394,9 +394,8 @@ const firstL=()=>st.result&&st.result.L;
 const byL=L=>DECK.find(o=>o.L===L);
 function renderPrize(){
   const steps=[['Without playing',PRICE.full,'any photograph'],
-    ['Unlimited game',PRICE.ilim,ilim()?'any photograph: you supported the online Tarot':'any photograph, if you <a href="tarot-online-en.html">play the online Tarot without limits</a> (from 15 €, with the booklet)'],
     ['Your podium',PRICE.pod,'each of the 3 photographs on your podium']];
-  const on=ilim(),cls=i=>i===0?'done was':i===1?(on?'done cur':''):'done cur';
+  const cls=i=>i===0?'done was':'done cur';
   $('ladder').innerHTML=steps.map(([t,v,d],i)=>`<li class="${cls(i)}"><span class="v">${typeof v==='number'?v+' €':v}</span><b>${t}</b><span>${d}</span></li>`).join('');
   const p=st.result;
   const msg=[`Hello Pedro! I played the Tarot de Luz (my card is ${p.L} · ${nameOnly(p)}) and I want to take part in the Living Light Lab.`,
