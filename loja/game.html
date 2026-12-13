@@ -32,7 +32,7 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
 .hide{display:none!important}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.xmas{margin:14px 0 16px;padding:12px 14px;border:1px solid #6b5636;border-radius:6px;color:var(--soft);background:rgba(217,162,74,.07)}.xmas b{color:#d9a24a}.xmas a{color:#d9a24a}
+.xmas{margin:14px 0 16px;padding:12px 14px;border:1px solid #6b5636;border-radius:6px;color:var(--soft);background:rgba(217,162,74,.07)}.xmas b{color:#d9a24a}.xmas a{color:#d9a24a}#gift{margin-top:26px;scroll-margin-top:20px}
 </style>
 </head>
 <body>
@@ -214,11 +214,12 @@ button:focus-visible,.pick:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div class="prize" id="prize">
     <h3>Your prizes</h3>
-    <p class="lead2">Each photograph of the <em>Dicionário de Luz</em> on Dibond 40×40 cm, signed and numbered, costs 150 €. Playing lowers the price: the photographs on your podium are 100 € each.</p>
+    <p class="lead2">Each photograph of the <em>Dicionário de Luz</em> on Dibond 40×40 cm, signed and numbered, is worth <s style="color:var(--mute)">180 €</s> 150 €, with no delivery costs: signed and hand-delivered by the author. Playing lowers the price: the photographs on your podium are 100 € each.</p>
     <p class="xmas" id="xmas"></p>
     <ol class="ladder" id="ladder"></ol>
     <h4>Choose your photographs</h4>
     <div id="order"></div>
+    <div id="gift"></div>
     <div id="lab"></div>
   </div>
   <div class="sup" id="sup">
@@ -407,7 +408,10 @@ function renderPrize(){
     <ul style="color:var(--soft);margin:0 0 14px;padding-left:1.2em"><li>create a light in the lab, which enters the game and the Dictionary with your name;</li><li>join the conversation groups about light;</li><li>help choose the words for the next letters.</li></ul>
     <p>It is free and does not depend on any purchase. Your light is yours: you receive it digitally, it is never sold, and before you start you get an explanation and a simple consent form.</p>
     <div class="row">${links.join('')}<a class="lk" href="/laboratorio-vivo-de-luz/dicionario/">Open the Living Dictionary of Light</a></div><p style="color:var(--mute);font-size:14px;margin-top:10px">You reached the end: the Living Dictionary of Light is now open to you.</p></div>`;
-  const XM=new Date()<=new Date('2026-12-20T23:59:59');$('xmas').innerHTML=XM?'<b>Christmas</b> · Orders placed by <b>20 December</b> arrive before Christmas. Is it a gift? Tell me in the message who it is for.':'';$('xmas').hidden=!$('xmas').innerHTML;
+  const XM=new Date()<new Date('2026-12-25T00:00:00');$('xmas').innerHTML=XM?'<b>Christmas</b> · Want to give someone a photograph but not sure which one? Give them the choice: a <a href="#gift">gift voucher</a>. They play the Tarot de Luz and choose their own.':'';$('xmas').hidden=!$('xmas').innerHTML;
+  const gm=['Hello Pedro! I would like to give a Tarot de Luz gift voucher (150 €): the recipient plays and chooses one photograph of the Dicionário de Luz on Dibond 40×40, signed and numbered.','Who it is for (name):','Dedication:','My name:','My email (to receive the voucher):'].join('\n');
+  $('gift').innerHTML=`<h4>Give the choice: gift voucher</h4><p style="color:var(--soft);margin:0 0 12px">For anyone who wants to give a photograph but does not know which one. The recipient plays the Tarot de Luz and chooses <b>their</b> photograph, on Dibond 40×40, signed and numbered, hand-delivered by the author: <b>150 €</b>. I send you the voucher by email, with your dedication, to print or forward.</p><div class="pay">`+payBlock(gm,'Gift voucher · Tarot de Luz','v')+'</div>';
+
   renderOrder();
 }
 function renderOrder(){
@@ -423,7 +427,7 @@ function renderOrder(){
   const hint='';
   $('order').innerHTML=`<div class="chips">${shown.map(chip).join('')}<select id="oth" aria-label="Add another photograph"><option value="">+ another photograph</option>${rest.map(o=>`<option value="${o.L}">no. ${o.n} · ${o.L} · ${esc(nameOnly(o))}</option>`).join('')}</select></div>`+
    (pick.length?`<div class="pay"><p class="sum">${pick.length} ${pick.length>1?'photographs':'photograph'}: <b>${fmt(total)} €</b> <span style="color:var(--mute)">(instead of ${fmt(pick.length*PRICE.full)} €${hint})</span> · code <b>${ref}</b></p>`+payBlock(msg,'Dibond order · '+ref,'o')+
-     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Delivered by hand in Lisbon; elsewhere by courier, with shipping to be agreed.</p></div>`
+     `<p style="margin:8px 0 0;color:var(--mute);font-size:15px">Signed and hand-delivered by the author, with no delivery costs.</p></div>`
     :`<p style="color:var(--mute)">Tap a photograph to choose it.</p>`);
 }
 $('prize').addEventListener('click',e=>{
