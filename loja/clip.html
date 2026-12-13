@@ -28,7 +28,7 @@ small{display:block;margin-top:22px;color:var(--mute);font-size:14px}
   <canvas id="cv" width="1080" height="1080" aria-label="A fotografia da carta, em movimento"></canvas>
   <div>
     <h1>A tua carta em movimento</h1>
-    <p>Só a fotografia, viva: a água corre, as gotas brilham. Um clip de 8 segundos em loop.</p>
+    <p>Só a fotografia, viva: a água corre, as gotas brilham. Nunca se repete: o clip que recebes é só teu.</p>
     <label for="card">Carta</label>
     <select id="card"></select>
     <button id="rec" type="button">Receber o meu clip</button>
@@ -50,9 +50,9 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return .55*n(p)+.3*n(p*2.1+5.)+.15*n(p*4.3+9.);}
 vec2 grad(vec2 p){float e=.04;return vec2(fb(p+vec2(e,0))-fb(p-vec2(e,0)),fb(p+vec2(0,e))-fb(p-vec2(0,e)))/(2.*e);}
-vec3 layer(vec2 uv,float ph){
+vec3 layer(vec2 uv,float ph,float id){
  vec2 F=vec2(-.12,1.)*.45;           // sentido da corrente
- vec2 q=(uv-F*ph)*vec2(9.,6.);
+ vec2 q=(uv-F*ph)*vec2(9.,6.)+vec2(id*7.31,id*3.17);
  vec2 g=grad(q);
  vec2 d=g*.011;
  vec3 c=texture2D(img,.1+.8*clamp(uv+d,0.,1.)).rgb;
@@ -64,10 +64,10 @@ vec3 layer(vec2 uv,float ph){
  return c+hi*vec3(1.,.97,.9)*.55;
 }
 void main(){
- float P=2.0,p0=fract(t/P),p1=fract(t/P+.5),w=abs(1.-2.*p0);
- vec3 c=mix(layer(v,p0),layer(v,p1+3.),1.-w);
- float a=6.2831853*t/${D}.0;
- float tw=pow(.5+.5*sin(a*16.+h(floor(v*170.))*6.2831853),4.);
+ float P=2.0,x=t/P,p0=fract(x),p1=fract(x+.5),w=abs(1.-2.*p0);
+ vec3 c=mix(layer(v,p0,floor(x)),layer(v,p1,floor(x+.5)+100.),w);
+ vec2 cell=floor(v*170.);float r1=h(cell),r2=h(cell+31.);
+ float tw=pow(.5+.5*sin(t*(5.+6.*r1)+r2*6.2831853),4.);
  float L=dot(texture2D(img,.1+.8*v).rgb,vec3(.299,.587,.114));
  c+=smoothstep(.62,.9,L)*tw*.7;
  gl_FragColor=vec4(c,1.);
@@ -80,7 +80,7 @@ const tl=gl.getUniformLocation(pr,'t');const tex=gl.createTexture();let ready=fa
 function load(){ready=false;const c=DECK[sel.value];const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true};im.src='tarot/hd/'+c.L+'.jpg'}
-function draw(t){if(!ready)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(tl,t%D);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function draw(t){if(!ready)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(tl,t%3600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 window.__draw=draw;
 let t0=performance.now();(function loop(now){draw((now-t0)/1000);requestAnimationFrame(loop)})(t0);
 sel.addEventListener('change',load);
@@ -97,7 +97,7 @@ document.getElementById('rec').addEventListener('click',()=>{
     const blob=new Blob(parts,{type:type||'video/webm'}),c=DECK[sel.value],name='tarot-de-luz-'+c.L+'.'+ext,file=new File([blob],name,{type:blob.type});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});st.textContent='Pronto.';return}catch(e){}}
     const u=URL.createObjectURL(blob);st.innerHTML='';const a=document.createElement('a');a.href=u;a.download=name;a.textContent='Descarregar o clip ('+ext.toUpperCase()+')';st.append(a);a.click()};
-  t0=performance.now();rec.start();setTimeout(()=>rec.stop(),D*1000+150);
+  rec.start();setTimeout(()=>rec.stop(),D*1000+150);
 });
 load();
 }
