@@ -317,6 +317,7 @@
               <button type="button" class="badge lab-btn ghost" id="lab-dl-card">Descarregar a entrada · Entry</button>
               <button type="button" class="badge lab-btn" id="lab-dl-light">Descarregar a luz · Light</button>
             </div>
+            <div class="lab-row"><button type="button" class="badge lab-btn" id="lab-apply">Aplicar a minha luz a uma fotografia → · Apply my light to a photo</button></div>
           </div>
         </div>
         <p class="lab-small" style="font-size:15px;margin-bottom:6px">Queres mandar-me um áudio ou falar comigo? Por WhatsApp deixa de ser anónimo. · Want to send a voice note or talk? Via WhatsApp it is no longer anonymous.</p>
@@ -507,6 +508,8 @@ $('lab-mail-send').onclick=async()=>{const m=$('lab-mail-msg'),v=$('lab-mail').v
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Enviada. Vê a tua caixa de correio (e o spam, por via das dúvidas).'}
   catch(_){m.textContent='Não foi possível enviar agora. Descarrega a entrada aqui em baixo, ou tenta outra vez.';btn.disabled=false}};
 $('lab-dl-card').onclick=()=>saveCanvas($('lab-card'),'entrada-de-luz-'+fileWord()+'.png');
+$('lab-apply').onclick=()=>{try{localStorage.setItem('pc-luz-prompt-pt',$('lab-ppt').textContent||'');localStorage.setItem('pc-luz-prompt-en',$('lab-pen').textContent||'')}catch(_){}
+ const S2=state||{};const c=(S2.col||[255,200,150]).map(v=>Math.round(v)).join(',');const q=new URLSearchParams({c,i:(+S2.i||.7).toFixed(2),h:(+S2.h||.5).toFixed(2),dir:['side','low','top','front','back'].includes(S2.dir)?S2.dir:'side',nome:cardWord()||'A minha luz'});location.href='aplicar.html?'+q};
 $('lab-dl-light').onclick=()=>saveCanvas($('lab-c'),'luz-'+fileWord()+'.jpg','image/jpeg');
 /* fotografia opcional: reduzida no telemóvel antes de enviar */
 let photo='';
