@@ -58,7 +58,7 @@ async function prep(key){
   const lin=new Float32Array(W*H*3),Lm=new Float32Array(W*H);
   for(let k=0;k<W*H;k++){for(let c3=0;c3<3;c3++){const v=Math.pow(px[k*4+c3]/255,2.2);lin[k*3+c3]=v}Lm[k]=.2126*lin[k*3]+.7152*lin[k*3+1]+.0722*lin[k*3+2]}
   const Sh=blur(Lm,W,H,Math.round(W*.03));let mean=0;for(const v of Sh)mean+=v;mean/=Sh.length;
-  const alb=new Float32Array(W*H*3);for(let k=0;k<W*H;k++){const s=Math.max(.05,Sh[k]/mean);const f=1/Math.pow(s,.75);for(let c3=0;c3<3;c3++)alb[k*3+c3]=Math.min(1.6,lin[k*3+c3]*f)}
+  const alb=new Float32Array(W*H*3);for(let k=0;k<W*H;k++){const s=Math.max(.05,Sh[k]/mean);const f=Math.min(1.8,Math.max(.7,1/Math.pow(s,.6)));for(let c3=0;c3<3;c3++)alb[k*3+c3]=lin[k*3+c3]*f}
   // normals from depth
   const N=new Float32Array(W*H*3);const sc=W*.9;
   for(let y=1;y<H-1;y++)for(let x2=1;x2<W-1;x2++){const k=y*W+x2;const dx=(Ds[k+1]-Ds[k-1])*sc*.5,dy=(Ds[k+W]-Ds[k-W])*sc*.5;let nx=-dx,ny=-dy,nz=1;const l=Math.hypot(nx,ny,nz);N[k*3]=nx/l;N[k*3+1]=ny/l;N[k*3+2]=nz/l}
@@ -78,7 +78,7 @@ function render(P){
     const nx=N[k*3],ny=N[k*3+1],nz=N[k*3+2];let nd=nx*Lx+ny*Ly+nz*Lz;nd=Math.max(0,(nd+wrap)/(1+wrap));
     let rim=0;if(S.dir==='back'){rim=Math.pow(1-Math.max(0,nz),2.2)*1.4}
     const lit=(nd*shB[k]+rim)*I;
-    for(let c=0;c<3;c++){let v=alb[k*3+c]*(amb+lit*col[c]);v=v/(1+v*.35)*1.2;o.data[k*4+c]=255*Math.pow(Math.min(1,v),1/2.2)}o.data[k*4+3]=255}
+    const r0=alb[k*3]*(amb+lit*col[0]),g0=alb[k*3+1]*(amb+lit*col[1]),b0=alb[k*3+2]*(amb+lit*col[2]);const lu=.2126*r0+.7152*g0+.0722*b0+1e-5;const tl=lu/(1+lu*.6)*1.35;const sc2=tl/lu;const rgb=[r0*sc2,g0*sc2,b0*sc2];const mxc=Math.max(1,...rgb);for(let c=0;c<3;c++){o.data[k*4+c]=255*Math.pow(rgb[c]/mxc,1/2.2)}o.data[k*4+3]=255}
   bx.putImageData(o,0,0);
   const a=$('a');a.width=W;a.height=H;const ax=a.getContext('2d'),oa=ax.createImageData(W,H);oa.data.set(px);ax.putImageData(oa,0,0);
   const dv=$('dv');dv.width=W;dv.height=H;const dx=dv.getContext('2d'),od=dx.createImageData(W,H);for(let k=0;k<W*H;k++){const v=D[k]*255;od.data[k*4]=od.data[k*4+1]=od.data[k*4+2]=v;od.data[k*4+3]=255}dx.putImageData(od,0,0);
