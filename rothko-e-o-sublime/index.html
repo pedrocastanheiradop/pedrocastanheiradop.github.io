@@ -122,19 +122,20 @@
 </style>
 <style>.essay{max-width:72ch}.essay p{margin-bottom:18px;line-height:1.75}.essay h2.eh{font:300 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:56px 0 22px}.essay blockquote{margin:0 0 22px 0;padding-left:22px;border-left:2px solid var(--accent);color:var(--dim);font-style:italic}.essay sup a{color:var(--accent);text-decoration:none;font-size:.8em}.essay p.note,.essay p.bib{font-size:14.5px;color:var(--dim);margin-bottom:10px}.essay .meta{color:var(--dim);font-size:15px;margin-bottom:40px}</style>
 <style>@media print{@page{size:A4;margin:22mm 20mm}nav,footer{display:none}body{background:#fff;color:#111;font:11pt/1.55 Georgia,serif}.page-head{padding:0 0 10mm}.page-head h1{font-size:30pt;color:#111}.role,.sub,.crumbs{color:#444}.crumbs{display:none}section{padding:0;border:0}.wrap{max-width:none;padding:0}.essay{max-width:none}.essay h2.eh{color:#111;font-size:16pt;margin:10mm 0 4mm;break-after:avoid}.essay blockquote{color:#333;border-left-color:#b07a30}.essay p.note,.essay p.bib{color:#333;font-size:9.5pt}.essay sup a{color:#8a5a1a}a{color:#8a5a1a}}</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="/">Pedro Castanheira</a>
-    <ul>
-      <li><a href="/#work">Cinematography</a></li>
-      <li><a href="/stage/">Stage</a></li>
-      <li><a href="/exhibitions-research-press/">Installations</a></li>
-      <li><a href="/research/" aria-current="page">Research</a></li>
-      <li><a href="/editions/">Editions</a></li>
-      <li><a href="/#bio">About</a></li>
-      <li><a href="/#contact">Contact</a></li>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="/#work" data-en="Cinematography" data-pt="Cinematografia">Cinematography</a></li>
+      <li><a href="/stage/" data-en="Stage" data-pt="Palco">Stage</a></li>
+      <li><a href="/luz/" aria-current="page" data-en="Light" data-pt="Luz">Light</a></li>
+      <li><a href="/#bio" data-en="Bio" data-pt="Bio">Bio</a></li>
+      <li><a href="/#contact" data-en="Contact" data-pt="Contacto">Contact</a></li>
+      <li class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>·</span><button type="button" data-lang="pt" aria-pressed="false">PT</button></li>
     </ul>
   </div>
 </nav>
@@ -279,5 +280,6 @@
 </section>
 </main>
 <footer><div class="wrap">© 2026 Pedro Castanheira. <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

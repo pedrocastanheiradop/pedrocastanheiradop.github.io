@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light — photography, installations, research and editions by Pedro Castanheira</title>
+<meta name="description" content="Pedro Castanheira works with light beyond cinema: photography, installations, doctoral research, essays, editions and the Tarot de Luz.">
+<meta name="author" content="Pedro Castanheira">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pedrocastanheira.eu/luz/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Light — photography, installations, research and editions by Pedro Castanheira">
+<meta property="og:description" content="Pedro Castanheira works with light beyond cinema: photography, installations, doctoral research, essays, editions and the Tarot de Luz.">
+<meta property="og:image" content="https://pedrocastanheira.eu/img/o-outro-mundo-pedro-castanheira-20.jpg">
+<meta property="og:url" content="https://pedrocastanheira.eu/luz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0b; --fg:#ece6dc; --dim:#9b938a; --line:#2a2724; --accent:#e0a458;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:5;background:rgba(13,12,11,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font:500 15px Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--dim)}
+  nav ul a:hover{color:var(--fg)}
+
+  /* hero */
+  header.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.32)}.hero-media iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.15) 30%,rgba(13,12,11,.95))}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:72px;width:100%}
+  h1{font:300 clamp(48px,9vw,120px)/.95 Fraunces,Georgia,serif;letter-spacing:-.02em}
+  .role{margin-top:18px;font-size:clamp(16px,2vw,20px);color:var(--fg)}
+  .role span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:15px;margin-top:6px}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  h2{font:300 clamp(32px,4.5vw,52px)/1.1 Fraunces,Georgia,serif;margin-bottom:40px}
+  h2 small{display:block;font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+  /* work grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:34px}
+  .work{display:block}
+  .player{position:relative;aspect-ratio:16/9;background:#1a1816 center/cover no-repeat;cursor:pointer;overflow:hidden}
+  .player::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);transition:.3s}
+  .player:hover::before{background:rgba(0,0,0,.05)}
+  .player button{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .work h3{font:500 18px/1.3 Inter;margin-top:16px}
+  .work p{color:var(--dim);font-size:14.5px;margin-top:4px}
+  .badge{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;border-radius:20px}
+
+  /* bio */
+  .bio{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:60px;align-items:start}
+  .bio figure{position:sticky;top:90px;margin:0}
+  .bio img{display:block;width:100%;height:auto;filter:grayscale(.2)}
+  .bio p{margin-bottom:18px;max-width:68ch}
+  .bio p.lead{font:300 24px/1.45 Fraunces,Georgia,serif}
+  details{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+  summary{cursor:pointer;color:var(--accent);font-size:15px;margin-bottom:16px}
+
+  /* stage gallery */
+  .stage-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:44px}
+  .stage-intro p{max-width:62ch;margin-bottom:14px;color:var(--fg)}
+  .stage-intro p.dim{color:var(--dim);font-size:15px}
+  .credits{list-style:none;font-size:15px}
+  .credits li{padding:8px 0;border-bottom:1px solid var(--line)}
+  .credits li span{color:var(--dim)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .gallery a{display:block;overflow:hidden;background:#1a1816}
+  .gallery img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .5s}
+  .gallery a:hover img{transform:scale(1.03)}
+  .gallery a.tall img{object-position:50% 30%}
+  @media (max-width:760px){.stage-intro{grid-template-columns:1fr;gap:24px}}
+
+  /* lists */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px}
+  .cols h3{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .cols ul{list-style:none}
+  .cols li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .cols li em{font-style:normal;color:var(--dim)}
+
+  /* contact */
+  .contact a.big{font:300 clamp(26px,4vw,44px) Fraunces,Georgia,serif;text-decoration:none;border-bottom:1px solid var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;font-size:15px}
+  .links a{color:var(--dim);text-decoration:none}
+  .links a:hover{color:var(--fg)}
+  footer{padding:40px 0;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    nav ul{gap:16px} nav ul li:nth-child(2),nav ul li:nth-child(4){display:none}
+    .bio{grid-template-columns:1fr;gap:34px}
+    .bio figure{position:static;max-width:420px}
+    section{padding:80px 0}
+  }
+
+  .page-head{padding:120px 0 40px}
+  .page-head h1{font-size:clamp(44px,8vw,104px)}
+  .crumbs{font-size:13px;color:var(--dim);margin-bottom:28px}.crumbs a{color:var(--dim)}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .works a,.gallery a{display:block;overflow:hidden;background:#1a1816}
+  .works img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+  .works a:hover img{transform:scale(1.03)}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  .lb.on{display:flex}.lb img{max-width:94vw;max-height:88vh;object-fit:contain}
+  .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--dim);font-size:13px;padding:0 20px}
+  .lb button{position:absolute;top:50%;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:20px;transform:translateY(-50%)}
+  .lb .prev{left:6px}.lb .next{right:6px}
+
+  .stack>div{margin-bottom:64px}
+  .stack h3{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .stack ul{list-style:none;columns:3 260px;column-gap:44px}
+  .stack li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;break-inside:avoid}
+  .stack li em{font-style:normal;color:var(--dim)}
+.stack li>a{color:var(--fg);text-decoration:none;transition:color .2s}
+.stack li>a::after{content:"\2009\2197";color:var(--accent);font-size:.8em}
+.stack li>a:hover{color:var(--accent)}
+.stack li em a{color:var(--accent);text-decoration:none}
+.stack li em a:hover{text-decoration:underline}
+</style>
+<style>.essay{max-width:72ch}.essay p{margin-bottom:18px;line-height:1.75}.essay h2.eh{font:300 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:56px 0 22px}.essay blockquote{margin:0 0 22px 0;padding-left:22px;border-left:2px solid var(--accent);color:var(--dim);font-style:italic}.essay sup a{color:var(--accent);text-decoration:none;font-size:.8em}.essay p.note,.essay p.bib{font-size:14.5px;color:var(--dim);margin-bottom:10px}.essay .meta{color:var(--dim);font-size:15px;margin-bottom:40px}</style>
+<style>.fvideo{position:relative;aspect-ratio:16/9;background:#000;margin-bottom:40px}.fvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:50px;align-items:start}.ftext p{margin-bottom:16px;max-width:66ch}.ftext p.lead{font:300 22px/1.45 Fraunces,Georgia,serif}.ftext .pt{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;color:var(--dim);font-size:15.5px}aside h3{font:500 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}aside .credits{margin-bottom:28px}.flinks{font-size:14.5px;line-height:1.9}.flinks a{color:var(--accent);text-decoration:none}.eh{font:300 clamp(24px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:50px 0 20px}.fst{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.fst a{display:block;background:#1a1816;overflow:hidden}.fst img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}.fst a:hover img{transform:scale(1.03)}.note{font-size:13.5px;color:var(--dim);margin-top:14px}.back{margin:40px 0 0}.back a{color:var(--accent);text-decoration:none}.slb{position:fixed;inset:0;z-index:60;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center;cursor:zoom-out}.slb.on{display:flex}.slb img{max-width:94vw;max-height:86vh;object-fit:contain}.slb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--dim);font-size:13px}.slb button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:20px}.slb .p{left:6px}.slb .n{right:6px}@media(max-width:760px){.fgrid{grid-template-columns:1fr;gap:30px}}</style><link rel="stylesheet" href="/assets/site.css">
+<style>.lz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.lz article{border-top:1px solid var(--line);padding-top:22px}.lz .ph{display:block;aspect-ratio:4/3;background:#1a1816 center/cover no-repeat;margin-bottom:20px;transition:opacity .3s}.lz .ph:hover{opacity:.85}.lz h2{font:300 30px/1.15 Fraunces,Georgia,serif;margin:0 0 10px}.lz p{color:var(--dim);font-size:15.5px;margin-bottom:16px}.lz ul{list-style:none;font-size:15px;line-height:1.95}.lz ul a{color:var(--accent);text-decoration:none}.lz ul a:hover{color:var(--fg)}@media(max-width:860px){.lz{grid-template-columns:1fr;gap:44px}}</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/">Pedro Castanheira</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="/#work" data-en="Cinematography" data-pt="Cinematografia">Cinematography</a></li>
+      <li><a href="/stage/" data-en="Stage" data-pt="Palco">Stage</a></li>
+      <li><a href="/luz/" aria-current="page" data-en="Light" data-pt="Luz">Light</a></li>
+      <li><a href="/#bio" data-en="Bio" data-pt="Bio">Bio</a></li>
+      <li><a href="/#contact" data-en="Contact" data-pt="Contacto">Contact</a></li>
+      <li class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>·</span><button type="button" data-lang="pt" aria-pressed="false">PT</button></li>
+    </ul>
+  </div>
+</nav>
+<main>
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Pedro Castanheira</a> / <span data-en="Light" data-pt="Luz">Light</span></p>
+    <h1 data-en="Light" data-pt="Luz">Light</h1>
+    <p class="sub" style="margin-top:22px" data-en="Beyond the camera: photography, installations, research and editions — the same question about light, in other forms." data-pt="Para lá da câmara: fotografia, instalações, investigação e edições — a mesma pergunta sobre a luz, noutras formas.">Beyond the camera: photography, installations, research and editions — the same question about light, in other forms.</p>
+  </div>
+</header>
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="lz">
+      <article>
+        <a class="ph" href="/o-outro-mundo/" style="background-image:url(/img/o-outro-mundo-pedro-castanheira-20.jpg)" aria-label="O Outro Mundo"></a>
+        <h2 data-en="Photography &amp; installations" data-pt="Fotografia e instalações">Photography &amp; installations</h2>
+        <p data-en="Photographic series, exhibitions and video installations." data-pt="Séries fotográficas, exposições e instalações de vídeo.">Photographic series, exhibitions and video installations.</p>
+        <ul>
+          <li><a href="/o-outro-mundo/" data-en="O Outro Mundo — twenty photographs" data-pt="O Outro Mundo — vinte fotografias">O Outro Mundo — twenty photographs</a></li>
+          <li><a href="/dicionario-de-luz/" data-en="Dicionário de Luz — exhibition, Almada 2026" data-pt="Dicionário de Luz — exposição, Almada 2026">Dicionário de Luz — exhibition, Almada 2026</a></li>
+          <li><a href="/exhibitions-research-press/" data-en="Exhibitions, installations &amp; press" data-pt="Exposições, instalações e imprensa">Exhibitions, installations &amp; press</a></li>
+        </ul>
+      </article>
+      <article>
+        <a class="ph" href="/laboratorio-vivo-de-luz/" style="background-image:url(/laboratorio-vivo-de-luz/og-luz.jpg)" aria-label="Laboratório Vivo de Luz"></a>
+        <h2 data-en="Research" data-pt="Investigação">Research</h2>
+        <p data-en="Doctoral research on light and cinematography, essays and a participatory laboratory." data-pt="Doutoramento sobre luz e cinematografia, ensaios e um laboratório participativo.">Doctoral research on light and cinematography, essays and a participatory laboratory.</p>
+        <ul>
+          <li><a href="/laboratorio-vivo-de-luz/" data-en="Laboratório Vivo de Luz — take part" data-pt="Laboratório Vivo de Luz — participar">Laboratório Vivo de Luz — take part</a></li>
+          <li><a href="/research/" data-en="Research, masterclasses &amp; workshops" data-pt="Investigação, masterclasses e workshops">Research, masterclasses &amp; workshops</a></li>
+          <li><a href="/do-raio-a-nebulosa/" data-en="Essay: Do Raio à Nebulosa" data-pt="Ensaio: Do Raio à Nebulosa">Essay: Do Raio à Nebulosa</a></li>
+          <li><a href="/rothko-e-o-sublime/" data-en="Essay: Rothko e o Sublime" data-pt="Ensaio: Rothko e o Sublime">Essay: Rothko e o Sublime</a></li>
+          <li><a href="/support/" data-en="Support the laboratory" data-pt="Apoiar o laboratório">Support the laboratory</a></li>
+        </ul>
+      </article>
+      <article>
+        <a class="ph" href="/loja/" style="background-image:url(/loja/img/tarot.jpg)" aria-label="Tarot de Luz"></a>
+        <h2 data-en="Editions" data-pt="Edições">Editions</h2>
+        <p data-en="Books, music, prints and the Tarot de Luz." data-pt="Livros, música, impressões e o Tarot de Luz.">Books, music, prints and the Tarot de Luz.</p>
+        <ul>
+          <li><a href="/tarot/" data-en="Play the Tarot de Luz — free" data-pt="Joga o Tarot de Luz — grátis">Play the Tarot de Luz — free</a></li>
+          <li><a href="/loja/" data-en="Shop — prints &amp; Tarot deck" data-pt="Loja — impressões e baralho">Shop — prints &amp; Tarot deck</a></li>
+          <li><a href="/editions/" data-en="Books, music &amp; prints" data-pt="Livros, música e impressões">Books, music &amp; prints</a></li>
+          <li><a href="/licenciamento/" data-en="Image licensing" data-pt="Licenciamento de imagens">Image licensing</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Pedro Castanheira. <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

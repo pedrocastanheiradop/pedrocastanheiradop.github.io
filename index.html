@@ -208,20 +208,21 @@
   .slb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--dim);font-size:13px}
   .slb button{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:20px}.slb .p{left:6px}.slb .n{right:6px}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Pedro Castanheira</a>
-    <ul>
-      <li><a href="#work">Cinematography</a></li>
-      <li><a href="#stage">Stage</a></li>
-      <li><a href="/exhibitions-research-press/">Installations</a></li>
-      <li><a href="/research/">Research</a></li>
-      <li><a href="/editions/">Editions</a></li>
-      <li><a href="#bio">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <a class="brand" href="/">Pedro Castanheira</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="/#work" data-en="Cinematography" data-pt="Cinematografia">Cinematography</a></li>
+      <li><a href="/stage/" data-en="Stage" data-pt="Palco">Stage</a></li>
+      <li><a href="/luz/" data-en="Light" data-pt="Luz">Light</a></li>
+      <li><a href="/#bio" data-en="Bio" data-pt="Bio">Bio</a></li>
+      <li><a href="/#contact" data-en="Contact" data-pt="Contacto">Contact</a></li>
+      <li class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>·</span><button type="button" data-lang="pt" aria-pressed="false">PT</button></li>
     </ul>
   </div>
 </nav>
@@ -232,15 +233,15 @@
   </div>
   <div class="wrap">
     <h1>Pedro Castanheira</h1>
-    <p class="role">Cinematographer <span>·</span> Director of Photography <span>·</span> Lighting Designer</p>
-    <p class="sub">Diretor de fotografia — cinema, documentário, televisão, dança e teatro.</p><p style="margin-top:22px"><a href="https://vimeo.com/1103218370" class="badge" onclick="return openReel(event)" style="text-decoration:none;font-size:14px;padding:6px 14px">▶ Watch showreel</a></p>
+    <p class="role" data-en-html="Cinematographer <span>·</span> Director of Photography <span>·</span> Lighting Designer" data-pt-html="Diretor de fotografia <span>·</span> Cinematógrafo <span>·</span> Desenho de luz">Cinematographer <span>·</span> Director of Photography <span>·</span> Lighting Designer</p>
+    <p class="sub" data-en="Film, documentary, television, dance and theatre." data-pt="Cinema, documentário, televisão, dança e teatro.">Film, documentary, television, dance and theatre.</p><p class="hero-ctas"><a href="https://vimeo.com/1103218370" class="badge" onclick="return openReel(event)" style="text-decoration:none;font-size:14px;padding:6px 14px" data-en="▶ Watch showreel" data-pt="▶ Ver showreel">▶ Watch showreel</a><a href="#contact" class="badge ghost" style="text-decoration:none;font-size:14px;padding:6px 14px" data-en="Available for work" data-pt="Disponível para trabalho">Available for work</a></p>
   </div>
 </header>
 
 <main>
 <section id="work">
   <div class="wrap">
-    <h2><small>Selected work</small>Cinematography by Pedro Castanheira</h2>
+    <h2><small data-en="Selected work" data-pt="Trabalho selecionado">Selected work</small><span data-en="Cinematography by Pedro Castanheira" data-pt="Direção de fotografia de Pedro Castanheira">Cinematography by Pedro Castanheira</span></h2>
     <div class="grid">
 
       <article class="work">
@@ -356,7 +357,7 @@
 
 <section id="more-work">
   <div class="wrap">
-    <h2><small>More work</small>Fiction, documentary, music videos &amp; commercials</h2>
+    <h2><small data-en="More work" data-pt="Mais trabalho">More work</small><span data-en="Fiction, documentary, music videos &amp; commercials" data-pt="Ficção, documentário, videoclipes e publicidade">Fiction, documentary, music videos &amp; commercials</span></h2>
     <div class="grid small">
       <article class="work">
         <div class="player" data-vimeo="148311318" style="background-image:url(https://i.vimeocdn.com/video/550889737-f3df09ca8370bee328b91eced5db100bf3e0d26ae73c89bb32c8069496151ea4-d_1280)">
@@ -440,7 +441,7 @@
 
 <section id="archive">
   <div class="wrap">
-    <h2><small>Archive</small>Teasers, early work &amp; reels</h2>
+    <h2><small data-en="Archive" data-pt="Arquivo">Archive</small><span data-en="Teasers, early work &amp; reels" data-pt="Teasers, primeiros trabalhos e reels">Teasers, early work &amp; reels</span></h2>
     <div class="grid small">
       <article class="work">
         <div class="player" data-vimeo="224064338" style="background-image:url(https://i.vimeocdn.com/video/643027416-84140da5c3309e6c2f7f4aa6095a9cbf9d92eb2a52036090597bbc2485bc8788-d_1280)">
@@ -484,7 +485,7 @@
 
 <section id="stage">
   <div class="wrap">
-    <h2><small>Stage · Performing arts</small>Lighting &amp; video design for theatre and dance</h2>
+    <h2><small data-en="Stage · Performing arts" data-pt="Palco · Artes performativas">Stage · Performing arts</small><span data-en="Lighting &amp; video design for theatre and dance" data-pt="Desenho de luz e vídeo para teatro e dança">Lighting &amp; video design for theatre and dance</span></h2>
     <div class="grid">
       <article class="work">
         <a class="player" href="/stage/#medida-por-medida" style="background-image:url(/img/medida-por-medida-pedro-castanheira-01.jpg)" aria-label="Medida por Medida"><span class="play">→</span></a>
@@ -535,7 +536,7 @@
         <p style="margin-top:10px;font-size:13px"><a href="/stage/" style="color:var(--accent);text-decoration:none">Fotografias e info →</a></p>
       </article>
       <article class="work">
-        <a class="player" href="/stage/" style="background-image:url(/img/stills/after-teatro-camino-01.jpg)" aria-label="After"><span class="play">→</span></a>
+        <a class="player" href="/stage/" style="background-image:url(/img/stills/after-teatro-camino-02.jpg)" aria-label="After"><span class="play">→</span></a>
         <h3><a href="/stage/" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--line)">After</a></h3>
         <p>Nelson Marchant · Compañía Caminantes · Teatro Camino &amp; Teatro Aleph, Santiago de Chile · lighting design · 2013</p>
         <p style="margin-top:10px;font-size:13px"><a href="/stage/" style="color:var(--accent);text-decoration:none">Fotografias e info →</a></p>
@@ -574,7 +575,7 @@
 
 <section id="bio">
   <div class="wrap">
-    <h2><small>About</small>Pedro Castanheira</h2>
+    <h2><small>Bio</small><span data-en="Pedro Castanheira" data-pt="Pedro Castanheira">Pedro Castanheira</span></h2>
     <div class="bio">
       <figure><img src="img/pedro-castanheira-camara-perfil-4x.jpg" alt="Pedro Castanheira, Portuguese cinematographer and director of photography, beside a film camera" width="1360" height="1804"><img src="img/pedro-castanheira-retrato-01.jpg" alt="Pedro Castanheira, portrait" width="432" height="420" style="margin-top:14px"></figure>
       <div>
@@ -622,7 +623,7 @@
 
 </main>
 
-<footer><div class="wrap">© 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
+<footer><div class="wrap"><a href="#bio">Bio</a> · © 2026 Pedro Castanheira. Fotografias e imagens protegidas por direitos de autor — qualquer utilização requer licença. All images © — <a href="/licenciamento/">licensing / licenciamento</a>.</div></footer>
 
 <script>
 
@@ -655,5 +656,6 @@
 <script>
 (function(){var lb=document.getElementById("slb"),im=lb.querySelector("img"),cap=lb.querySelector("p"),set=[],i=0,title="";function show(){im.src=set[i].href;im.alt=set[i].querySelector("img").alt;cap.textContent=title+" · "+(i+1)+"/"+set.length+" · "+(set.credit||"© Pedro Castanheira");}document.querySelectorAll(".stills").forEach(function(g){var a=[].slice.call(g.querySelectorAll("a"));a.forEach(function(x,k){x.addEventListener("click",function(e){e.preventDefault();set=a;set.credit=g.dataset.credit;i=k;title=g.dataset.title;show();lb.classList.add("on");});});});lb.querySelector(".p").onclick=function(e){e.stopPropagation();i=(i-1+set.length)%set.length;show();};lb.querySelector(".n").onclick=function(e){e.stopPropagation();i=(i+1)%set.length;show();};im.onclick=function(e){e.stopPropagation();i=(i+1)%set.length;show();};lb.onclick=function(){lb.classList.remove("on");};document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key=="Escape")lb.classList.remove("on");if(e.key=="ArrowRight"){i=(i+1)%set.length;show();}if(e.key=="ArrowLeft"){i=(i-1+set.length)%set.length;show();}});})();
 </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

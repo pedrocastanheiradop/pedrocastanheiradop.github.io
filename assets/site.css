@@ -1,0 +1,20 @@
+/* Menu partilhado: Cinema · Palco · Luz · Contacto + EN/PT */
+nav ul{align-items:center}
+nav ul li{display:list-item!important}
+nav ul a[aria-current]{color:var(--fg)}
+nav .lang{display:flex!important;gap:6px;align-items:center;margin-left:6px;padding-left:18px;border-left:1px solid var(--line);color:var(--line)}
+nav .lang button{background:none;border:0;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--dim);cursor:pointer;padding:4px 2px}
+nav .lang button:hover{color:var(--fg)}
+nav .lang button[aria-pressed="true"]{color:var(--accent)}
+nav .nav-toggle{display:none;background:none;border:0;color:var(--fg);font-size:22px;line-height:1;cursor:pointer;padding:8px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-ctas .ghost{border-color:var(--line)!important;color:var(--dim)!important}
+.hero-ctas .ghost:hover{color:var(--fg)!important}
+@media (max-width:760px){
+  nav .nav-toggle{display:block}
+  nav ul{display:none!important;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0!important;background:rgba(13,12,11,.97);border-bottom:1px solid var(--line);padding:8px 28px 18px}
+  nav ul.open{display:flex!important}
+  nav ul li a{display:block;padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  nav .lang{border-left:0;padding:14px 0 0;margin:0}
+  nav .lang button{font-size:14px}
+}
