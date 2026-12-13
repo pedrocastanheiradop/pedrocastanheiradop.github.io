@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiluminar — teste</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f0d0b;color:#ece4d6;font:16px/1.45 Georgia,serif}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{width:100%;display:block;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #2d2822;background:#17140f;color:#ece4d6;cursor:pointer}
+button[aria-pressed=true]{border-color:#c9a36b;color:#c9a36b}
+#st{color:#c9a36b;min-height:1.4em}
+label{color:#a69c8c;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div id="st">A carregar o modelo de profundidade… (só na primeira vez, ~30 MB)</div>
+<div class="bar" id="photos"></div>
+<div class="bar" id="lights"></div>
+<div class="bar" id="dirs"></div>
+<div class="pair"><canvas id="a"></canvas><canvas id="b"></canvas></div>
+<p><label>Profundidade (teste):</label></p>
+<canvas id="dv" style="width:240px"></canvas>
+</main>
+<script type="module">
+import {pipeline,RawImage} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2';
+const $=id=>document.getElementById(id);
+const PHOTOS={retrato:'/img/pedro-castanheira-retrato-01.jpg',forca:'/loja/tarot/f/L.jpg',pendurado:'/loja/tarot/f/M.jpg',outro:'/img/o-outro-mundo-pedro-castanheira-15.jpg',camara:'/img/pedro-castanheira-camara-perfil-4x.jpg'};
+const LIGHTS={fimdetarde:{n:'Fim de tarde',K:2900,i:.85,h:.75,dir:'low'},meiodia:{n:'Meio-dia',K:5800,i:1,h:.95,dir:'top'},horaazul:{n:'Hora azul',K:11000,i:.45,h:.05,dir:'side'},vela:{n:'Vela',K:1850,i:.7,h:.35,dir:'front'},janela:{n:'Janela',K:5200,i:.8,h:.55,dir:'side'},contraluz:{n:'Contraluz',K:4500,i:.9,h:.8,dir:'back'}};
+const DIRS={side:'Lado',low:'Rasante',top:'Cima',front:'Frente',back:'Contraluz',left:'Lado esq.'};
+const S={photo:'retrato',light:'fimdetarde',dir:'low'};
+function kelvin(K){K/=100;let r,g,b;if(K<=66){r=255;g=99.47*Math.log(K)-161.12;b=K<=19?0:138.52*Math.log(K-10)-305.04}else{r=329.7*Math.pow(K-60,-.1332);g=288.12*Math.pow(K-60,-.0755);b=255}const c=v=>Math.max(0,Math.min(255,v))/255;let a=[c(r),c(g),c(b)];const m=Math.max(...a);return a.map(v=>v/m)}
+function chips(el,map,key,cb){$(el).innerHTML=Object.entries(map).map(([k,v])=>`<button data-k="${k}">${typeof v==='string'?v:(v.n||k)}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.k;if(key==='light')S.dir=LIGHTS[S.light].dir;cb()};}
+function mark(){for(const [el,key] of [['photos','photo'],['lights','light'],['dirs','dir']])document.querySelectorAll('#'+el+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[key]))}
+let depthP;const cache={};
+async function prep(key){
+  if(cache[key])return cache[key];
+  const img=new Image();img.src=PHOTOS[key];await img.decode();
+  const W=Math.min(640,img.naturalWidth),H=Math.round(W*img.naturalHeight/img.naturalWidth);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+  const px=x.getImageData(0,0,W,H).data;
+  $('st').textContent='A calcular a forma da fotografia…';
+  const raw=await RawImage.fromURL(PHOTOS[key]);const out=await depthP(raw);
+  const d=out.predicted_depth||out.depth;let dd,dw,dh;
+  if(d.dims){dh=d.dims[d.dims.length-2];dw=d.dims[d.dims.length-1];dd=d.data}else{dw=d.width;dh=d.height;dd=d.data}
+  // resample depth to W×H, normalise 0..1 (1 = near)
+  let mn=Infinity,mx=-Infinity;for(const v of dd){if(v<mn)mn=v;if(v>mx)mx=v}
+  const D=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){const sx=Math.min(dw-1,Math.floor(x2*dw/W)),sy=Math.min(dh-1,Math.floor(y*dh/H));D[y*W+x2]=(dd[sy*dw+sx]-mn)/(mx-mn)}
+  // smooth depth a bit
+  const Ds=blur(D,W,H,2);
+  // linear colour + estimate of original shading (big blur of luminance) -> albedo
+  const lin=new Float32Array(W*H*3),Lm=new Float32Array(W*H);
+  for(let k=0;k<W*H;k++){for(let c3=0;c3<3;c3++){const v=Math.pow(px[k*4+c3]/255,2.2);lin[k*3+c3]=v}Lm[k]=.2126*lin[k*3]+.7152*lin[k*3+1]+.0722*lin[k*3+2]}
+  const Sh=blur(Lm,W,H,Math.round(W*.03));let mean=0;for(const v of Sh)mean+=v;mean/=Sh.length;
+  const alb=new Float32Array(W*H*3);for(let k=0;k<W*H;k++){const s=Math.max(.05,Sh[k]/mean);const f=1/Math.pow(s,.75);for(let c3=0;c3<3;c3++)alb[k*3+c3]=Math.min(1.6,lin[k*3+c3]*f)}
+  // normals from depth
+  const N=new Float32Array(W*H*3);const sc=W*.9;
+  for(let y=1;y<H-1;y++)for(let x2=1;x2<W-1;x2++){const k=y*W+x2;const dx=(Ds[k+1]-Ds[k-1])*sc*.5,dy=(Ds[k+W]-Ds[k-W])*sc*.5;let nx=-dx,ny=-dy,nz=1;const l=Math.hypot(nx,ny,nz);N[k*3]=nx/l;N[k*3+1]=ny/l;N[k*3+2]=nz/l}
+  return cache[key]={W,H,px,D:Ds,alb,N,lin}}
+function blur(A,W,H,r){if(r<1)return A.slice();const t=new Float32Array(W*H),o=new Float32Array(W*H);for(let y=0;y<H;y++){let s=0;for(let x=-r;x<=r;x++)s+=A[y*W+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[y*W+x]=s/(2*r+1);s+=A[y*W+Math.min(W-1,x+r+1)]-A[y*W+Math.max(0,x-r)]}}for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){o[y*W+x]=s/(2*r+1);s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}return o}
+const LDIR={side:[.92,-.15,.35],left:[-.92,-.15,.35],low:[.95,.05,.18],top:[.05,-.95,.32],front:[.15,-.25,.95],back:[-.2,-.55,-.8]};
+function render(P){
+  const {W,H,alb,N,D,px}=P,L=LIGHTS[S.light],col=kelvin(L.K),[lx,ly,lz]=LDIR[S.dir];const ln=Math.hypot(lx,ly,lz),Lx=lx/ln,Ly=ly/ln,Lz=lz/ln;
+  const soft=1-L.h,wrap=.15+.6*soft;
+  // screen-space shadows: march toward light
+  const sh=new Float32Array(W*H);const dl=Math.hypot(Lx,Ly)||1e-3,sx=Lx/dl,sy=Ly/dl,rise=Math.max(.02,Lz)/dl;const Hs=.22,steps=Math.round(W*.25);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;let h0=D[k]*Hs,occ=0;if(Lz<.9){for(let s=2;s<steps;s+=2){const xx=Math.round(x+sx*s),yy=Math.round(y+sy*s);if(xx<0||yy<0||xx>=W||yy>=H)break;const rayH=h0+rise*s/W;const dh=D[yy*W+xx]*Hs-rayH;if(dh>0){occ=Math.min(1,occ+dh*40);if(occ>=1)break}}}sh[k]=1-occ}
+  const shB=blur(sh,W,H,Math.round(1+soft*W*.02));
+  const b=$('b');b.width=W;b.height=H;const bx=b.getContext('2d'),o=bx.createImageData(W,H);
+  const amb=.06+.22*soft,I=1.9*L.i;
+  for(let k=0;k<W*H;k++){
+    const nx=N[k*3],ny=N[k*3+1],nz=N[k*3+2];let nd=nx*Lx+ny*Ly+nz*Lz;nd=Math.max(0,(nd+wrap)/(1+wrap));
+    let rim=0;if(S.dir==='back'){rim=Math.pow(1-Math.max(0,nz),2.2)*1.4}
+    const lit=(nd*shB[k]+rim)*I;
+    for(let c=0;c<3;c++){let v=alb[k*3+c]*(amb+lit*col[c]);v=v/(1+v*.35)*1.2;o.data[k*4+c]=255*Math.pow(Math.min(1,v),1/2.2)}o.data[k*4+3]=255}
+  bx.putImageData(o,0,0);
+  const a=$('a');a.width=W;a.height=H;const ax=a.getContext('2d'),oa=ax.createImageData(W,H);oa.data.set(px);ax.putImageData(oa,0,0);
+  const dv=$('dv');dv.width=W;dv.height=H;const dx=dv.getContext('2d'),od=dx.createImageData(W,H);for(let k=0;k<W*H;k++){const v=D[k]*255;od.data[k*4]=od.data[k*4+1]=od.data[k*4+2]=v;od.data[k*4+3]=255}dx.putImageData(od,0,0);
+}
+async function go(){mark();$('st').textContent='A preparar…';const P=await prep(S.photo);render(P);$('st').textContent='Pronto: à esquerda o original, à direita a fotografia com a nova luz.'}
+chips('photos',{retrato:'Retrato',camara:'Câmara',forca:'A Força',pendurado:'O Pendurado',outro:'O Outro Mundo'},'photo',go);
+chips('lights',LIGHTS,'light',go);chips('dirs',DIRS,'dir',go);
+window.__S=S;window.__go=go;
+try{depthP=await pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{dtype:'fp32'});await go()}catch(e){$('st').textContent='Erro: '+e.message}
+</script>
+</body>
+</html>
