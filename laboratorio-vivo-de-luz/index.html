@@ -255,7 +255,7 @@
       <p id="lab-ttl" style="font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px"></p>
       <canvas id="lab-c" width="1500" height="1000" role="img" aria-label="Imagem da luz descrita · Image of the described light"></canvas>
       <div class="lab-chips" id="lab-chips"></div>
-      <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button><button type="button" class="badge lab-btn ghost" id="lab-anim" aria-pressed="false">▶ Animar a luz · Animate</button></div>
+      <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button></div>
       <div class="lab-sobre"><p class="lab-small">A luz cai sobre… · The light falls on…</p><div id="lab-sobre" class="lab-sobre-row"></div></div>
 
       <div class="lab-extra" id="lab-gap" style="border-color:#4a4239">
@@ -384,7 +384,7 @@ function render(keep){
   document.querySelectorAll('#lab-sobre .lab-pick').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===sob)));
   const prev=keep&&state&&state.comp;state={...P,variant,fresh:true,sobre:sob,anim:animar};if(prev)state.comp=prev;grainCanvas=makeGrain(P.g,P.seed+variant);
   cancelAnimationFrame(anim);
-  const moving=animar||(P.f||P.modes.some(m=>['rain','dust','shimmer','caustic','candles'].includes(m)))&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const moving=false; // sem animação: a luz é um desenho fixo
   if(moving)anim=requestAnimationFrame(loop);else draw(0);
   const unknown=r.unknown.filter(u=>!taught[u]||!(taught[u].temp||taught[u].qual||taught[u].dir||taught[u].mov));
   const pr=prompts(r.hits,unknown,p,a,z);
@@ -437,7 +437,6 @@ $('lab-again').onclick=()=>{variant++;render()};
 $('lab-sobre').innerHTML=Object.entries(SUBJ).map(([k,v])=>'<button type="button" class="lab-pick" aria-pressed="false" data-s="'+k+'">'+v[0].replace(/^(um|uma|umas) /,'')+'</button>').join('')+'<button type="button" class="lab-pick" data-s="?">↻ ao acaso</button>';
 $('lab-sobre').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
   if(b.dataset.s==='?'){const ks=Object.keys(SUBJ).filter(k=>k!=='nada'&&k!==state.sobre);sobre=ks[Math.floor(Math.random()*ks.length)]}else sobre=b.dataset.s;render(true)});
-$('lab-anim').onclick=()=>{animar=!animar;const b=$('lab-anim');b.setAttribute('aria-pressed',String(animar));b.textContent=animar?'❚❚ Parar · Stop':'▶ Animar a luz · Animate';render(true)};
 $('lab-gap').addEventListener('click',e=>{const b=e.target.closest('.lab-pick');if(!b)return;
   const k=b.dataset.esta!=null?'esta':'onde';if(k==='esta')esta=b.dataset.esta;else onde=b.dataset.onde;
   b.parentNode.querySelectorAll('.lab-pick').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
@@ -523,7 +522,7 @@ $('lab-contact-send').onclick=async()=>{const m=$('lab-contact-msg'),v=$('lab-co
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'contacto',contacto:v,interesse,consent:true,hp:f.website.value})});
     const j=await r.json();if(!j.ok)throw 0;m.textContent='Obrigado. Escrevo-te quando houver a próxima sessão.';$('lab-contact-send').disabled=true}
   catch(_){m.textContent='Não foi possível guardar agora. Tenta outra vez daqui a pouco.'}};
-function restartLab(){f.reset();sobre=null;animar=false;$('lab-anim').setAttribute('aria-pressed','false');$('lab-anim').textContent='▶ Animar a luz · Animate';$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;$('lab-com').hidden=true;f.escreve.focus()}
+function restartLab(){f.reset();sobre=null;animar=false;$('lab-step2').hidden=true;photo='';$('lab-photo').value='';$('lab-photo-prev').hidden=true;$('lab-photo-ok-l').hidden=true;$('lab-photo-ok').checked=false;$('lab-contact-send').disabled=false;$('lab-mail-send').disabled=false;$('lab-mail-msg').textContent='';$('lab-mail').value='';$('lab-mail-conv').checked=false;$('lab-contact-msg').textContent='';$('lab-consent').checked=false;$('lab-out').hidden=true;cancelAnimationFrame(anim);window.scrollTo({top:0,behavior:'smooth'});$('lab-apoio').hidden=true;$('lab-com').hidden=true;f.escreve.focus()}
 /* a primeira luz é oferta; para procurar outra, um apoio ao laboratório (por confiança) */
 const apoiou=()=>{try{return !!localStorage.getItem('pc-lvl-apoio')}catch(_){return false}};
 let apV=5;
