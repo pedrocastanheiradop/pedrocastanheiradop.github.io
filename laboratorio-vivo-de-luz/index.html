@@ -256,7 +256,7 @@
       <canvas id="lab-c" width="1500" height="1000" role="img" aria-label="Imagem da luz descrita · Image of the described light"></canvas>
       <div class="lab-chips" id="lab-chips"></div>
       <div class="lab-row"><button type="button" class="badge lab-btn ghost" id="lab-again">↻ Outra variação · Another variation</button></div>
-      <div class="lab-sobre"><p class="lab-small">A luz cai sobre… · The light falls on…</p><div id="lab-sobre" class="lab-sobre-row"></div></div>
+      <div class="lab-sobre" hidden><p class="lab-small">A luz cai sobre… · The light falls on…</p><div id="lab-sobre" class="lab-sobre-row"></div></div>
 
       <div class="lab-extra" id="lab-gap" style="border-color:#4a4239">
         <h3>É esta?</h3>
@@ -382,7 +382,7 @@ function render(keep){
   const P=params(r.hits,p+'|'+a+'|'+z);
   const sob=sobre||subjectFromText([p,a,z].join(' '))||'nada';
   document.querySelectorAll('#lab-sobre .lab-pick').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===sob)));
-  const prev=keep&&state&&state.comp;state={...P,variant,fresh:true,sobre:sob,anim:animar};if(prev)state.comp=prev;grainCanvas=makeGrain(P.g,P.seed+variant);
+  const prev=keep&&state&&state.comp;state={...P,variant,fresh:true,sobre:sob,anim:animar,pure:true};if(prev)state.comp=prev;grainCanvas=makeGrain(P.g,P.seed+variant);
   cancelAnimationFrame(anim);
   const moving=false; // sem animação: a luz é um desenho fixo
   if(moving)anim=requestAnimationFrame(loop);else draw(0);

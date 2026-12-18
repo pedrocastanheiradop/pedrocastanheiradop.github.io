@@ -63,6 +63,12 @@ const L=[
  {k:['azul','blue'],pt:'azulada',en:'bluish',col:[110,150,255],m:[]},
  {k:['vermelha','vermelho','encarnado','red'],pt:'avermelhada',en:'reddish',col:[235,70,50],m:[]},
  {k:['verde','green'],pt:'esverdeada',en:'greenish',col:[110,220,130],m:[]},
+ {k:['laranja','alaranjada','alaranjado','orange'],pt:'alaranjada',en:'orange',col:[255,140,50],m:[]},
+ {k:['amarela','amarelo','amarelada','yellow'],pt:'amarelada',en:'yellowish',col:[255,215,80],m:[]},
+ {k:['ambar','amber'],pt:'âmbar',en:'amber',col:[255,165,60],m:[]},
+ {k:['roxa','roxo','violeta','lilas','purpura','purple','violet'],pt:'violeta',en:'violet',col:[160,90,230],m:[]},
+ {k:['rosa','rosada','cor-de-rosa','pink'],pt:'rosada',en:'pinkish',col:[255,130,180],m:[]},
+ {k:['branca','branco','white'],pt:'branca',en:'white',col:[245,245,245],m:[]},
  {k:['tremula','tremer','tremeluz','pisca','flicker'],pt:'tremeluzente',en:'flickering',f:1,m:[]},
  {k:['grao','granulada','pelicula','analogica','film','grain'],pt:'grão de película',en:'heavy film grain',g:1,m:[]},
 ];
@@ -113,8 +119,12 @@ function params(hits,seedText){
  }
  const R=rng(hash(seedText));
  let base=P.Kw?kelvin(P.K/P.Kw):kelvin(3600+R()*2800);
+ // cores ditas pela pessoa (azul, laranja…) mandam sobre as cores sugeridas por outras palavras;
+ // se disse duas, a segunda vem do outro lado, em vez de se misturarem
+ const named=hits.filter(({e})=>e.col&&!e.K&&!e.m.length&&!e.col2).map(({e,w})=>[e.col,w]);
+ if(named.length){cols.length=0;cols.push(named[0]);if(named.length>1)P.col2=named[1][0]}
  if(cols.length){let tw=0,c=[0,0,0];for(const [cc,w] of cols){tw+=w;c=c.map((v,j)=>v+cc[j]*w)}c=c.map(v=>v/tw);
-  base=P.Kw?base.map((v,j)=>v*.35+c[j]*.65):c}
+  base=P.Kw?base.map((v,j)=>v*.15+c[j]*.85):c}
  // saturação
  const avg=(base[0]+base[1]+base[2])/3;base=base.map(v=>avg+(v-avg)*Math.max(.25,P.s)*1.15).map(v=>Math.max(0,Math.min(255,v)));
  const dir=Object.entries(P.dir).sort((a,b)=>b[1]-a[1])[0]?.[0]||['side','top','low'][Math.floor(R()*3)];
@@ -165,7 +175,48 @@ function compose(S){
  if(S.fresh){hist=[...ms.filter(x=>!['wash','veil','dust'].includes(x)),...hist].slice(0,7);try{localStorage.setItem('pc-luz-hist',JSON.stringify(hist))}catch(_){}}
  return S.comp={key,salt,modes:ms}}
 
+
+/* ---------- só a luz (laboratório): sem objetos e sem efeitos ----------
+ A luz é desenhada apenas com o que a pessoa escreveu: cor, direção, intensidade e dureza.
+ Luz dura = limite nítido entre luz e sombra; luz suave = passagem gradual. */
+function drawPure(S){
+ const col=S.col||[255,240,220],I=Math.max(.08,Math.min(1,S.i==null?.6:S.i)),h=Math.max(0,Math.min(1,S.h==null?.5:S.h)),dir=S.dir||'side';
+ const R=rng((S.seed||1)+(S.variant||0)*977),flip=R()<.5?1:-1;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.globalAlpha=1;
+ ctx.fillStyle=rgba(col.map(v=>v*.035+5),1);ctx.fillRect(0,0,W,H);
+ ctx.globalCompositeOperation='lighter';
+ // de onde vem a luz
+ let sx,sy,ex,ey;
+ if(dir==='top'){sx=W*(.5+flip*(.05+R()*.15));sy=-H*.35;ex=sx+flip*W*.1;ey=H*1.1}
+ else if(dir==='low'){sx=flip>0?-W*.25:W*1.25;sy=H*(.7+R()*.15);ex=W-sx;ey=H*(.45+R()*.1)}
+ else if(dir==='back'){sx=W*(.45+R()*.1);sy=H*(.4+R()*.1);ex=sx;ey=H*1.2}
+ else if(dir==='front'){sx=W*(.45+R()*.1);sy=H*(.45+R()*.1);ex=sx;ey=sy}
+ else {sx=flip>0?-W*.2:W*1.2;sy=H*(.15+R()*.25);ex=W-sx;ey=H*(.7+R()*.2)}
+ const reach=Math.hypot(W,H)*(.55+I*.6);
+ // 1) a luz que enche o espaço (mais larga quanto mais suave)
+ const soft=1-h;
+ if(dir==='front'||dir==='back'){
+  const g=ctx.createRadialGradient(sx,sy,0,sx,sy,reach*(.6+soft*.6));
+  g.addColorStop(0,rgba(col,(dir==='back'?.95:.7)*I));g.addColorStop(.25+soft*.3,rgba(col,.3*I));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }else{
+  const g=ctx.createRadialGradient(sx,sy,0,sx,sy,reach);
+  g.addColorStop(0,rgba(col,.75*I));g.addColorStop(.2+soft*.35,rgba(col,.32*I));g.addColorStop(1,rgba(col,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
+ // 2) a fronteira entre luz e sombra: nítida se a luz é dura, desfeita se é suave
+ if(dir!=='front'){
+  const ang=Math.atan2(ey-sy,ex-sx),nx=-Math.sin(ang),ny=Math.cos(ang),side=(R()<.5?1:-1);
+  const off=(.08+R()*.18)*Math.min(W,H)*side,L=Math.hypot(W,H)*3,cx=(sx+ex)/2+nx*off,cy=(sy+ey)/2+ny*off;
+  ctx.filter=`blur(${Math.round(2+soft*soft*90)}px)`;
+  ctx.beginPath();ctx.moveTo(cx-Math.cos(ang)*L,cy-Math.sin(ang)*L);ctx.lineTo(cx+Math.cos(ang)*L,cy+Math.sin(ang)*L);
+  ctx.lineTo(cx+Math.cos(ang)*L-nx*side*L,cy+Math.sin(ang)*L-ny*side*L);ctx.lineTo(cx-Math.cos(ang)*L-nx*side*L,cy-Math.sin(ang)*L-ny*side*L);ctx.closePath();
+  const g2=ctx.createRadialGradient(sx,sy,0,sx,sy,reach*1.1);g2.addColorStop(0,rgba(col,(.35+h*.4)*I));g2.addColorStop(1,rgba(col,0));ctx.fillStyle=g2;ctx.fill();ctx.filter='none';
+ }
+ // 3) uma segunda cor, se a pessoa a nomeou: vem do lado oposto, mais fraca
+ if(S.col2){const x2=W-sx,y2=dir==='top'?H*1.2:sy;const g=ctx.createRadialGradient(x2,y2,0,x2,y2,reach*.8);const I2=Math.max(.45,I);g.addColorStop(0,rgba(S.col2,.8*I2));g.addColorStop(.4,rgba(S.col2,.3*I2));g.addColorStop(1,rgba(S.col2,0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ ctx.restore()}
+
 function draw(t=0){
+ if(state&&state.pure){drawPure(state);return}
  const S=state,{col,i,h,dir}=S;const C0=compose(S);const R=rng(S.seed+S.variant*977+C0.salt);
  const fl=S.f?1-S.f*.18*(Math.sin(t*.011)*.5+Math.sin(t*.031+1)*.3+Math.sin(t*.073)*.2):1;
  ctx.globalCompositeOperation='source-over';ctx.filter='none';
