@@ -222,7 +222,27 @@ var D={
 "Tiragem de 100 baralhos numerados.":"Edition of 100 numbered decks.",
 "Escreve o teu email ou WhatsApp.":"Write your email or WhatsApp.","Para reservar, marca a autorização.":"To reserve, tick the consent box.",
 "Reservado. Obrigado! Escrevo-te quando a tiragem estiver garantida.":"Reserved. Thank you! I will write once the edition is guaranteed.",
-"Não foi possível reservar agora. Tenta outra vez, ou escreve-me por WhatsApp.":"It could not be reserved right now. Try again, or write to me on WhatsApp."
+"Não foi possível reservar agora. Tenta outra vez, ou escreve-me por WhatsApp.":"It could not be reserved right now. Try again, or write to me on WhatsApp.",
+// ---------- Aplicar a luz (laboratório)
+"Aplica a tua luz a uma fotografia":"Apply your light to a photograph",
+"Carrega uma fotografia tua ou escolhe uma das minhas. A luz muda a sério: direção, sombra, cor e dureza.":"Upload a photograph of yours or choose one of mine. The light really changes: direction, shadow, colour and hardness.",
+"A carregar o modelo de profundidade… (só na primeira vez, ~30 MB)":"Loading the depth model… (first time only, ~30 MB)",
+"Carregar a minha fotografia":"Upload my photograph","Guardar a fotografia":"Save the photograph",
+"← Voltar ao laboratório":"← Back to the lab","O teu prompt de luz":"Your light prompt",
+"Fica contigo: copia-o e reproduz a tua luz num gerador de imagens à tua escolha.":"It is yours to keep: copy it and recreate your light in any image generator you like.",
+"A calcular a forma da fotografia…":"Working out the shape of the photograph…","A preparar…":"Preparing…",
+"A minha luz":"My light","Fim de tarde":"Late afternoon","Meio-dia":"Midday","Hora azul":"Blue hour","Vela":"Candle","Janela":"Window","Contraluz":"Backlight",
+"Lado":"Side","Lado esq.":"Left side","Rasante":"Grazing","Cima":"Top","Frente":"Front","Retrato":"Portrait","Câmara":"Camera","A Força":"Strength","O Pendurado":"The Hanged Man",
+// ---------- Apoiar (valor)
+"O teu contributo:":"Your contribution:","Escreve o valor que queres dar, a partir de 15 €":"Write the amount you want to give, from 15 €",
+// ---------- Links
+"Diretor de fotografia · Lisboa":"Cinematographer · Lisbon","Escolhe a tua porta.":"Choose your door.",
+"Laboratório":"Lab","Dicionário Vivo de Luz":"Living Dictionary of Light","26 letras, 26 fotografias":"26 letters, 26 photographs",
+"Loja":"Shop","Fotografias em Dibond, assinadas e numeradas":"Photographs on Dibond, signed and numbered",
+"Cinematografia":"Cinematography","Filmes e séries":"Films and series","Teatro e dança":"Theatre and dance",
+"Desenho de luz e vídeo":"Lighting and video design","Série fotográfica":"Photographic series",
+"Apoiar o Laboratório de Luz":"Support the Light Lab","A investigação de onde nasce o jogo":"The research the game comes from",
+"Site completo":"Full website","Duelo":"Duel"
 };
 // Padrões com números
 var P=[
@@ -231,6 +251,7 @@ var P=[
  [/^(\d+) de (\d+) baralhos reservados · a impressão avança aos (\d+) \(faltam (\d+)\)\.$/,"$1 of $2 decks reserved · printing goes ahead at $3 ($4 to go)."],
  [/^«(.+)» ainda não está no dicionário\.$/,"“$1” is not in the dictionary yet."],
  [/^» ainda não está no dicionário\.$/,"” is not in the dictionary yet."],
+ [/^Erro: (.*)$/,"Error: $1"],
  [/^Fotografia n\.º (\d+)$/,"Photograph no. $1"],
  [/^Fotografia de «(.+)»$/,"Photograph of “$1”"],[/^Luz de «(.+)»$/,"Light of “$1”"]
 ];

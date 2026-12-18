@@ -107,5 +107,6 @@ $('save').onclick=()=>{const a=document.createElement('a');a.href=$('b').toDataU
 if(S.light==='minha'){document.getElementById('lights').hidden=true}
 try{depthP=await pipeline('depth-estimation','onnx-community/depth-anything-v2-small',{dtype:'fp32'});await go()}catch(e){$('st').textContent='Erro: '+e.message}
 </script>
+<script src="/assets/i18n-pten.js" defer></script>
 </body>
 </html>
