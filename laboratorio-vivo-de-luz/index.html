@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório Vivo de Luz — participar na investigação | Pedro Castanheira</title>
-<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? E qual acrescentarias? Descreve essa luz sem a palavra.">
+<meta name="description" content="Laboratório Vivo de Luz, de Pedro Castanheira: que palavra procurarias num dicionário de luz? Descreve essa luz sem a palavra.">
 <meta name="author" content="Pedro Castanheira">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pedrocastanheira.eu/laboratorio-vivo-de-luz/">
@@ -240,10 +240,6 @@
       <div id="lab-step2" hidden style="margin-top:34px">
         <div class="lab-dicres" id="lab-dicres" aria-live="polite"></div>
 
-        <label class="lab-q2" for="acrescenta">E que palavra acrescentarias?</label>
-        <p lang="en" class="lab-small" style="font-size:14px">And which word would you add? <span style="opacity:.7">(opcional · optional)</span></p>
-        <input class="lab-in" id="acrescenta" name="acrescenta" maxlength="80" autocomplete="off" style="font-size:19px">
-
         <label class="lab-q2" for="descreve" style="margin-top:30px">Agora tenta descrever essa luz sem usar a palavra que escreveste.</label>
         <p lang="en" class="lab-small" style="font-size:14px">Now try to describe that light without using the word you wrote. <span style="opacity:.7">(opcional · optional)</span></p>
         <textarea class="lab-in" id="descreve" name="descreve" rows="3" maxlength="600" style="resize:vertical;font-size:19px"></textarea>
@@ -370,12 +366,12 @@ const API='https://script.google.com/macros/s/AKfycbyWuuozeReGExmZv2LDb8bF24N3aP
 const $=id=>document.getElementById(id);
 const f=$('pc-lab');
 let sobre=null,animar=false,cur=null,variant=0,taught={},esta='',onde='',tentativas=1;
-const VERSAO='v3 piloto · 9/12/2026 · procurarias / acrescentarias / descreve sem a palavra / é esta? / o que te faz lembrar';
+const VERSAO='v4 piloto · 18/12/2026 · procurarias / descreve sem a palavra / é esta? / o que te faz lembrar';
 
 try{fetch(API).then(r=>r.json()).then(j=>addApproved(j.words)).catch(()=>{})}catch(_){}
 
 /* v2: a pessoa escreve a luz (p); o que falta (a) afina a mesma luz */
-function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:[f.descreve.value.trim(),f.acrescenta.value.trim()].filter(Boolean).join('. ')}}
+function answers(){return{p:f.escreve.value.trim(),a:$('lab-falta')?$('lab-falta').value.trim():'',z:f.descreve.value.trim()}}
 
 function render(keep){
   const {p,a,z}=answers();
@@ -429,7 +425,7 @@ function lookUp(){const w=f.escreve.value.trim();if(!w){f.escreve.focus();return
   $('lab-dicres').innerHTML=(hit?'<b>'+esc(headOf(hit))+'</b><span class="def">'+esc(hit.pt)+' · '+esc(hit.en)+'</span>'
     :'<b>'+esc(w)+'</b><span class="def">ainda não está no dicionário de luz · not in the dictionary of light yet</span>')
     +'<p class="nb">'+(nb.length?'Na mesma letra, o dicionário tem: ':'Perto, no dicionário: ')+near.slice(0,10).map(h=>'<span>'+esc(h)+'</span>').join(' · ')+'</p>';
-  $('lab-step2').hidden=false;f.acrescenta.focus();$('lab-step2').scrollIntoView({behavior:'smooth',block:'start'})}
+  $('lab-step2').hidden=false;f.descreve.focus();$('lab-step2').scrollIntoView({behavior:'smooth',block:'start'})}
 $('lab-look').onclick=lookUp;
 f.escreve.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookUp()}});
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.escreve.value.trim()){f.escreve.focus();return}
@@ -463,8 +459,8 @@ $('lab-save').onclick=async()=>{
   if(!esta){msg.textContent='Responde primeiro: é esta a luz? · First: is this the light?';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
   if(!$('lab-onde').value.trim()){msg.textContent='Responde também: o que te faz lembrar? · Also: what does it remind you of?';$('lab-onde').focus();btn.disabled=false;return}
   if(!onde){msg.textContent='Escolhe também: isso é um lugar real, um filme, foto ou ecrã, ou nada que tenhas visto? · Pick one option.';$('lab-gap').scrollIntoView({behavior:'smooth'});btn.disabled=false;return}
-  const v2={versao:VERSAO,escreve:cur.p,acrescenta:f.acrescenta.value.trim(),descreve:f.descreve.value.trim(),esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
-  const body=JSON.stringify({...cur,p:f.escreve.value.trim(),a:f.acrescenta.value.trim(),z:f.descreve.value.trim(),...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
+  const v2={versao:VERSAO,escreve:cur.p,acrescenta:'',descreve:f.descreve.value.trim(),esta,falta:cur.a,onde,ondeTxt:$('lab-onde').value.trim(),tentativas};
+  const body=JSON.stringify({...cur,p:f.escreve.value.trim(),a:'',z:f.descreve.value.trim(),...v2,variant,teach,ficha,origem:'site',luz,photo:photoOk?photo:'',photoConsent:photoOk,consent:true,hp:f.website.value});
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'erro');
